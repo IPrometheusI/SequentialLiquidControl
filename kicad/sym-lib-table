@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "LiquidMixer") (type "KiCad") (uri "${KIPRJMOD}/LiquidMixer.kicad_sym") (options "") (descr "CI 74HC del proyecto")))

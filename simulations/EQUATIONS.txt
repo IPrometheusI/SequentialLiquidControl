@@ -1,0 +1,19 @@
+DA = !STOP(!A B C L2 !NI + !A B !C L3 + A B !C + A B C !L0)
+
+DB = !STOP(!A !B C L1 + !A B C + !A B !C + A B !C + A B C !L0)
+
+DC = !STOP(!A !B !C START + !A !B C + !A B C !L2 + A B !C TZ + A B C !L0)
+
+V0 = A B C
+
+V1 = !A !B C
+
+V2 = !A B C
+
+V3 = !A B !C
+
+MX = A B !C
+
+TM = !STOP A B !C !TZ
+
+PST = !STOP(!A B C L2 !NI + !A B !C L3)

@@ -1,0 +1,12 @@
+# Intermedios del build: se regeneran con zsh build.sh
+build/
+
+# Estado y respaldos que KiCad crea al abrir el proyecto
+kicad/.history/
+kicad/*-backups/
+kicad/*.kicad_prl
+kicad/~*.lck
+
+# Sistema y Python
+.DS_Store
+__pycache__/

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "LiquidMixer") (type "KiCad") (uri "${KIPRJMOD}/LiquidMixer.pretty") (options "") (descr "Bornera de 3,5 mm y conector de barril")))
