@@ -61,21 +61,22 @@ class Compilador:
                 reset = self.compuerta('inv', [n(1)])
                 for f in FF175:
                     self.ff(n(f['d']), n(9), cero, reset, n(f['q']), n(f['nq']))
-            elif k == 'HC161':
-                # Contador ascendente con carga síncrona. RCO = ENT · (cuenta = 15)
-                entradas = [n(i) for i in [3, 4, 5, 6]]
-                qs = [n(i) for i in [14, 13, 12, 11]]
+            elif k == 'HC191':
+                # Contador arriba/abajo con carga asíncrona. MAX/MIN = cuenta en 0 hacia abajo, o en 15 hacia arriba
+                entradas = [n(i) for i in [15, 1, 10, 9]]
+                qs = [n(i) for i in [3, 2, 6, 7]]
                 qs = [q if not q.startswith('nc_') else self.nuevo() for q in qs]
-                activa = self.compuerta('andg', [n(7), n(10)])
-                carga = self.compuerta('inv', [n(9)])
-                reset = self.compuerta('inv', [n(1)])
+                nqs = [self.compuerta('inv', [q]) for q in qs]
+                abajo, arriba = n(5), self.compuerta('inv', [n(5)])
+                activa = self.compuerta('inv', [n(4)])
+                carga = self.compuerta('inv', [n(11)])
                 for i, q in enumerate(qs):
-                    conmuta = activa if i == 0 else self.compuerta('andg', [activa] + qs[:i])
-                    cuenta = self.compuerta('xorg', [q, conmuta])
-                    a = self.compuerta('andg', [cuenta, n(9)])
-                    b = self.compuerta('andg', [entradas[i], carga])
-                    self.ff(self.compuerta('org', [a, b]), n(2), cero, reset, q)
-                self.compuerta('andg', qs + [n(10)], n(15))
+                    conmuta = activa if i == 0 else self.compuerta('org', [self.compuerta('andg', [activa, abajo] + nqs[:i]),
+                                                                           self.compuerta('andg', [activa, arriba] + qs[:i])])
+                    uno = self.compuerta('andg', [carga, entradas[i]])
+                    cero_q = self.compuerta('andg', [carga, self.compuerta('inv', [entradas[i]])])
+                    self.ff(self.compuerta('xorg', [q, conmuta]), n(14), uno, cero_q, q)
+                self.compuerta('org', [self.compuerta('andg', [abajo] + nqs), self.compuerta('andg', [arriba] + qs)], n(12))
         return self.lineas
 
 
@@ -99,10 +100,10 @@ def caso(parts, ni, dato=None, stop=None):
     ext['RAW_STOP'] = 'a_stop'
     pulso = f' {stop} 0 {stop + 1e-8:.8f} 5 {stop + 0.2:.8f} 5 {stop + 0.2 + 1e-8:.8f} 0' if stop else ''
     L.append(f'VSTOP a_stop 0 PWL(0 5 0.2 5 0.20000001 0{pulso} 60 0)')
-    # Un interruptor en ON pone su bit en 0: el contador recibe 15 - D
+    # Un interruptor en ON pone su bit en 1: el contador carga D
     for k in range(4):
-        ext['D_N' + str(k)] = f'a_p{k}'
-        L.append(f'VP{k} a_p{k} 0 {0 if dato & (1 << k) else 5}')
+        ext['D' + str(k)] = f'a_p{k}'
+        L.append(f'VP{k} a_p{k} 0 {5 if dato & (1 << k) else 0}')
     for i, (red, nodo) in enumerate(ext.items()):
         if red in c.red:
             L.append(f'AIN{i} [{nodo}] [{c.red[red]}] adc')

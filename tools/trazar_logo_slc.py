@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FUENTE = ROOT / 'logo/logo.png'
 SALIDA = ROOT / 'logo/logo_slc.json'
 
-ANCHO_MM = 16.0
+ANCHO_MM = 10.9
 MIN_TRAZO = 0.16     # mm; mínimo habitual de serigrafía: 0,15 mm
 MIN_HUECO = 0.16     # mm
 FACTOR = 3           # ampliación para trabajar por debajo del píxel original

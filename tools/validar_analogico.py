@@ -28,9 +28,17 @@ LM1117_DROPOUT = 1.15  # V típico a 500 mA
 LM1117_IADJ = 60e-6    # A típico
 LM1117_ILIM = 0.8      # A mínimo
 D1_VF = 0.45           # V, 1N5819 a 0,4 A
-D2_VF = 0.75           # V, 1N4148 a 15 mA
-MCP1702_DROP = 0.15    # V, a 20 mA; la hoja da 0,625 V a 250 mA
+D2_VF = 0.85           # V, 1N4148 a 30 mA, con el display encendido
+MCP1702_DROP = 0.2     # V, a 30 mA; la hoja da 0,625 V a 250 mA
 BATERIA_MAH = 650      # CRCibernética BAT-CB2734
+# ESP32: niveles de entrada de su hoja de datos, con VDD = 3,3 V
+ESP32_VIH, ESP32_VMAX = 0.75 * 3.3, 3.3 + 0.3
+HCT_VIH = 2.0          # V, selectores del CD74HCT4051
+VD_PROTECCION = 0.6    # V, diodo de protección de una entrada
+RON_4051_TIP, RON_4051_MAX = 0.09, 0.18    # kΩ, CD74HCT4051 a 4,5 V y 25 °C
+# CD4511B a VDD = 5 V, 25 °C: VOH típica de 4,55 V sin carga y de 4,25 V a 5 mA
+VOH_4511 = (4.55, 0.06)    # V, V/mA
+VF_DISPLAY = 1.8           # V típico por segmento del 5101AS
 
 
 def valor(texto):
@@ -120,6 +128,40 @@ def reloj(parts):
                 ciclo_trabajo=round(alto / nominal, 3), hz_min=round(1 / maximo, 2), hz_max=round(1 / minimo, 2))
 
 
+def display(parts):
+    """Corriente por segmento: la salida del CD4511 baja un poco con la carga."""
+    u16 = next(p for p in parts if p['ref'] == 'U16')
+    r = next(p for p in parts if p['ref'].startswith('R') and not p['ref'].startswith('RN') and u16['pines']['13'] in p['pines'].values())
+    i_ma = (VOH_4511[0] - VF_DISPLAY) / (valor(r['valor']) / 1e3 + VOH_4511[1])
+    assert i_ma < 25, 'El CD4511 no entrega esa corriente'
+    return dict(i_segmento_ma=round(i_ma, 2), i_cifra_8_ma=round(7 * i_ma, 1))
+
+
+def lectura_esp32(parts):
+    """Niveles entre 5 V y 3,3 V: divisor de Z1 y Z2, serie de los selectores y corrientes si una de las dos está apagada."""
+    j11 = next(p for p in parts if p['ref'] == 'J11')['pines']
+    u14 = next(p for p in parts if p['ref'] == 'U14')['pines']
+    rs = valor(buscar(parts, 'R', (u14['3'], j11['4']))['valor']) / 1e3
+    rb = valor(buscar(parts, 'R', (j11['4'], 'GND'))['valor']) / 1e3
+    # Peor caso alto: riel de 5,1 V, sin caída en el 4051. Peor caso bajo: salida 74HC de 4,3 V con carga.
+    nominal = 5.0 * rb / (rs + RON_4051_TIP + rb)
+    maximo = 5.1 * rb * 1.05 / (rb * 1.05 + rs * 0.95)
+    minimo = 4.3 * rb * 0.95 / (rb * 0.95 + rs * 1.05 + RON_4051_MAX)
+    i_senal = 5.0 / (rs + RON_4051_TIP + rb)
+    assert ESP32_VIH <= minimo and maximo <= ESP32_VMAX, (minimo, maximo)
+    assert i_senal < 4, 'Las salidas 74HC no deben dar más de 4 mA'
+    # Selectores: 3,3 V por la serie, contra el pull-down de 10 kΩ de RN4
+    rsel = valor(buscar(parts, 'R', (j11['8'], 'SEL0'))['valor']) / 1e3
+    v_sel = 3.3 * 10.0 / (10.0 + rsel)
+    assert v_sel >= HCT_VIH, v_sel
+    # Placa apagada con la ESP32 por USB, y ESP32 apagada con la placa encendida: corriente por los diodos de protección
+    i_sel_apagada = (3.3 - VD_PROTECCION) / rsel
+    i_z_apagada = (nominal - VD_PROTECCION) / (rs * rb / (rs + rb))
+    assert i_sel_apagada < 4 and i_z_apagada < 1, (i_sel_apagada, i_z_apagada)
+    return dict(z_alto_v=round(nominal, 2), z_alto_min_v=round(minimo, 2), z_alto_max_v=round(maximo, 2), vih_v=round(ESP32_VIH, 2), vmax_v=round(ESP32_VMAX, 1),
+                i_senal_ma=round(i_senal, 2), sel_alto_v=round(v_sel, 2), i_sel_apagada_ma=round(i_sel_apagada, 1), i_z_apagada_ma=round(i_z_apagada, 1))
+
+
 def potencia(parts):
     r1 = valor(buscar(parts, 'R', ('VLOAD', 'ADJ'))['valor'])
     r2 = valor(buscar(parts, 'R', ('ADJ', 'GND'))['valor'])
@@ -156,19 +198,21 @@ def potencia(parts):
     assert i_in < 4e-3 and i_led < 4e-3
     # Consumo y autonomía estimados: reposo = divisor del LM1117 + NE555 + LED de reloj + MCP1702
     i_reposo = 1.25 / r1 + 3e-3 + 1.5e-3 + 2e-6
+    # Con el display mostrando un 8, el peor caso; en blanco con D de 10 a 15
+    i_con_8 = i_reposo + display(parts)['i_cifra_8_ma'] * 1e-3
     return dict(vload_v=[round(v, 2) for v in vload], tabla=tabla, p_reg_w=round(p_reg, 2), t_reg_c=round(t_reg), p_uln_w=round(p_uln, 2), t_uln_c=round(t_uln),
                 p_reg_9v_w=round(p_9v, 2), ilim_a=LM1117_ILIM, vbat_regula_desde_v=round(vload[1] + LM1117_DROPOUT + D1_VF, 1),
-                i_entrada_uln_ma=round(i_in * 1e3, 2), i_led_ma=round(i_led * 1e3, 1), i_reposo_ma=round(i_reposo * 1e3, 1),
-                horas_bomba=round(BATERIA_MAH / (350 + i_reposo * 1e3), 1), horas_reposo=round(BATERIA_MAH / (i_reposo * 1e3)))
+                i_entrada_uln_ma=round(i_in * 1e3, 2), i_led_ma=round(i_led * 1e3, 1), i_reposo_ma=round(i_reposo * 1e3, 1), i_reposo_8_ma=round(i_con_8 * 1e3, 1),
+                horas_bomba=round(BATERIA_MAH / (350 + i_con_8 * 1e3), 1), horas_reposo=round(BATERIA_MAH / (i_con_8 * 1e3)), horas_reposo_blanco=round(BATERIA_MAH / (i_reposo * 1e3)))
 
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else None
     parts = physical_parts(path)
-    res = dict(origen='pines de KiCad' if path else 'pines de design.py', entradas=entradas(parts), reset=reset(parts), reloj=reloj(parts), potencia=potencia(parts), fallos=0)
+    res = dict(origen='pines de KiCad' if path else 'pines de design.py', entradas=entradas(parts), reset=reset(parts), reloj=reloj(parts), display=display(parts), esp32=lectura_esp32(parts), potencia=potencia(parts), fallos=0)
     (ROOT / 'build/physical').mkdir(parents=True, exist_ok=True)
     (ROOT / 'build/physical' / ('analog_kicad.json' if path else 'analog_design.json')).write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n')
-    print('Analógico:', json.dumps(dict(reset=res['reset'], reloj=res['reloj'], potencia=res['potencia']), ensure_ascii=False))
+    print('Analógico:', json.dumps(dict(reset=res['reset'], reloj=res['reloj'], display=res['display'], esp32=res['esp32'], potencia=res['potencia']), ensure_ascii=False))
 
 
 if __name__ == '__main__':

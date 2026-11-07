@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Máquina de estados: registro, decodificador y lógica")
-		(date "2026-11-06")
+		(date "2026-11-07")
 		(rev "B")
 		(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
 		(comment 1 "Autores: Maickol Fernández y Jordi Pérez")
@@ -5511,7 +5511,7 @@
 		)
 		(uuid "d3ddaf38-7285-5bc0-affd-3469d057fe96")
 	)
-	(text "DA = A·/(S7·L0) + S3·L2·/NI + S2·L3 + /TEST"
+	(text "DA = A·/(S7·L0) + S3·L2·/NI + S2·L3 + TEST"
 		(exclude_from_sim no)
 		(at 124.46 40.64 0)
 		(effects
@@ -6097,7 +6097,7 @@
 		)
 		(uuid "486833c7-abbd-5f04-9d2e-b41d84dbe15c")
 	)
-	(global_label "S3_V2"
+	(global_label "NI_N"
 		(shape bidirectional)
 		(at 129.54 63.5 180)
 		(effects
@@ -6141,7 +6141,7 @@
 		)
 		(uuid "91a388c0-1e22-52d0-9ad4-54b9c032222c")
 	)
-	(global_label "NI_N"
+	(global_label "S3_V2"
 		(shape bidirectional)
 		(at 129.54 68.58 180)
 		(effects
@@ -6272,7 +6272,7 @@
 		)
 		(uuid "1066f94d-aa78-5432-8823-80a9a1a28eb4")
 	)
-	(label "LOAD2_N"
+	(label "SET2_N"
 		(at 148.59 66.04 0)
 		(effects
 			(font
@@ -6315,7 +6315,7 @@
 		)
 		(uuid "24c7f234-a7c1-54d2-b17e-c2e5c6187edb")
 	)
-	(label "LOAD3_N"
+	(label "SET3_N"
 		(at 148.59 81.28 0)
 		(effects
 			(font
@@ -6496,6 +6496,186 @@
 			)
 		)
 	)
+	(no_connect
+		(at 187.96 88.9)
+		(uuid "5e9bc89e-00a6-54eb-9ea7-a9d9a79a9d7d")
+	)
+	(wire
+		(pts
+			(xy 172.72 86.36)
+			(xy 170.18 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9d474ea-f479-547a-b0e4-19c5d0b689de")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 86.36 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "aa56bb85-594b-5ef5-913f-56763776828d")
+		(property "Reference" "#PWR4008"
+			(at 170.18 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 166.37 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9010646-f590-546d-a571-3add3ecb638e")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
+					(reference "#PWR4008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 172.72 91.44)
+			(xy 170.18 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54928c98-aa70-5877-8d4d-2d81791aa5c5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 91.44 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "e150c5ed-3b74-5a70-aa74-677a1593fefb")
+		(property "Reference" "#PWR4009"
+			(at 170.18 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 166.37 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7ca0ea5e-d86e-54bc-ad89-dfd035564047")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
+					(reference "#PWR4009")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
 		(at 226.06 88.9 0)
@@ -6624,79 +6804,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 187.96 88.9)
-			(xy 190.5 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33d789e1-75c9-53cf-a98c-0678e780b762")
-	)
-	(label "PST"
-		(at 190.5 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19468ca2-0b22-50f2-91fc-55f9e441ee61")
-	)
-	(wire
-		(pts
-			(xy 172.72 86.36)
-			(xy 170.18 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54928c98-aa70-5877-8d4d-2d81791aa5c5")
-	)
-	(label "LOAD2_N"
-		(at 170.18 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "44967c91-11a8-52ba-be07-7269f670b76e")
-	)
-	(wire
-		(pts
-			(xy 172.72 91.44)
-			(xy 170.18 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d68712d-65c6-520b-8712-8a54348ddf4f")
-	)
-	(label "LOAD3_N"
-		(at 170.18 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c253247a-1ffc-5c08-b617-9819ac9a5ce3")
-	)
-	(wire
-		(pts
-			(xy 187.96 88.9)
-			(xy 215.9 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4da3941-0b75-57cc-9c32-a0f76c611913")
+	(no_connect
+		(at 233.68 88.9)
+		(uuid "ea79a2a5-e56e-5487-a73b-c5ae1215d970")
 	)
 	(wire
 		(pts
@@ -6707,68 +6817,183 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15feff27-15c5-55c3-81d9-361d76a28914")
+		(uuid "1d68712d-65c6-520b-8712-8a54348ddf4f")
 	)
-	(wire
-		(pts
-			(xy 215.9 86.36)
-			(xy 215.9 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69546e70-3946-5f94-99b4-ca206cd64ed0")
-	)
-	(wire
-		(pts
-			(xy 215.9 91.44)
-			(xy 218.44 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84d8ac2e-4eca-581f-8597-3c70db7038e1")
-	)
-	(junction
-		(at 215.9 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0d472c80-291d-567d-957c-e4a9c5dd5990")
-	)
-	(wire
-		(pts
-			(xy 233.68 88.9)
-			(xy 238.76 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1315ad94-af1e-5afa-839e-793eab796ffb")
-	)
-	(global_label "PST_N"
-		(shape bidirectional)
-		(at 238.76 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5ab5b65b-644f-5767-a6f9-8e5e89d96ae8")
-	)
-	(text "PST carga D en el temporizador al pasar a Mix"
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 86.36 270)
+		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
-		(at 218.44 96.52 0)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f3302e49-99a6-5e64-baca-f428c1381d63")
+		(property "Reference" "#PWR4010"
+			(at 215.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 212.09 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 215.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "93aee910-c281-56d5-aa6b-86b97d51759f")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
+					(reference "#PWR4010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 91.44)
+			(xy 215.9 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d6d691e-7ceb-5654-817a-83d312dcfd75")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 91.44 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "9b06e818-dd49-5d15-8541-0e2d010d89d3")
+		(property "Reference" "#PWR4011"
+			(at 215.9 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 212.09 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 215.9 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0fc824fa-c82f-5f70-b357-00e99fe5f714")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
+					(reference "#PWR4011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Compuertas libres: entradas a GND para que no floten"
+		(exclude_from_sim no)
+		(at 172.72 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "5eff3fc9-ba4d-5dde-a328-abfd3fc12a64")
+		(uuid "b3012f82-33b3-5b07-b67a-46812d9bd26f")
 	)
 	(text "DB = S1·L1 + B·/(S7·L0)"
 		(exclude_from_sim no)
@@ -6780,7 +7005,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2d1ddae2-3ae7-5a9c-8fcd-58c128f9f3ab")
+		(uuid "a75c2c79-0bd1-506c-b8b6-e0be45d3f5de")
 	)
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
@@ -7175,7 +7400,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3e626543-ef96-5c03-b7b2-b38c02622b4d")
+		(uuid "69546e70-3946-5f94-99b4-ca206cd64ed0")
 	)
 	(global_label "S1_V1"
 		(shape bidirectional)
@@ -7186,7 +7411,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5e60be48-6cad-5ae6-8735-97edea17441a")
+		(uuid "a0cfc546-12c8-5534-9610-e7647e8f68fa")
 	)
 	(wire
 		(pts
@@ -7197,7 +7422,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d32bb7a3-799c-5eb7-a3a6-bd0613caa3e8")
+		(uuid "4d13ef61-c327-5701-82cf-91570c745c9a")
 	)
 	(global_label "L1"
 		(shape bidirectional)
@@ -7208,7 +7433,7 @@
 			)
 			(justify right)
 		)
-		(uuid "92bbac2e-7da9-51aa-990c-5f35b9526022")
+		(uuid "9952ed53-3a63-5c30-93ea-b6bd2df39f22")
 	)
 	(wire
 		(pts
@@ -7219,7 +7444,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c3a5c3e-0c01-5e13-951d-a8188a09b167")
+		(uuid "22f05e35-2d43-5d05-b8fe-f4c813e81c48")
 	)
 	(label "B"
 		(at 129.54 127 180)
@@ -7229,7 +7454,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "886ac496-c387-5628-9a93-3c3735a555f6")
+		(uuid "80284e1d-1123-52d2-ac56-37ce0659a046")
 	)
 	(wire
 		(pts
@@ -7240,7 +7465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cfc01069-abe7-5fde-bd68-7ea32e5d2ac1")
+		(uuid "0fa7da01-cdbf-5f95-80ab-927d43c401c1")
 	)
 	(label "EMPTY_DONE_N"
 		(at 129.54 132.08 180)
@@ -7250,7 +7475,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6a9e0287-0bbe-519e-aa9e-bbc361fe2918")
+		(uuid "14da2b9d-7417-5981-95a5-774c719ce7b2")
 	)
 	(wire
 		(pts
@@ -7261,7 +7486,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb474603-cad0-546f-a1d4-ac0a9d62cf8c")
+		(uuid "84fc38f2-9bc7-5f9e-b7f6-833e16ec1677")
 	)
 	(wire
 		(pts
@@ -7272,7 +7497,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "16f6f05c-10e4-5b8d-955d-e264d824be88")
+		(uuid "d32bb7a3-799c-5eb7-a3a6-bd0613caa3e8")
 	)
 	(wire
 		(pts
@@ -7283,7 +7508,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b68f2c54-490b-58ec-bd13-2b460c1f4f25")
+		(uuid "bc523366-47bf-5b12-8e1b-aaa25f26eb2e")
 	)
 	(label "FILL1_DONE_N"
 		(at 148.59 114.3 0)
@@ -7293,7 +7518,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "58e56197-074f-57cf-a0e3-01ebb40e79ba")
+		(uuid "e566e40e-d5f4-5050-99aa-9d28b33d214b")
 	)
 	(wire
 		(pts
@@ -7304,7 +7529,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "67299b22-e5b6-58c8-aaa9-5aa88a56c5e3")
+		(uuid "29755e1d-5a1f-5d9b-bffd-0f16babbb4aa")
 	)
 	(wire
 		(pts
@@ -7315,7 +7540,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c65b74aa-f892-54b6-bbdc-5cd9a5ce74d8")
+		(uuid "cfc01069-abe7-5fde-bd68-7ea32e5d2ac1")
 	)
 	(wire
 		(pts
@@ -7326,7 +7551,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "21f76205-9313-51af-b79c-4700a88aa547")
+		(uuid "6729bcc2-35af-5378-9ba9-bd297da5a314")
 	)
 	(label "KEEP_B_N"
 		(at 148.59 129.54 0)
@@ -7336,7 +7561,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1de33a45-48ed-5c40-a56a-9ccd317ce3f3")
+		(uuid "f76ba093-7613-5fc8-a1e6-ce9df266ec5a")
 	)
 	(wire
 		(pts
@@ -7347,7 +7572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87975b39-edc3-5bd6-a9da-aa422add70ea")
+		(uuid "16f6f05c-10e4-5b8d-955d-e264d824be88")
 	)
 	(label "DB"
 		(at 193.04 121.92 0)
@@ -7357,7 +7582,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "830045ab-0106-573a-8bf6-80bda708aa22")
+		(uuid "3cf3dc69-b74b-5e77-8b4e-e88cebaf800f")
 	)
 	(text "DC = S0·START + /A·C·/(B·L2) + TZ + S7·/L0"
 		(exclude_from_sim no)
@@ -7369,19 +7594,19 @@
 			)
 			(justify left top)
 		)
-		(uuid "d08b7101-3844-5004-99d4-7393dd13dd40")
+		(uuid "776da303-c697-5c60-b137-2314f622d024")
 	)
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
 		(at 139.7 154.94 0)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "198a75d2-bc39-506b-8ad2-5a7f5b8275e6")
+		(uuid "e5695745-e285-5775-8a48-78cf55093cda")
 		(property "Reference" "U8"
 			(at 134.62 148.59 0)
 			(show_name no)
@@ -7437,14 +7662,14 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "631ffef5-65cf-5b43-9dc4-6ae8d34124b7")
+		(pin "8"
+			(uuid "0024a5a5-fc0a-53cf-94d7-0894d6d4483d")
 		)
-		(pin "2"
-			(uuid "868ee84a-97c1-555b-8cf7-b89a71631d82")
+		(pin "9"
+			(uuid "daf8f57d-b837-5ecd-831a-ee57de512d68")
 		)
-		(pin "3"
-			(uuid "fd0b5863-bd7e-527c-8ced-11db84610ed4")
+		(pin "10"
+			(uuid "6c090cc3-d129-5806-a432-cf6d10b21229")
 		)
 		(property "MPN" "SN74HC00N"
 			(at 139.7 154.94 0)
@@ -7494,7 +7719,7 @@
 			(project "SequentialLiquidControl"
 				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
 					(reference "U8")
-					(unit 1)
+					(unit 3)
 				)
 			)
 		)
@@ -7502,14 +7727,14 @@
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
 		(at 114.3 175.26 0)
-		(unit 3)
+		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e5695745-e285-5775-8a48-78cf55093cda")
+		(uuid "198a75d2-bc39-506b-8ad2-5a7f5b8275e6")
 		(property "Reference" "U8"
 			(at 109.22 168.91 0)
 			(show_name no)
@@ -7565,14 +7790,14 @@
 				)
 			)
 		)
-		(pin "8"
-			(uuid "0024a5a5-fc0a-53cf-94d7-0894d6d4483d")
+		(pin "1"
+			(uuid "631ffef5-65cf-5b43-9dc4-6ae8d34124b7")
 		)
-		(pin "9"
-			(uuid "daf8f57d-b837-5ecd-831a-ee57de512d68")
+		(pin "2"
+			(uuid "868ee84a-97c1-555b-8cf7-b89a71631d82")
 		)
-		(pin "10"
-			(uuid "6c090cc3-d129-5806-a432-cf6d10b21229")
+		(pin "3"
+			(uuid "fd0b5863-bd7e-527c-8ced-11db84610ed4")
 		)
 		(property "MPN" "SN74HC00N"
 			(at 114.3 175.26 0)
@@ -7622,7 +7847,7 @@
 			(project "SequentialLiquidControl"
 				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
 					(reference "U8")
-					(unit 3)
+					(unit 1)
 				)
 			)
 		)
@@ -8029,7 +8254,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da62c2bc-c45a-5921-ad4a-a295024de414")
+		(uuid "67299b22-e5b6-58c8-aaa9-5aa88a56c5e3")
 	)
 	(label "S0"
 		(at 129.54 152.4 180)
@@ -8039,7 +8264,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8a9525e6-9303-540a-a4e5-0172252aa331")
+		(uuid "be199587-b9a4-5622-b415-43a76f9620a7")
 	)
 	(wire
 		(pts
@@ -8050,7 +8275,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1319c239-8307-5999-9270-e3021323761d")
+		(uuid "21f76205-9313-51af-b79c-4700a88aa547")
 	)
 	(global_label "START"
 		(shape bidirectional)
@@ -8061,7 +8286,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7be04212-5e07-5e45-a97d-21ff9dff1577")
+		(uuid "359d054b-b326-5968-afea-a2aa9faea1cf")
 	)
 	(wire
 		(pts
@@ -8072,7 +8297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "363cf86a-391a-54e3-8e11-51f8eab9d8b4")
+		(uuid "87975b39-edc3-5bd6-a9da-aa422add70ea")
 	)
 	(label "B"
 		(at 104.14 172.72 180)
@@ -8082,7 +8307,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bfd6bb16-372c-5bc8-9c16-2a1692834d9b")
+		(uuid "830045ab-0106-573a-8bf6-80bda708aa22")
 	)
 	(wire
 		(pts
@@ -8093,7 +8318,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c045d593-1896-5366-8064-45dd2720504b")
+		(uuid "8fb77513-0885-5d14-a52e-b5343f29706f")
 	)
 	(global_label "L2"
 		(shape bidirectional)
@@ -8104,7 +8329,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8c3e8319-41b8-5889-934e-e53fad58e369")
+		(uuid "1a258ddb-e502-502b-aae4-2cd20f2c4f5c")
 	)
 	(wire
 		(pts
@@ -8115,7 +8340,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9fcdd66b-3195-5e5b-a976-7ce92c26eac7")
+		(uuid "7e74a493-2f37-5872-9496-d59230396742")
 	)
 	(label "A_N"
 		(at 129.54 170.18 180)
@@ -8125,7 +8350,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "86dc52f2-a8fc-5153-a645-1fcd728a96f7")
+		(uuid "45085051-1cb5-5bb3-9691-6216ab26c5de")
 	)
 	(wire
 		(pts
@@ -8136,7 +8361,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "00c56fab-7bfb-5bf6-81c6-199441fb8c34")
+		(uuid "f9df0443-3e9c-53c5-9770-bf4751bf7f7e")
 	)
 	(label "C"
 		(at 129.54 172.72 180)
@@ -8146,7 +8371,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "277e1a0b-b638-5463-af3f-057a8d2a26c0")
+		(uuid "5ecf01d4-357f-5a69-9b89-a119630585e2")
 	)
 	(wire
 		(pts
@@ -8157,7 +8382,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b81b6e41-b235-589c-9102-57921e4c236a")
+		(uuid "6d16b3b5-9abf-562f-8ee7-35f0e19ccfd6")
 	)
 	(global_label "S7_V0"
 		(shape bidirectional)
@@ -8168,7 +8393,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b06d2b08-cb4d-58f7-8351-5f93ce083e2d")
+		(uuid "1840fe75-048e-532e-9272-6a0934f5383d")
 	)
 	(wire
 		(pts
@@ -8179,7 +8404,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c5e6252-2a8d-5fb7-a3d8-002e5a22907c")
+		(uuid "0052cc35-7e49-5c2f-8c82-0a5682fa4651")
 	)
 	(label "EMPTY_DONE_N"
 		(at 129.54 193.04 180)
@@ -8189,7 +8414,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e74c64c3-e904-5ffd-814f-5e53155e5169")
+		(uuid "7ef7e516-cb12-56d6-980c-1f110ddbe2a4")
 	)
 	(wire
 		(pts
@@ -8200,7 +8425,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19024cf9-90ea-540c-8716-9e26b737fba2")
+		(uuid "ed685ac7-cdb7-5699-9171-8dd25810e8b4")
 	)
 	(label "B_L2_N"
 		(at 123.19 175.26 0)
@@ -8210,7 +8435,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "693a5804-eb26-5635-88d9-8753708864d0")
+		(uuid "4e63cbe3-1bb9-5719-9fe0-a827cff10514")
 	)
 	(wire
 		(pts
@@ -8221,7 +8446,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "877a59cd-7dca-5439-bb68-660e2abb5c6a")
+		(uuid "876f8807-8df1-5eba-b69a-7d8ee10f1be7")
 	)
 	(wire
 		(pts
@@ -8232,7 +8457,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9190d7df-d628-5f4c-a549-44204c8453d6")
+		(uuid "b81b6e41-b235-589c-9102-57921e4c236a")
 	)
 	(wire
 		(pts
@@ -8243,7 +8468,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2610c94-fe13-5427-a5c3-63b3a241ad3c")
+		(uuid "c9b6583e-9d6d-57e8-b501-b0b1df4cf6d9")
 	)
 	(label "GO_N"
 		(at 148.59 154.94 0)
@@ -8253,7 +8478,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6294317d-caf5-5fba-a5b8-eb31e08c7052")
+		(uuid "df7be7b5-ffc7-5903-902c-d49dffc00ac8")
 	)
 	(wire
 		(pts
@@ -8264,7 +8489,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97c163cc-b118-5841-9442-35195c3b851d")
+		(uuid "6f1dd18f-50a9-5fa4-9397-2f2c20efd17b")
 	)
 	(wire
 		(pts
@@ -8275,7 +8500,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bdf2ca7f-3bdf-53d7-83fb-625cbfbb00db")
+		(uuid "19024cf9-90ea-540c-8716-9e26b737fba2")
 	)
 	(wire
 		(pts
@@ -8286,7 +8511,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "26fadd35-d832-57e1-ad3d-ad4866109c9b")
+		(uuid "0edb5253-bbe6-5ba3-b2d2-5f1ff8ad5a78")
 	)
 	(label "FILL_C_N"
 		(at 148.59 172.72 0)
@@ -8296,7 +8521,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "48bc9ad9-2a2a-5e71-9277-7056718846c0")
+		(uuid "7360ca80-6fd1-57f1-981f-6a0d911b0b5b")
 	)
 	(wire
 		(pts
@@ -8307,7 +8532,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f583633e-cb04-5498-9de3-6d2eb52805c4")
+		(uuid "9190d7df-d628-5f4c-a549-44204c8453d6")
 	)
 	(wire
 		(pts
@@ -8318,7 +8543,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fe468c2f-1dca-5832-aee6-22c6bd737a32")
+		(uuid "a2610c94-fe13-5427-a5c3-63b3a241ad3c")
 	)
 	(wire
 		(pts
@@ -8329,7 +8554,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b9d823d-22c9-5239-b827-3c738b6cc758")
+		(uuid "0305ca9f-223a-58a9-81ec-f35c3853abe8")
 	)
 	(label "EMPTY_HOLD_N"
 		(at 148.59 190.5 0)
@@ -8339,7 +8564,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56354111-294a-560c-b0f9-3322fa603f51")
+		(uuid "a4dacf86-f6ef-5d47-9ae7-52861cd24078")
 	)
 	(wire
 		(pts
@@ -8350,7 +8575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "11b514a4-eb83-5493-9636-77dc0f7e7b51")
+		(uuid "bdf2ca7f-3bdf-53d7-83fb-625cbfbb00db")
 	)
 	(label "DC"
 		(at 193.04 172.72 0)
@@ -8360,7 +8585,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c15c6647-38ee-5393-991c-395dae0c385a")
+		(uuid "83f76288-78a6-54b6-9ea4-791f70a38b54")
 	)
 	(wire
 		(pts
@@ -8371,7 +8596,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "273bb9b1-0e03-55e2-9371-cacfd771da44")
+		(uuid "b5fc51f9-e522-562a-9e0d-dc46316a1199")
 	)
 	(label "TZ_N"
 		(at 167.64 173.99 180)
@@ -8381,7 +8606,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c6d9071e-63fe-536c-b356-aa8935a4b03c")
+		(uuid "96021684-a8d8-50b5-9611-d08275804434")
 	)
 	(text "Fin del vaciado: /(S7·L0)"
 		(exclude_from_sim no)
@@ -8393,7 +8618,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "bbcf5620-63fb-5f0b-adf2-579f1d303904")
+		(uuid "f23f4bfb-09e9-5102-bf1a-b393d347ad60")
 	)
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
@@ -8532,7 +8757,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3414fe4-5b99-5e72-be82-0134c6fe3bfd")
+		(uuid "4b9d823d-22c9-5239-b827-3c738b6cc758")
 	)
 	(global_label "S7_V0"
 		(shape bidirectional)
@@ -8543,7 +8768,7 @@
 			)
 			(justify right)
 		)
-		(uuid "17ac7408-8e83-583d-8d98-ee2a273548a6")
+		(uuid "837031f2-d2a3-5bd0-bc43-517aee8ccdb0")
 	)
 	(wire
 		(pts
@@ -8554,7 +8779,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "11d740b2-42e5-53da-aa3c-181d2c237ea3")
+		(uuid "11b514a4-eb83-5493-9636-77dc0f7e7b51")
 	)
 	(global_label "L0"
 		(shape bidirectional)
@@ -8565,7 +8790,7 @@
 			)
 			(justify right)
 		)
-		(uuid "37df0f4e-aa8d-507a-9d78-bc8a82286b06")
+		(uuid "034d1eb9-6bf5-54e9-b186-2a2204c5acd7")
 	)
 	(wire
 		(pts
@@ -8576,7 +8801,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e0b175a-1aab-51cb-a741-fe152e4d7b85")
+		(uuid "273bb9b1-0e03-55e2-9371-cacfd771da44")
 	)
 	(label "EMPTY_DONE_N"
 		(at 292.1 50.8 0)
@@ -8586,9 +8811,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5940417a-6ed6-5d59-8c4a-de007b70b662")
+		(uuid "c6d9071e-63fe-536c-b356-aa8935a4b03c")
 	)
-	(text "TZ invertido, para la entrada de DC"
+	(text "/TZ = /(S6 · cuenta en 0), para la entrada de DC"
 		(exclude_from_sim no)
 		(at 266.7 66.04 0)
 		(effects
@@ -8598,7 +8823,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "421df826-9120-5319-adad-324c9b37cc57")
+		(uuid "bbcf5620-63fb-5f0b-adf2-579f1d303904")
 	)
 	(symbol
 		(lib_id "LiquidMixer:74HC10")
@@ -8740,7 +8965,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b46fea3d-1488-5999-9e96-32f39a4c7eb9")
+		(uuid "c3414fe4-5b99-5e72-be82-0134c6fe3bfd")
 	)
 	(label "TZ_N"
 		(at 292.1 76.2 0)
@@ -8750,7 +8975,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "90540073-75f4-5c7f-99c9-07327b5dfe99")
+		(uuid "e8a15191-c0a4-5864-8e8a-49ee293ef800")
 	)
 	(wire
 		(pts
@@ -8761,9 +8986,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad41c224-dfa0-5d8c-9f4e-3a609d5e027c")
+		(uuid "11d740b2-42e5-53da-aa3c-181d2c237ea3")
 	)
-	(global_label "TZ"
+	(global_label "S6_MX"
 		(shape bidirectional)
 		(at 266.7 73.66 180)
 		(effects
@@ -8772,7 +8997,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8ac84a3b-7ae5-577f-8255-0d45d0e88a2f")
+		(uuid "37df0f4e-aa8d-507a-9d78-bc8a82286b06")
 	)
 	(wire
 		(pts
@@ -8783,9 +9008,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa3596bf-eda5-5618-bb71-177136af1fe1")
+		(uuid "9e0b175a-1aab-51cb-a741-fe152e4d7b85")
 	)
-	(global_label "TZ"
+	(global_label "CUENTA_CERO"
 		(shape bidirectional)
 		(at 266.7 76.2 180)
 		(effects
@@ -8794,7 +9019,7 @@
 			)
 			(justify right)
 		)
-		(uuid "33a60a99-5ec3-5e5c-b878-7d12b7b78b50")
+		(uuid "ceb317ae-38ea-554f-84b7-88beb8b19837")
 	)
 	(wire
 		(pts
@@ -8805,9 +9030,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4da45659-f175-55f0-affd-08b265047b5e")
+		(uuid "f08c4ef5-3da5-5464-b19b-2f7269d8f914")
 	)
-	(global_label "TZ"
+	(global_label "CUENTA_CERO"
 		(shape bidirectional)
 		(at 266.7 78.74 180)
 		(effects
@@ -8816,7 +9041,7 @@
 			)
 			(justify right)
 		)
-		(uuid "36d7565b-8701-57b2-9c92-45695ad24263")
+		(uuid "47e64a04-0233-580a-af1f-3c98244c110b")
 	)
 	(text "Alarma de estado inválido: A·/B"
 		(exclude_from_sim no)
@@ -8828,7 +9053,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "dfd993fb-42f6-5c17-93cc-965b11c3ff10")
+		(uuid "66cb6b77-f554-5e33-bba4-b3daf69fca0b")
 	)
 	(symbol
 		(lib_id "LiquidMixer:74HC00")
@@ -8967,7 +9192,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0544a133-0ed6-55f7-b148-59f430c73922")
+		(uuid "ad41c224-dfa0-5d8c-9f4e-3a609d5e027c")
 	)
 	(label "A"
 		(at 269.24 111.76 180)
@@ -8977,7 +9202,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f4a61aae-6b84-5c7b-8342-4289f769fd5c")
+		(uuid "af5d95f8-383a-5348-80f1-62e7e3ea0e48")
 	)
 	(wire
 		(pts
@@ -8988,7 +9213,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a90fd34-e0d5-5f7d-8d05-159b653d8681")
+		(uuid "aa3596bf-eda5-5618-bb71-177136af1fe1")
 	)
 	(label "B_N"
 		(at 269.24 116.84 180)
@@ -8998,7 +9223,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7c5a5648-bec2-5ffd-a70a-8ed088053c75")
+		(uuid "36699fe0-4559-53c3-a0c6-3007a58cf15d")
 	)
 	(symbol
 		(lib_id "Device:LED")
@@ -9158,7 +9383,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 312.42 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9259,7 +9484,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4819a185-edce-51ac-a352-c440fd950fd2")
+		(uuid "4da45659-f175-55f0-affd-08b265047b5e")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -9271,8 +9496,8 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "aa56bb85-594b-5ef5-913f-56763776828d")
-		(property "Reference" "#PWR4008"
+		(uuid "dad7c438-ddf9-5dee-bce9-3565c35113ef")
+		(property "Reference" "#PWR4012"
 			(at 312.42 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -9327,12 +9552,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9010646-f590-546d-a571-3add3ecb638e")
+			(uuid "9a0d1040-77bf-5015-b692-8a1bc2116147")
 		)
 		(instances
 			(project "SequentialLiquidControl"
 				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/7d5b8d43-06cd-5f75-b833-4b8e9ad9391b"
-					(reference "#PWR4008")
+					(reference "#PWR4012")
 					(unit 1)
 				)
 			)
@@ -9347,7 +9572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "07a62ec7-aa76-58d7-a91e-107bb84bb99b")
+		(uuid "0505009b-883a-5c4e-914a-ca0ee0a08046")
 	)
 	(wire
 		(pts
@@ -9358,7 +9583,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "81d346f3-5e11-57f4-ad32-26a8c33cc296")
+		(uuid "bba3b116-3127-5065-b20d-57f6b2488170")
 	)
 	(wire
 		(pts
@@ -9369,17 +9594,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dec62a26-31b1-5d9e-baad-d1684a5bed5a")
+		(uuid "0544a133-0ed6-55f7-b148-59f430c73922")
 	)
-	(label "ALARM_N"
+	(global_label "ALARM_N"
+		(shape bidirectional)
 		(at 289.56 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "841a48fd-51ea-5e9b-a5aa-9fe11775e43a")
+		(uuid "be94bc79-e6a1-5738-bcf7-93abe0a693a5")
 	)
 	(label "LED_ALARM"
 		(at 312.42 98.425 0)
@@ -9389,7 +9615,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "365f927c-e2fb-5539-a179-746a36980d8f")
+		(uuid "4948f553-44f5-5e0f-a081-18f51a70c651")
 	)
 	(text "Los estados 100 y 101 no tienen salidas activas y quedan retenidos con ALARMA encendida hasta STOP."
 		(exclude_from_sim no)
@@ -9400,7 +9626,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "701d44bd-97f8-5312-b635-83531885fc52")
+		(uuid "d8d3ff79-19b0-5b2d-99b8-7522f52474f9")
 	)
 	(text "SW1.4 (TEST) fuerza el estado inválido desde Init para demostrar la alarma."
 		(exclude_from_sim no)
@@ -9411,7 +9637,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "53725877-7e0f-5b65-a9fe-c48ecb544708")
+		(uuid "840d7802-35e9-5365-b473-62e2e3c224fa")
 	)
 	(embedded_fonts no)
 )

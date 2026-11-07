@@ -32,14 +32,27 @@ DEVICES = {
                    5: ('E2_N', 'input'), 6: ('E3', 'input'), 7: ('Y7', 'output'), 8: ('GND', 'power_in'),
                    9: ('Y6', 'output'), 10: ('Y5', 'output'), 11: ('Y4', 'output'), 12: ('Y3', 'output'),
                    13: ('Y2', 'output'), 14: ('Y1', 'output'), 15: ('Y0', 'output'), 16: ('VCC', 'power_in')}),
-    # SN74HC161: contador ascendente de 4 bits con carga síncrona y RCO = ENT · (cuenta = 15)
-    'HC161': pins({1: ('CLR_N', 'input'), 2: ('CLK', 'input'), 3: ('A', 'input'), 4: ('B', 'input'),
-                   5: ('C', 'input'), 6: ('D', 'input'), 7: ('ENP', 'input'), 8: ('GND', 'power_in'),
-                   9: ('LOAD_N', 'input'), 10: ('ENT', 'input'), 11: ('QD', 'output'), 12: ('QC', 'output'),
-                   13: ('QB', 'output'), 14: ('QA', 'output'), 15: ('RCO', 'output'), 16: ('VCC', 'power_in')}),
+    # SN74HC191: contador de 4 bits arriba/abajo con carga asíncrona. D/U alto cuenta hacia abajo.
+    # MAX/MIN sube con la cuenta en 0 al contar hacia abajo, o en 15 al contar hacia arriba.
+    'HC191': pins({15: ('A', 'input'), 1: ('B', 'input'), 10: ('C', 'input'), 9: ('D', 'input'),
+                   11: ('LOAD_N', 'input'), 4: ('CTEN_N', 'input'), 5: ('D/U', 'input'), 14: ('CLK', 'input'),
+                   3: ('QA', 'output'), 2: ('QB', 'output'), 6: ('QC', 'output'), 7: ('QD', 'output'),
+                   12: ('MAX/MIN', 'output'), 13: ('RCO_N', 'output'), 8: ('GND', 'power_in'), 16: ('VCC', 'power_in')}),
+    # CD4511B: BCD a 7 segmentos con salidas activas en alto; en blanco para códigos mayores que 9
+    'CD4511': pins({7: ('A', 'input'), 1: ('B', 'input'), 2: ('C', 'input'), 6: ('D', 'input'),
+                    3: ('LT_N', 'input'), 4: ('BL_N', 'input'), 5: ('LE', 'input'),
+                    13: ('a', 'output'), 12: ('b', 'output'), 11: ('c', 'output'), 10: ('d', 'output'),
+                    9: ('e', 'output'), 15: ('f', 'output'), 14: ('g', 'output'), 8: ('VSS', 'power_in'), 16: ('VDD', 'power_in')}),
+    # CD74HCT4051: multiplexor analógico de 8 canales. Selectores con niveles TTL, para 3,3 V y 5 V.
+    'HCT4051': pins({13: ('A0', 'input'), 14: ('A1', 'input'), 15: ('A2', 'input'), 12: ('A3', 'input'),
+                     1: ('A4', 'input'), 5: ('A5', 'input'), 2: ('A6', 'input'), 4: ('A7', 'input'),
+                     11: ('S0', 'input'), 10: ('S1', 'input'), 9: ('S2', 'input'), 6: ('E_N', 'input'), 7: ('VEE', 'input'),
+                     3: ('COM', 'output'), 8: ('GND', 'power_in'), 16: ('VCC', 'power_in')}),
 }
 SIMBOLOS_KICAD = {'HC00': '74LS00', 'HC10': '74LS10', 'HC20': '74LS20', 'HC14': '74LS14'}
 PARTS = {'HC00': 'SN74HC00N', 'HC10': 'SN74HC10N', 'HC20': 'SN74HC20N', 'HC14': 'SN74HC14N',
-         'HC175': 'SN74HC175N', 'HC238': 'CD74HC238E', 'HC161': 'SN74HC161N'}
+         'HC175': 'SN74HC175N', 'HC238': 'CD74HC238E', 'HC191': 'SN74HC191N', 'CD4511': 'CD4511BE', 'HCT4051': 'CD74HCT4051E'}
 NOMBRES_SIMBOLO = {'HC00': '74HC00', 'HC10': '74HC10', 'HC20': '74HC20', 'HC14': '74HC14',
-                   'HC175': '74HC175', 'HC238': '74HC238', 'HC161': '74HC161'}
+                   'HC175': '74HC175', 'HC238': '74HC238', 'HC191': '74HC191', 'CD4511': 'CD4511B', 'HCT4051': 'CD74HCT4051'}
+# Canales del 4051 en orden, del 0 al 7
+CANALES_4051 = [13, 14, 15, 12, 1, 5, 2, 4]

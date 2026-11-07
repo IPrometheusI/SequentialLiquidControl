@@ -34,7 +34,9 @@ def main():
     filtros = ana['entradas'][0]
     rep = ana['reset']
     rel = ana['reloj']
+    esp = ana['esp32']
     total = f"{bom['total_crc']:,.2f}".replace(',', ' ').replace('.', ',')
+    MUTACIONES = 24
     texto = (f"""# Validación — revisión {D.REVISION}
 
 **CAD comprobado; hardware sin medir.** Placa de {str(w).replace('.0', '')} × {str(h).replace('.', ',')} mm, dos capas, THT, {n_ic} CI en DIP más dos reguladores.
@@ -49,19 +51,27 @@ Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese 
 | Ciclos completos con 2 y 3 ingredientes y todos los valores de D | {fis['ciclos']} ciclos, 0 fallos |
 | STOP asíncrono desde cada estado | {fis['stop_estados']} estados, pasa |
 | Estados inválidos: alarma, cargas apagadas, retención hasta STOP | {fis['alarma_casos']} casos, pasa |
-| Contador: carga, cuenta y TZ para cada valor | {fis['contador_valores']} valores, 0 fallos |
+| Contador: carga, cuenta regresiva y TZ para cada valor | {fis['contador_valores']} valores, 0 fallos |
+| Ecuaciones de la máquina de estados, impresas en la cara inferior, contra el circuito | {fis['ecuaciones_casos']} casos, 0 fallos |
+| Display: cableado por pines y cifra mostrada, dentro y fuera de Mix | {fis['display_casos']} casos, 0 fallos |
+| Zócalos de la ESP32: selector, divisor, señal de los 16 canales y OLED | {fis['lectura_casos']} lecturas, 0 fallos |
 | XSPICE con retardos, desde el netlist | 2 y 3 ingredientes, STOP en mezcla: pasa |
 | ERC / DRC eléctrico / sin conectar / paridad | **0 / 0 / 0 / 0** ({silk} avisos de serigrafía) |
 | Redes de diseño, netlist y pads de la PCB | 0 diferencias |
 | Medidas contra los límites de fabricación | {jlc} ([detalle](jlcpcb.txt)) |
 | BOM con cantidades y stock de Mouser | {bom['mpn']} MPN, ₡{total} |
 
-También se probó que estas pruebas detectan errores: doce cableados equivocados a propósito (entradas cruzadas, TZ desconectado,
-sin carga del contador, reset al aire, bits de tiempo cruzados, entre otros) hicieron fallar la validación los doce. Esa prueba se corrió una vez y no forma parte del build.
+También se probó que estas pruebas detectan errores: {MUTACIONES} cableados equivocados a propósito (entradas cruzadas, TZ desconectado,
+carga del contador al aire, bits de tiempo y de cuenta cruzados, segmentos y canales de lectura intercambiados, divisor ausente, VIN de la ESP32 conectado, entre otros) hicieron fallar la validación todos. Esa prueba se corrió una vez y no forma parte del build.
 
 ## Comportamiento que conviene tener presente
 
 - **MX dura D + 1 periodos de reloj,** de 1 a 16 s. MX es salida Moore del estado Mix, como en `EQUATIONS.txt`.
+- **El display muestra D fuera de Mix y cuenta de D a 0 durante Mix.** De 10 a 15 el CD4511 lo deja en blanco, según su hoja de datos: con D = 15 no se ve nada los primeros 6 s.
+  El 6 se muestra sin el trazo superior y el 9 sin el inferior, también según esa hoja.
+- **Lectura con la ESP32:** un divisor de 10 kΩ y 18 kΩ deja el nivel alto de Z1 y Z2 en {esp['z_alto_v']} V, entre {esp['z_alto_min_v']} y {esp['z_alto_max_v']} V con las tolerancias. La ESP32 pide al menos {esp['vih_v']} V y admite hasta {esp['vmax_v']} V. Sus selectores llegan a los 4051 con {esp['sel_alto_v']} V, sobre los 2 V que piden.
+- **La ESP32 y la placa se encienden por separado.** Con la placa apagada, cada selector en alto entra por los diodos de protección con {esp['i_sel_apagada_ma']} mA como máximo, gracias a la serie de 1 kΩ. Con la ESP32 apagada, Z1 y Z2 le entregan {esp['i_z_apagada_ma']} mA como máximo.
+- **Separación entre filas de la ESP32:** cambia según el fabricante, y las fuentes consultadas dan 25,4 o 22,86 mm. La fila izquierda tiene dos columnas unidas: se suelda el zócalo en la que corresponda, midiendo antes la placa.
 - **Reloj fijo, sin calibrar.** Periodo nominal de {rel['periodo_nominal_s']} s. Con las tolerancias queda entre {rel['periodo_min_s']} y {rel['periodo_max_s']} s; casi todo viene de C (±10 %).
   Es un valor calculado: el efecto de la tensión sobre un cerámico X5R no está incluido y puede acortar el periodo unos por ciento.
 - **La bomba se apaga hasta 1 s después de que el sensor actúa,** porque la máquina solo avanza con el reloj.
@@ -83,12 +93,16 @@ En el peor caso de tolerancias del ULN2003 la carga recibe hasta 0,4 V menos.
 
 - LM1117 con la batería llena y 400 mA: {pot['p_reg_w']} W, unos {pot['t_reg_c']} °C en la unión a 25 °C de ambiente, sin disipador. Limita la corriente a {pot['ilim_a']} A como mínimo.
 - ULN2003AN con 400 mA: {pot['p_uln_w']} W, unos {pot['t_uln_c']} °C. El decodificador garantiza una sola salida activa.
-- Consumo en reposo: unos {pot['i_reposo_ma']} mA. Con 650 mAh rinde cerca de {pot['horas_reposo']} h en reposo o {pot['horas_bomba']} h de bomba continua, si la batería entrega su capacidad nominal.
+- Display: unos {ana['display']['i_segmento_ma']} mA por segmento y {ana['display']['i_cifra_8_ma']} mA mostrando un 8. El brillo hay que comprobarlo en banco; se puede subir cambiando R18 a R24, sin tocar la placa.
+- Consumo en reposo: de unos {pot['i_reposo_ma']} mA con el display en blanco a {pot['i_reposo_8_ma']} mA mostrando un 8. Con 650 mAh rinde de {pot['horas_reposo']} a {pot['horas_reposo_blanco']} h en reposo o {pot['horas_bomba']} h de bomba continua, si la batería entrega su capacidad nominal.
+- La ESP32 y el OLED no consumen de la batería: se alimentan por el USB de la computadora.
 
 **Batería BAT-CB2734.** CRCibernética publica 8,4 V, 650 mAh y carga por USB C, pero no publica química, tensión de corte ni corriente máxima.
 Esos datos sugieren Li-ion de dos celdas, que estaría en 8,4 V recién cargada y cerca de 7,4 V la mayor parte de la descarga; no está confirmado.
 Antes de la demostración hay que comprobar que entrega el arranque de una bomba sin que su protección corte.
 Admite sin cambios un adaptador de 9 V: el LM1117 disiparía {pot['p_reg_9v_w']} W.
+
+**ESP32 y computadora.** Los zócalos unen el GND de la placa con el de la ESP32 y, por su USB, con el de la computadora. Con la batería no se forma ningún lazo, pero el ruido de los motores puede llegar a la ESP32 por ese GND. Hay que probarlo en banco.
 
 **Separación entre cargas y lógica.** Son ramas separadas, no aisladas: cada una tiene su regulador (LM1117 y MCP1702), D2 y C3 impiden que una caída
 de la batería por el arranque de un motor llegue a la lógica, y el retorno de las cargas va por una pista propia de 1 mm hasta J1. Pero comparten batería y GND:
@@ -102,7 +116,7 @@ no hay aislamiento galvánico, y el ruido de los motores todavía puede llegar p
 ## Pendiente de banco
 
 Medir la corriente que entrega la batería, el arranque y el bloqueo de bombas y motor, la temperatura del LM1117 y del ULN2003, el ruido sobre el reloj al arrancar
-cada motor, el periodo real del reloj y la polaridad de cada flotador. No se afirma funcionamiento físico hasta hacerlo.
+cada motor, el periodo real del reloj, el brillo del display y la polaridad de cada flotador. Probar la ESP32 en sus zócalos: lectura de los canales, el OLED y si se reinicia al arrancar un motor. No se afirma funcionamiento físico hasta hacerlo.
 
 Las simulaciones usan modelos funcionales: no cubren metaestabilidad, ruido ni el comportamiento real de las bombas.
 Mapas de pines: `tools/devices.py`, cotejados con las hojas de datos en `datasheets/revB/`.

@@ -95,7 +95,7 @@ No se ha hecho ningún pedido. La PCB y el envío no están incluidos.
 | Proveedor | Qué se compra | Total |
 |---|---|---:|
 | Mouser Costa Rica | Componentes de la PCB: {len(filas)} referencias | **₡{crc(total)}** sin envío ni impuestos |
-| CRCibernética | Batería, adaptador, motor, bombas y sensores | **US$ {usd:.2f}** sin IVA · **US$ {usd_iva:.2f}** con 13 % de IVA |
+| CRCibernética | Batería, adaptador, display, OLED, motor, bombas y sensores | **US$ {usd:.2f}** sin IVA · **US$ {usd_iva:.2f}** con 13 % de IVA |
 
 ## CRCibernética (Costa Rica)
 
@@ -121,7 +121,12 @@ salen más baratas que las necesarias, por el escalón de precio. El menor stock
 - Borneras TB0011-350-02GR: paso de 3,50 mm, tornillo M2, cable 24–18 AWG. Dos bloques a 7 mm encajan entre sí.
 - MCP1702-5002E/TO: TO-92 con patas a 1,27 mm; abrirlas a 2,54 mm antes de soldar. 1 = GND, 2 = entrada, 3 = salida.
 - FG18X5R1E475KRT06: **confirmar la separación de patas al comprar.** No se pudo leer su hoja de datos; la huella asume 5 mm por el sufijo T06, igual que el FG24X7R1H105KRT06 de MUX7.
-- RN1 y RN2 tienen un elemento más de los necesarios: esa red es más barata que una del tamaño justo.
+- RN1, RN2, RN3 y RN4 tienen elementos de más: esas redes son más baratas o tienen más stock que una del tamaño justo.
+- CD74HCT4051E: en Mouser no se vende `SN74HC4051N`. Esta versión HCT cuesta lo mismo que la CD74HC4051E, tiene el mismo pinout y sus selectores aceptan los 3,3 V de la ESP32.
+- La ESP32 DevKit V1 de 30 pines no está incluida. CRCibernética vende la [DEV-CB0204](https://crcibernetica.com/esp32-wifi-and-bluetooth-dev-board/) ($14,95), pero no publica cuántos pines tiene ni la separación entre filas: hay que confirmarlo antes de comprarla.
+- Zócalos SSK02-FPH-254-A15: se suelda uno en la columna de J11 que corresponda a la separación de la ESP32, 25,4 o 22,86 mm, y el otro en J12.
+- Para unir el OLED con J13 hacen falta cuatro cables hembra-hembra, que no están en la lista.
+- CD4511BE: deja el display en blanco con los códigos de 10 a 15.
 - Sensores: CRCibernética indica que el contacto soporta 500 mA y 100 V; aquí solo conmuta unos 0,5 mA.
 - La página de CRCibernética no publica cuántos motores, baterías y adaptadores quedan, solo que hay existencias.
 - Los zócalos DIP son opcionales y no están cotizados.

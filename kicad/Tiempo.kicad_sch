@@ -5,8 +5,8 @@
 	(uuid "45e9905c-761f-5710-869c-400683f5d04f")
 	(paper "A3")
 	(title_block
-		(title "Reloj de 1 Hz y temporizador de mezcla")
-		(date "2026-11-06")
+		(title "Reloj de 1 Hz, temporizador de mezcla y display de la cuenta")
+		(date "2026-11-07")
 		(rev "B")
 		(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
 		(comment 1 "Autores: Maickol Fernández y Jordi Pérez")
@@ -523,7 +523,348 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "LiquidMixer:74HC161"
+		(symbol "LiquidMixer:5101AS"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "DS"
+				(at -7.874 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "5101AS"
+				(at 4.064 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Decodificador_7S:5101AS"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.xlitx.com/datasheet/5101AS.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Red 0.50 inch common-cathode display; pins 3,8 = cathodes"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "display LED 7-segment"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "5101AS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "5101AS_0_1"
+				(rectangle
+					(start -10.16 12.7)
+					(end 10.16 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -0.508)
+						(xy 3.81 -0.508)
+						(xy 2.54 -8.128)
+						(xy -5.08 -8.128)
+						(xy -3.81 -0.508)
+						(xy -3.81 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 8.128)
+						(xy 5.08 8.128)
+						(xy 3.81 0.508)
+						(xy -3.81 0.508)
+						(xy -2.54 8.128)
+						(xy -2.54 8.128)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.572 -8.128)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "5101AS_1_1"
+				(pin passive line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "e"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "d"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "C.K."
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "c"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "DP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "b"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name "a"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "C.K."
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "f"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "g"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+			(property "MPN" "5101AS"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "XLITX Technology"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "LiquidMixer:74HC191"
 			(pin_names
 				(offset 1.016)
 			)
@@ -531,7 +872,7 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "U"
-				(at -10.16 13.969999999999999 0)
+				(at -10.16 11.43 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -539,8 +880,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "74HC161"
-				(at -10.16 -13.969999999999999 0)
+			(property "Value" "74HC191"
+				(at -10.16 -11.43 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -575,10 +916,10 @@
 					)
 				)
 			)
-			(symbol "74HC161_1_1"
+			(symbol "74HC191_1_1"
 				(rectangle
-					(start -10.16 12.7)
-					(end 10.16 -12.7)
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -588,9 +929,27 @@
 					)
 				)
 				(pin input line
-					(at -15.24 10.16 0)
+					(at -15.24 7.62 0)
 					(length 5.08)
-					(name "CLR_N"
+					(name "A"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 5.08 0)
+					(length 5.08)
+					(name "B"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -606,52 +965,16 @@
 					)
 				)
 				(pin input line
-					(at -15.24 7.619999999999999 0)
+					(at -15.24 2.54 0)
 					(length 5.08)
-					(name "CLK"
+					(name "C"
 						(effects
 							(font
 								(size 1.0 1.0)
 							)
 						)
 					)
-					(number "2"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 5.079999999999999 0)
-					(length 5.08)
-					(name "A"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 2.539999999999999 0)
-					(length 5.08)
-					(name "B"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "4"
+					(number "10"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -662,61 +985,7 @@
 				(pin input line
 					(at -15.24 0.0 0)
 					(length 5.08)
-					(name "C"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 -2.540000000000001 0)
-					(length 5.08)
 					(name "D"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 -5.080000000000002 0)
-					(length 5.08)
-					(name "ENP"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 -7.620000000000001 0)
-					(length 5.08)
-					(name "LOAD_N"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -732,27 +1001,9 @@
 					)
 				)
 				(pin input line
-					(at -15.24 -10.16 0)
+					(at -15.24 -2.539999999999999 0)
 					(length 5.08)
-					(name "ENT"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.0 1.0)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 15.24 10.16 180)
-					(length 5.08)
-					(name "QD"
+					(name "LOAD_N"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -767,17 +1018,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 15.24 7.619999999999999 180)
+				(pin input line
+					(at -15.24 -5.08 0)
 					(length 5.08)
-					(name "QC"
+					(name "CTEN_N"
 						(effects
 							(font
 								(size 1.0 1.0)
 							)
 						)
 					)
-					(number "12"
+					(number "4"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -785,17 +1036,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 15.24 5.079999999999999 180)
+				(pin input line
+					(at -15.24 -7.620000000000001 0)
 					(length 5.08)
-					(name "QB"
+					(name "D/U"
 						(effects
 							(font
 								(size 1.0 1.0)
 							)
 						)
 					)
-					(number "13"
+					(number "5"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -803,10 +1054,10 @@
 						)
 					)
 				)
-				(pin output line
-					(at 15.24 2.539999999999999 180)
+				(pin input line
+					(at -15.24 -10.16 0)
 					(length 5.08)
-					(name "QA"
+					(name "CLK"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -822,16 +1073,106 @@
 					)
 				)
 				(pin output line
-					(at 15.24 0.0 180)
+					(at 15.24 7.62 180)
 					(length 5.08)
-					(name "RCO"
+					(name "QA"
 						(effects
 							(font
 								(size 1.0 1.0)
 							)
 						)
 					)
-					(number "15"
+					(number "3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 5.08 180)
+					(length 5.08)
+					(name "QB"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 2.54 180)
+					(length 5.08)
+					(name "QC"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 0.0 180)
+					(length 5.08)
+					(name "QD"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 -2.539999999999999 180)
+					(length 5.08)
+					(name "MAX/MIN"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "RCO_N"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "13"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -840,7 +1181,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -17.78 90)
+					(at 0 -15.24 90)
 					(length 5.08)
 					(name "GND"
 						(effects
@@ -858,9 +1199,363 @@
 					)
 				)
 				(pin power_in line
-					(at 0 17.78 270)
+					(at 0 15.24 270)
 					(length 5.08)
 					(name "VCC"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "LiquidMixer:CD4511B"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -10.16 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "CD4511B"
+				(at -10.16 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.0 1.0)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.0 1.0)
+					)
+				)
+			)
+			(property "Description" "Pinout del fabricante; ver datasheets/revB"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.0 1.0)
+					)
+				)
+			)
+			(symbol "CD4511B_1_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -15.24 7.62 0)
+					(length 5.08)
+					(name "A"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 5.08 0)
+					(length 5.08)
+					(name "B"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 5.08)
+					(name "C"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 0.0 0)
+					(length 5.08)
+					(name "D"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.539999999999999 0)
+					(length 5.08)
+					(name "LT_N"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -5.08 0)
+					(length 5.08)
+					(name "BL_N"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -7.620000000000001 0)
+					(length 5.08)
+					(name "LE"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "a"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 5.08 180)
+					(length 5.08)
+					(name "b"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 2.54 180)
+					(length 5.08)
+					(name "c"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 0.0 180)
+					(length 5.08)
+					(name "d"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 -2.539999999999999 180)
+					(length 5.08)
+					(name "e"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "f"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 -7.620000000000001 180)
+					(length 5.08)
+					(name "g"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -15.24 90)
+					(length 5.08)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 15.24 270)
+					(length 5.08)
+					(name "VDD"
 						(effects
 							(font
 								(size 1.0 1.0)
@@ -1442,7 +2137,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 50.8 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -1567,7 +2262,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 50.8 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -2782,7 +3477,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 147.32 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3142,7 +3837,7 @@
 		)
 		(uuid "7c729dd7-3530-5cba-926a-3c869d43aee8")
 	)
-	(text "PST carga 15 - D al entrar a Mix; S6 habilita la cuenta. Cuando llega a 15, RCO activa TZ."
+	(text "Fuera de Mix, /LOAD = S6 = 0 mantiene D cargado. En Mix cuenta hacia abajo."
 		(exclude_from_sim no)
 		(at 25.4 139.7 0)
 		(effects
@@ -3153,7 +3848,7 @@
 		)
 		(uuid "76e8e454-482b-5010-8219-f7ebc56f1029")
 	)
-	(text "El motor funciona D + 1 periodos: D segundos de cuenta más el segundo con TZ activo. Máximo: 16 s."
+	(text "Con la cuenta en 0, MAX/MIN activa TZ. El motor funciona D + 1 periodos: 16 s como máximo."
 		(exclude_from_sim no)
 		(at 25.4 143.51 0)
 		(effects
@@ -3165,7 +3860,7 @@
 		(uuid "45a73a43-1140-5aec-bb2b-7e9d7c1aef3f")
 	)
 	(symbol
-		(lib_id "LiquidMixer:74HC161")
+		(lib_id "LiquidMixer:74HC191")
 		(at 66.04 182.88 0)
 		(unit 1)
 		(body_style 1)
@@ -3186,7 +3881,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SN74HC161N"
+		(property "Value" "SN74HC191N"
 			(at 68.58 162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3208,7 +3903,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc161.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc191.pdf"
 			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3278,7 +3973,7 @@
 		(pin "16"
 			(uuid "2d6430d0-e357-5a7e-81ed-0e6932b297c8")
 		)
-		(property "MPN" "SN74HC161N"
+		(property "MPN" "SN74HC191N"
 			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3300,7 +3995,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-SN74HC161N"
+		(property "Mouser" "595-SN74HC191N"
 			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3342,7 +4037,7 @@
 		)
 		(uuid "a82f5667-1a20-55d0-aa6e-6f06b4a05ddf")
 	)
-	(global_label "CLK"
+	(global_label "D0"
 		(shape bidirectional)
 		(at 48.26 175.26 180)
 		(effects
@@ -3364,7 +4059,7 @@
 		)
 		(uuid "92078cf9-8454-527c-a2a0-e89d852711f7")
 	)
-	(global_label "D_N0"
+	(global_label "D1"
 		(shape bidirectional)
 		(at 48.26 177.8 180)
 		(effects
@@ -3386,7 +4081,7 @@
 		)
 		(uuid "91ddbacf-f719-5d23-b19a-d8e10fde5216")
 	)
-	(global_label "D_N1"
+	(global_label "D2"
 		(shape bidirectional)
 		(at 48.26 180.34 180)
 		(effects
@@ -3408,7 +4103,7 @@
 		)
 		(uuid "553a51bb-30cf-5661-b350-196ddc92860d")
 	)
-	(global_label "D_N2"
+	(global_label "D3"
 		(shape bidirectional)
 		(at 48.26 182.88 180)
 		(effects
@@ -3430,7 +4125,7 @@
 		)
 		(uuid "f7b061da-d3d2-5dbe-addb-8cd02028b75f")
 	)
-	(global_label "D_N3"
+	(global_label "S6_MX"
 		(shape bidirectional)
 		(at 48.26 185.42 180)
 		(effects
@@ -3452,113 +4147,9 @@
 		)
 		(uuid "1d2c0f1e-13bb-5684-b81f-d778d5cb1603")
 	)
-	(global_label "S6_MX"
-		(shape bidirectional)
-		(at 48.26 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "61925d5e-1a0f-5dbb-aa7e-77dc7f200ae8")
-	)
-	(wire
-		(pts
-			(xy 50.8 190.5)
-			(xy 48.26 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e95dc3a7-4c66-5182-8a71-0cb77738b397")
-	)
-	(global_label "PST_N"
-		(shape bidirectional)
-		(at 48.26 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e3d84be7-8232-5f21-bb93-2c138d759330")
-	)
-	(wire
-		(pts
-			(xy 50.8 193.04)
-			(xy 48.26 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "87c01337-2ede-5126-a04c-8f4ee0192cc2")
-	)
-	(global_label "S6_MX"
-		(shape bidirectional)
-		(at 48.26 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d984ab94-7eac-5b64-ae85-bd4c984a1556")
-	)
-	(no_connect
-		(at 81.28 172.72)
-		(uuid "ff1c5383-743a-526b-8292-29f3815f6222")
-	)
-	(no_connect
-		(at 81.28 175.26)
-		(uuid "a0e5c58f-4091-5d19-9a0d-f9eca533773c")
-	)
-	(no_connect
-		(at 81.28 177.8)
-		(uuid "0ed2f828-3f33-5712-a86c-85e436efc8a9")
-	)
-	(no_connect
-		(at 81.28 180.34)
-		(uuid "da529235-ef68-5660-9f5d-5b3c3c7f1f93")
-	)
-	(wire
-		(pts
-			(xy 81.28 182.88)
-			(xy 83.82 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13932f6b-fbb7-5b54-a23b-95b9cacb6e7d")
-	)
-	(global_label "TZ"
-		(shape bidirectional)
-		(at 83.82 182.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "080d2a68-ccf9-51fe-8958-43ab40d09666")
-	)
-	(wire
-		(pts
-			(xy 66.04 200.66)
-			(xy 66.04 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b01dc73-3dec-57f0-943f-6ef07d572deb")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 66.04 203.2 0)
+		(at 48.26 187.96 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3568,7 +4159,7 @@
 		(dnp no)
 		(uuid "d1748a17-39de-5114-a242-f87388297aa4")
 		(property "Reference" "#PWR5008"
-			(at 66.04 203.2 0)
+			(at 48.26 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3579,7 +4170,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 66.04 207.01 0)
+			(at 44.45 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3589,7 +4180,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 66.04 203.2 0)
+			(at 48.26 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3600,7 +4191,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 203.2 0)
+			(at 48.26 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3611,7 +4202,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 203.2 0)
+			(at 48.26 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3635,18 +4226,154 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 165.1)
-			(xy 66.04 162.56)
+			(xy 50.8 193.04)
+			(xy 48.26 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f9df19f5-3a57-5ba1-8bad-35ed27036f3d")
+		(uuid "27e33404-6c76-5b8b-b73e-eb6afae0d275")
+	)
+	(global_label "CLK"
+		(shape bidirectional)
+		(at 48.26 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ef319004-f2c2-5179-9a8e-b5f1687548fd")
+	)
+	(wire
+		(pts
+			(xy 81.28 175.26)
+			(xy 83.82 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dc40323-94d3-5050-ab45-bded8ccbc378")
+	)
+	(global_label "Q0"
+		(shape bidirectional)
+		(at 83.82 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "28753927-9867-59a6-bd7f-6d948fda7175")
+	)
+	(wire
+		(pts
+			(xy 81.28 177.8)
+			(xy 83.82 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "723962a7-32bd-5070-b2bc-b326b780ad84")
+	)
+	(global_label "Q1"
+		(shape bidirectional)
+		(at 83.82 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78385942-9028-58c2-bd9c-10a511a8a10c")
+	)
+	(wire
+		(pts
+			(xy 81.28 180.34)
+			(xy 83.82 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad9cd459-548d-5f1a-a208-867dcec34c6b")
+	)
+	(global_label "Q2"
+		(shape bidirectional)
+		(at 83.82 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a8272000-ede9-59cd-93b6-ae223f59e38e")
+	)
+	(wire
+		(pts
+			(xy 81.28 182.88)
+			(xy 83.82 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d15a9de-5fcc-5b49-82bb-8bf14276a726")
+	)
+	(global_label "Q3"
+		(shape bidirectional)
+		(at 83.82 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7466d583-f892-5500-9022-7ff33b50e0ba")
+	)
+	(wire
+		(pts
+			(xy 81.28 185.42)
+			(xy 83.82 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c01e8c85-cd65-58bf-aa36-7ec52a2af3d4")
+	)
+	(global_label "CUENTA_CERO"
+		(shape bidirectional)
+		(at 83.82 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5383af8a-25d8-5846-b523-42281fa8be6c")
+	)
+	(no_connect
+		(at 81.28 187.96)
+		(uuid "c070f70c-8e2f-558d-9e17-bb28270aafb7")
+	)
+	(wire
+		(pts
+			(xy 66.04 198.12)
+			(xy 66.04 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59aaa88e-3d3a-5440-91fc-79045833e190")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 66.04 162.56 0)
+		(lib_id "power:GND")
+		(at 66.04 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3656,7 +4383,7 @@
 		(dnp no)
 		(uuid "1dfe59a5-8d11-58fa-a0ad-5b553dd6b27c")
 		(property "Reference" "#PWR5009"
-			(at 66.04 162.56 0)
+			(at 66.04 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3666,8 +4393,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 66.04 158.75 0)
+		(property "Value" "GND"
+			(at 66.04 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3677,7 +4404,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 66.04 162.56 0)
+			(at 66.04 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3688,7 +4415,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 162.56 0)
+			(at 66.04 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3698,8 +4425,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 66.04 162.56 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 66.04 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3723,18 +4450,18 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 172.72)
-			(xy 43.18 172.72)
+			(xy 66.04 167.64)
+			(xy 66.04 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "59aaa88e-3d3a-5440-91fc-79045833e190")
+		(uuid "6d588b88-9a86-5bf7-8868-612ccf7df3d1")
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 43.18 172.72 90)
+		(at 66.04 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3744,7 +4471,7 @@
 		(dnp no)
 		(uuid "d5bb87b6-2afd-5755-9129-1ddf8bdf68dc")
 		(property "Reference" "#PWR5010"
-			(at 43.18 172.72 0)
+			(at 66.04 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3755,7 +4482,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 39.37 172.72 0)
+			(at 66.04 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3765,7 +4492,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 43.18 172.72 0)
+			(at 66.04 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3776,7 +4503,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 172.72 0)
+			(at 66.04 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3787,7 +4514,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 43.18 172.72 0)
+			(at 66.04 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3808,6 +4535,2601 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 50.8 190.5)
+			(xy 43.18 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7275e83-f02f-5f1e-99dc-48c2d671afe7")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 43.18 190.5 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "da9c9df7-ae96-51f8-a3bc-88dded4ab912")
+		(property "Reference" "#PWR5011"
+			(at 43.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 39.37 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 43.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 43.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a9f4257-85a0-52aa-afdd-9a1474578c9e")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Display de la cuenta"
+		(exclude_from_sim no)
+		(at 134.62 134.62 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "00a1fe13-c327-5ed3-8ae9-fa02b079948b")
+	)
+	(text "Muestra D fuera de Mix y la cuenta regresiva durante Mix."
+		(exclude_from_sim no)
+		(at 134.62 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "98a81359-34c6-5902-9d47-c35d26522b57")
+	)
+	(text "De 10 a 15 el CD4511 deja el display en blanco."
+		(exclude_from_sim no)
+		(at 134.62 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "cdc06660-f87a-5070-adc1-b813c09c9a5c")
+	)
+	(symbol
+		(lib_id "LiquidMixer:CD4511B")
+		(at 165.1 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e177970-a00a-519d-b677-6ac67ca9079d")
+		(property "Reference" "U16"
+			(at 154.94 162 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CD4511BE"
+			(at 167.64 162 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd4511b.pdf"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pinout del fabricante; ver datasheets/revB"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5c67e65f-3810-5461-a1de-53afc2b38470")
+		)
+		(pin "2"
+			(uuid "1dc10752-612b-5c87-962e-55c70e5ddb54")
+		)
+		(pin "3"
+			(uuid "441cf188-a99a-588d-a924-71841b4ecd8e")
+		)
+		(pin "4"
+			(uuid "ca7c6d8e-aa11-52d1-9a89-dbcba9520a0b")
+		)
+		(pin "5"
+			(uuid "d7af8ef4-8ed9-58e9-91e1-ee93751878cb")
+		)
+		(pin "6"
+			(uuid "b468c0dc-06f3-52dd-9511-4697aa7a38e7")
+		)
+		(pin "7"
+			(uuid "394f9b71-9cf0-5937-9442-f80486163064")
+		)
+		(pin "8"
+			(uuid "ec0dc7d8-408c-5edb-a3e1-cfb6563054bc")
+		)
+		(pin "9"
+			(uuid "2a5ba310-115e-51bd-9743-84184d2dd021")
+		)
+		(pin "10"
+			(uuid "7ff9f204-afdb-5937-ab37-ebe8ab7cc8b8")
+		)
+		(pin "11"
+			(uuid "35a4fa11-f188-569d-aa02-2c0fdaee3618")
+		)
+		(pin "12"
+			(uuid "d202b40a-531e-50f9-9f33-93f83f458a21")
+		)
+		(pin "13"
+			(uuid "3adea55f-1b16-5fde-bd2f-5f0bf18c5d57")
+		)
+		(pin "14"
+			(uuid "df5fab9a-ce38-5cd3-aece-63d5f41cde14")
+		)
+		(pin "15"
+			(uuid "502a526f-1d59-57a9-807b-ffe114524926")
+		)
+		(pin "16"
+			(uuid "343064f6-9384-5c9c-a0e8-c6996407821b")
+		)
+		(property "MPN" "CD4511BE"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "595-CD4511BE"
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 165.1 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "U16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 175.26)
+			(xy 147.32 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1603f615-628b-5055-b010-acc04f42dc42")
+	)
+	(global_label "Q0"
+		(shape bidirectional)
+		(at 147.32 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fc728d89-97a0-5718-8891-145ec6afd4b8")
+	)
+	(wire
+		(pts
+			(xy 149.86 177.8)
+			(xy 147.32 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2ace0c7-209f-5ca7-913d-30efe5ab6c17")
+	)
+	(global_label "Q1"
+		(shape bidirectional)
+		(at 147.32 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "64db2850-c704-5bbd-8a88-bdf61f9604ee")
+	)
+	(wire
+		(pts
+			(xy 149.86 180.34)
+			(xy 147.32 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d0d9d03-6324-5fee-a43c-5c6785ad4148")
+	)
+	(global_label "Q2"
+		(shape bidirectional)
+		(at 147.32 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "736f9f3c-9afe-549e-ba7a-980715e496fc")
+	)
+	(wire
+		(pts
+			(xy 149.86 182.88)
+			(xy 147.32 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35f54203-d1f9-584f-a04a-08c1183c9040")
+	)
+	(global_label "Q3"
+		(shape bidirectional)
+		(at 147.32 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d2491b32-2f72-5981-9bb3-7eda74d0d598")
+	)
+	(wire
+		(pts
+			(xy 149.86 185.42)
+			(xy 147.32 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "220865a1-01ac-51a6-9e74-36dc2211fb6e")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 147.32 185.42 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "329201fc-d9fb-5be0-a2ea-85ea2dff8490")
+		(property "Reference" "#PWR5012"
+			(at 147.32 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 143.51 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 147.32 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cb4ca2e-67d7-530d-949e-3e84f4050070")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 190.5)
+			(xy 147.32 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f02d178a-521a-563b-8cdb-fca43e940a14")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 190.5 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a4379d92-aaca-5199-bde3-6b432e433438")
+		(property "Reference" "#PWR5013"
+			(at 147.32 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 143.51 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 147.32 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e9dd57c-e0a0-53d4-a369-d8ebb083c0ad")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 175.26)
+			(xy 182.88 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a339ccd5-e72b-5838-b4c8-461e65da96fb")
+	)
+	(label "SEG_A"
+		(at 182.88 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "abdf1517-5acd-5e8b-93a2-014165aa4764")
+	)
+	(wire
+		(pts
+			(xy 180.34 177.8)
+			(xy 182.88 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a5b864e-50f0-50d8-bfd4-06215b0751a6")
+	)
+	(label "SEG_B"
+		(at 182.88 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "92ea356c-1a9b-5532-a6de-9dd6021e9a80")
+	)
+	(wire
+		(pts
+			(xy 180.34 180.34)
+			(xy 182.88 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3014b18-350b-553b-8b8a-2e2304fa24d4")
+	)
+	(label "SEG_C"
+		(at 182.88 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f7d827a-4207-59aa-b685-901ef2160b00")
+	)
+	(wire
+		(pts
+			(xy 180.34 182.88)
+			(xy 182.88 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dd3598e-3c11-5d10-a307-90fca9d74edc")
+	)
+	(label "SEG_D"
+		(at 182.88 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f1fd1cf-039e-5df2-9f5c-52b6ce08c519")
+	)
+	(wire
+		(pts
+			(xy 180.34 185.42)
+			(xy 182.88 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3110f74-6442-51f3-9c86-8aaf36c30031")
+	)
+	(label "SEG_E"
+		(at 182.88 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa6d754b-27ad-566b-bcc5-43b51da3b81b")
+	)
+	(wire
+		(pts
+			(xy 180.34 187.96)
+			(xy 182.88 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1689794e-1eb8-50ab-b6b7-0df8fb5ee9bd")
+	)
+	(label "SEG_F"
+		(at 182.88 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64865fd9-b873-5ed1-b808-afa1267f6a8d")
+	)
+	(wire
+		(pts
+			(xy 180.34 190.5)
+			(xy 182.88 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d563526-970a-5958-96bf-5c3926d4f3be")
+	)
+	(label "SEG_G"
+		(at 182.88 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d55ac3d-b431-5569-922f-33fb00df3b68")
+	)
+	(wire
+		(pts
+			(xy 165.1 198.12)
+			(xy 165.1 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0616e9d-310d-5a30-9308-87d63ab407ab")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 165.1 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "b7ec3c60-a491-5d3f-8d5e-5363259bf9d6")
+		(property "Reference" "#PWR5014"
+			(at 165.1 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 165.1 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6502c39-ce48-564f-8fba-219c54446814")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 167.64)
+			(xy 165.1 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49a5c83e-8e2a-5655-8263-88ab685fbae7")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 165.1 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0bb8c2ab-88fa-5804-aeb8-baa839bf89df")
+		(property "Reference" "#PWR5015"
+			(at 165.1 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 165.1 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 165.1 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b6c3f3f-4c19-54e7-aaaf-8fd6059dd447")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 187.96)
+			(xy 142.24 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c0ad55c-06f4-5c72-a5eb-881e82f09953")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 142.24 187.96 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0d2a18e1-0406-5383-bd7a-a5aadef3e870")
+		(property "Reference" "#PWR5016"
+			(at 142.24 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 138.43 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 142.24 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fcb10133-89a3-5d72-8665-1eb6f4f770f4")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 162.56 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d0cfb8c2-cb9a-51b3-97af-3f0c846b2a2a")
+		(property "Reference" "R22"
+			(at 215.9 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eff49ca3-2396-5965-8fbb-9e0d30d55c93")
+		)
+		(pin "2"
+			(uuid "91c23a97-0860-585e-b819-f5d2ea202463")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 162.56)
+			(xy 209.55 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e01e20c2-74f5-5b60-ba23-3fefbe34d625")
+	)
+	(label "DS_A"
+		(at 209.55 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed75a96d-2580-586e-bcac-8c8d7e9e4146")
+	)
+	(wire
+		(pts
+			(xy 219.71 162.56)
+			(xy 222.25 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "084fd078-3649-5a3e-baac-5c3b6915ff79")
+	)
+	(label "SEG_A"
+		(at 222.25 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "873bec17-1414-5512-aa4b-e904bdb6a8d4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 168.91 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b282c838-6ffc-5784-a420-981b9aef384f")
+		(property "Reference" "R21"
+			(at 215.9 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18e6b96a-78da-5c05-9b22-532631265880")
+		)
+		(pin "2"
+			(uuid "932e4388-6b42-5764-aea4-544271e05484")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 168.91)
+			(xy 209.55 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "529cd8fc-d354-5ebe-b8b2-a6838e077352")
+	)
+	(label "DS_B"
+		(at 209.55 168.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0f13acf0-c7bb-5637-b3d1-4c101433a3d4")
+	)
+	(wire
+		(pts
+			(xy 219.71 168.91)
+			(xy 222.25 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfd64624-b50c-58ec-b070-70f4e5c24a52")
+	)
+	(label "SEG_B"
+		(at 222.25 168.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c2eb6c5-1f20-5827-8ea0-d7d383c02dbc")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 175.26 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c06ee3be-4aee-5031-bd7e-960752564f74")
+		(property "Reference" "R20"
+			(at 215.9 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9aca4dd9-5e28-5965-9856-d2ec80217099")
+		)
+		(pin "2"
+			(uuid "e6049853-c5c9-594e-8f7f-d5270f561721")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 175.26)
+			(xy 209.55 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0c20a5b-fbb1-5520-ae0c-9ad3b2e7f473")
+	)
+	(label "DS_C"
+		(at 209.55 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ae485bf8-1dde-57a8-b65f-8e01e54c73cd")
+	)
+	(wire
+		(pts
+			(xy 219.71 175.26)
+			(xy 222.25 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d2b0d7a-c5dc-516b-96e2-1dae640718d3")
+	)
+	(label "SEG_C"
+		(at 222.25 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fe72f143-8529-5e5d-aca6-8ca94f017168")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac33e01f-6c7a-5655-a59e-21176494d044")
+		(property "Reference" "R19"
+			(at 215.9 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6bdba30-ef0a-5581-819b-44ad3005ccde")
+		)
+		(pin "2"
+			(uuid "0c0023c8-47f5-5b0f-9ecc-32c26c3d4700")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 181.61)
+			(xy 209.55 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c9c19bc-7313-5f4d-87c8-b35390e2b385")
+	)
+	(label "DS_D"
+		(at 209.55 181.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8eca0350-ec27-5e29-84f4-871abb18a020")
+	)
+	(wire
+		(pts
+			(xy 219.71 181.61)
+			(xy 222.25 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b7b4314-d382-5329-8ebf-331487511350")
+	)
+	(label "SEG_D"
+		(at 222.25 181.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0479dce3-b879-5e4e-91db-cc54723e1b68")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 187.96 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88dff014-cd13-5d4e-abc7-a0e54aa7d77c")
+		(property "Reference" "R18"
+			(at 215.9 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed6d4c25-3504-5555-a89b-fbe7cab0e244")
+		)
+		(pin "2"
+			(uuid "d70e29d6-7391-5785-b8cd-e0d625e632c3")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 187.96)
+			(xy 209.55 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "758e07f8-343b-575a-9717-9be2d5ecdb03")
+	)
+	(label "DS_E"
+		(at 209.55 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eb2dd3c1-ba42-5c98-8344-33db0e31c68c")
+	)
+	(wire
+		(pts
+			(xy 219.71 187.96)
+			(xy 222.25 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4318b982-267f-5e82-ac6a-b6936e3d7cf4")
+	)
+	(label "SEG_E"
+		(at 222.25 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8b2dc46-cf81-5054-bf56-82a3282932ac")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 194.31 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b77ac81b-ea21-5e84-ae4b-e3fbfd4b3072")
+		(property "Reference" "R24"
+			(at 215.9 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "942e8d57-5643-5d8f-96d9-43734238b9ff")
+		)
+		(pin "2"
+			(uuid "86f5280c-4f6f-5610-b362-ae0a9629bd3b")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 194.31)
+			(xy 209.55 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "584ab9a3-b3b3-5e57-96ed-de09dac76828")
+	)
+	(label "DS_F"
+		(at 209.55 194.31 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6729a6ac-89c3-5b5a-bedf-ad4d0e6d9099")
+	)
+	(wire
+		(pts
+			(xy 219.71 194.31)
+			(xy 222.25 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b516e063-9317-5758-920b-8beaf6dd124c")
+	)
+	(label "SEG_F"
+		(at 222.25 194.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88731ef6-5fff-5638-bec4-51db6b14a083")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 200.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "33e63887-e9a3-5274-81d0-fa7268528c26")
+		(property "Reference" "R23"
+			(at 215.9 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 215.9 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7077c12-473b-5e1e-8b59-925af7b1af1b")
+		)
+		(pin "2"
+			(uuid "689758d1-6980-57ff-b5b7-389ea476544e")
+		)
+		(property "MPN" "CF14JT1K00"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SEI Stackpole"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "708-CF14JT1K00"
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" ""
+			(at 215.9 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 212.09 200.66)
+			(xy 209.55 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7364bb5e-c0ee-5f61-bec6-d2ee1335b50b")
+	)
+	(label "DS_G"
+		(at 209.55 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9f9ad895-6531-5512-b430-c7a5380f8e75")
+	)
+	(wire
+		(pts
+			(xy 219.71 200.66)
+			(xy 222.25 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30e45c05-c809-53b5-b728-e27fb319d74c")
+	)
+	(label "SEG_G"
+		(at 222.25 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a85c1cc-7a1b-51b1-b6ad-3e2c85ade2a1")
+	)
+	(symbol
+		(lib_id "LiquidMixer:5101AS")
+		(at 271.78 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a836028b-d110-5cc5-8c30-3a2b7b019c4e")
+		(property "Reference" "DS1"
+			(at 261.62 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5101AS"
+			(at 274.32 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LiquidMixer:5101AS"
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Red 0.50 inch common-cathode display; pins 3,8 = cathodes"
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5b7da587-c2c6-5748-809e-f4136ac556fb")
+		)
+		(pin "2"
+			(uuid "3e93f264-1113-52ef-b21a-048aa834f177")
+		)
+		(pin "3"
+			(uuid "035cc7b4-b262-5f2b-a00b-0a741f677018")
+		)
+		(pin "4"
+			(uuid "05954877-b0da-50a5-b7a6-8443cd5444e4")
+		)
+		(pin "5"
+			(uuid "268baba8-3e7d-5c18-8a43-ea76b58d98fd")
+		)
+		(pin "6"
+			(uuid "7d8c74f0-5469-5ba7-b49b-2865f476e427")
+		)
+		(pin "7"
+			(uuid "86e3c6a5-2bbd-5e91-8aae-ae6190fff94a")
+		)
+		(pin "8"
+			(uuid "ec450186-79eb-5574-b392-b9c316642e76")
+		)
+		(pin "9"
+			(uuid "6bb3127d-19a7-5cab-bde7-cee595ad1451")
+		)
+		(pin "10"
+			(uuid "49eecb2c-7600-5e02-852f-780895b95567")
+		)
+		(property "MPN" ""
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" ""
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Cátodo común; se compra en CRCibernética. El punto decimal no se usa."
+			(at 271.78 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "DS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 259.08 182.88)
+			(xy 256.54 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7561534c-0f4c-5a29-9604-5825fb1d88d1")
+	)
+	(label "DS_E"
+		(at 256.54 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5116f4e3-1b5d-51f1-a3b4-b391ccda7cc4")
+	)
+	(wire
+		(pts
+			(xy 259.08 180.34)
+			(xy 256.54 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f0353c7-6c3b-5d22-bac7-d8649580a189")
+	)
+	(label "DS_D"
+		(at 256.54 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a97c44b-9c64-5364-9d80-448b3c32be72")
+	)
+	(wire
+		(pts
+			(xy 284.48 175.26)
+			(xy 287.02 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1b2266a-1215-50c0-92ab-00614c931b69")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 287.02 175.26 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "eb4e70e0-4372-5273-a565-2f084dad6786")
+		(property "Reference" "#PWR5017"
+			(at 287.02 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 290.83 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 287.02 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 287.02 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "13afa564-75d8-54d4-b98a-cfcf844efafc")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 259.08 177.8)
+			(xy 256.54 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b5e12e4-47dd-564d-ab4b-8e4aa0d06142")
+	)
+	(label "DS_C"
+		(at 256.54 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "343fbe23-3e8b-529f-8bb2-db22a1f27566")
+	)
+	(no_connect
+		(at 284.48 190.5)
+		(uuid "93d41f74-2849-534c-8e48-c72a60d802ad")
+	)
+	(wire
+		(pts
+			(xy 259.08 175.26)
+			(xy 256.54 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afdf66f6-95fa-59b4-8b37-2032645d0cbe")
+	)
+	(label "DS_B"
+		(at 256.54 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "098ddc1a-8cc6-5e06-8fa2-a2358660e575")
+	)
+	(wire
+		(pts
+			(xy 259.08 172.72)
+			(xy 256.54 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "084a255c-ddf6-5670-a82f-16ea98b18f52")
+	)
+	(label "DS_A"
+		(at 256.54 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "07d7a581-5383-50e5-9592-53760b93f431")
+	)
+	(wire
+		(pts
+			(xy 284.48 172.72)
+			(xy 287.02 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f40103f3-724a-563b-9586-02e0043c5365")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 287.02 172.72 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "4879190a-4a43-50c6-b493-0fb608caa475")
+		(property "Reference" "#PWR5018"
+			(at 287.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 290.83 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 287.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 287.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5cc0042f-437e-5d6e-9e08-22fdcaa4b7a1")
+		)
+		(instances
+			(project "SequentialLiquidControl"
+				(path "/89a6793a-1318-5654-bd5f-2af2ad9544d2/45e9905c-761f-5710-869c-400683f5d04f"
+					(reference "#PWR5018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 259.08 185.42)
+			(xy 256.54 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0950b93-14e4-5ac9-ac78-25296e1d3bb4")
+	)
+	(label "DS_F"
+		(at 256.54 185.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "41c4b79d-3fbc-5f2b-a77a-25c4aeae948c")
+	)
+	(wire
+		(pts
+			(xy 259.08 187.96)
+			(xy 256.54 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53fc125e-a314-5e50-b41a-595bcd98e24f")
+	)
+	(label "DS_G"
+		(at 256.54 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f15d11c2-8de5-5b99-8194-77eb3abc9220")
 	)
 	(embedded_fonts no)
 )

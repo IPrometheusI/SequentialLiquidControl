@@ -2,7 +2,7 @@
 """Biblioteca del proyecto: símbolos 74HC y huellas de la bornera de 3,5 mm y del conector de barril.
 
 Las compuertas toman el dibujo de la biblioteca 74xx de KiCad, de igual pinout que los SN74HC.
-HC175, HC238 y HC40103 se dibujan desde la tabla de pines de devices.py.
+Los demás CI se dibujan desde la tabla de pines de devices.py. El display 5101AS es el de MUX7.
 """
 import copy
 import shutil
@@ -46,7 +46,8 @@ def simbolo_cuerpo(kind, pp):
             pin(n, etq, x, h - 2.54 * (i + 1), ang, tipo)
     for n, (etq, tipo) in pp.items():
         if tipo == 'power_in':
-            pin(n, etq, 0, -h - 5.08 if etq == 'GND' else h + 5.08, 90 if etq == 'GND' else 270, tipo)
+            abajo = etq in ('GND', 'VSS')
+            pin(n, etq, 0, -h - 5.08 if abajo else h + 5.08, 90 if abajo else 270, tipo)
     d.append(cuerpo)
     return d
 
@@ -102,6 +103,56 @@ def simbolo_mcp1702():
     return s
 
 
+def simbolo_display():
+    doc = parse((ROOT / 'tools/recursos/5101AS.kicad_sym').read_text(encoding='utf8'))[0]
+    return next(x for x in doc if isinstance(x, list) and x[:2] == ['symbol', '5101AS'])
+
+
+def simbolo_zocalo(nombre, etiquetas):
+    """Una fila de la ESP32 con el nombre de cada pin, para que el esquemático se lea sin la hoja de datos."""
+    h = 2.54 * (len(etiquetas) + 1) / 2
+    hw = 7.62
+    d = ['symbol', Q(nombre), ['pin_names', ['offset', 1.016]], ['exclude_from_sim', 'no'], ['in_bom', 'yes'], ['on_board', 'yes'],
+         ['property', Q('Reference'), Q('J'), ['at', -hw, h + 1.27, 0], ['effects', ['font', ['size', 1.27, 1.27]], ['justify', 'left']]],
+         ['property', Q('Value'), Q(nombre), ['at', -hw, -h - 1.27, 0], ['effects', ['font', ['size', 1.27, 1.27]], ['justify', 'left']]],
+         ['property', Q('Footprint'), Q(''), ['at', 0, 0, 0], ['hide', 'yes'], effect()],
+         ['property', Q('Datasheet'), Q(''), ['at', 0, 0, 0], ['hide', 'yes'], effect()],
+         ['property', Q('Description'), Q('Zócalo para una fila de la ESP32 DevKit V1 de 30 pines'), ['at', 0, 0, 0], ['hide', 'yes'], effect()]]
+    cuerpo = ['symbol', Q(nombre + '_1_1'),
+              ['rectangle', ['start', -hw, h], ['end', hw, -h], ['stroke', ['width', 0.254], ['type', 'default']], ['fill', ['type', 'background']]]]
+    for i, etq in enumerate(etiquetas):
+        cuerpo.append(['pin', 'passive', 'line', ['at', -hw - 5.08, h - 2.54 * (i + 1), 0], ['length', 5.08], ['name', Q(etq), effect()], ['number', Q(i + 1), effect()]])
+    d.append(cuerpo)
+    return d
+
+
+def huella_zocalo(nombre, columnas, abierta=False):
+    """Fila de 15 pines de la ESP32. Con dos columnas unidas sirve para 25,4 o 22,86 mm de separación con la otra fila."""
+    ancho = 2.54 * (len(columnas) - 1)
+    L = [f'(footprint "{nombre}" (version 20260206) (generator "SequentialLiquidControl") (layer "F.Cu")',
+         '(descr "Fila de 15 pines de la ESP32 DevKit V1 de 30 pines; zócalo hembra de 2,54 mm")',
+         '(tags "esp32 devkit socket") (attr through_hole)',
+         f'(property "Reference" "REF**" (at {ancho / 2} -3) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+         f'(property "Value" "ESP32" (at {ancho / 2} 38.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+         f'(fp_rect (start -1.77 -1.77) (end {ancho + 1.77} 37.33) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
+         f'(fp_rect (start -1.27 -1.27) (end {ancho + 1.27} 36.83) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))']
+    x1, x2, y1, y2 = -1.33, ancho + 1.33, -1.33, 36.89
+    # Junto a la esquina redondeada de la placa, el lado derecho termina antes y no hay borde inferior
+    tramos = [((x1, y1), (x2, y1)), ((x1, y1), (x1, y2)), ((x2, y1), (x2, 34.5 if abierta else y2))]
+    if not abierta:
+        tramos.append(((x1, y2), (x2, y2)))
+    for (a1, b1), (a2, b2) in tramos:
+        L.append(f'(fp_line (start {a1} {b1}) (end {a2} {b2}) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))')
+    for columna in columnas:
+        for i in range(15):
+            forma = 'rect' if i == 0 else 'oval'
+            L.append(f'(pad "{i + 1}" thru_hole {forma} (at {columna} {round(2.54 * i, 2)}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))')
+    L.append('(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x15_P2.54mm_Vertical.step" '
+             '(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
+    L.append(')')
+    (OUT / 'LiquidMixer.pretty' / (nombre + '.kicad_mod')).write_text('\n'.join(L) + '\n', encoding='utf8')
+
+
 def huella_bornera():
     """Same Sky TB0011-350-02: paso 3,50; agujero 1,10; cuerpo 7,00 × 6,90 × 8,50; pines centrados en 3,45.
 
@@ -139,12 +190,21 @@ def main():
     for kind, pp in DEVICES.items():
         doc.append(simbolo_cuerpo(kind, pp))
     doc.append(simbolo_mcp1702())
+    doc.append(simbolo_display())
+    doc.append(simbolo_zocalo('ESP32_Izq', ['EN', 'VP', 'VN', 'D34', 'D35', 'D32', 'D33', 'D25', 'D26', 'D27', 'D14', 'D12', 'D13', 'GND', 'VIN']))
+    doc.append(simbolo_zocalo('ESP32_Der', ['D23', 'D22', 'TX0', 'RX0', 'D21', 'D19', 'D18', 'D5', 'D17', 'D16', 'D4', 'D2', 'D15', 'GND', '3V3']))
     (OUT / 'LiquidMixer.kicad_sym').write_text(dump(doc) + '\n', encoding='utf8')
     (OUT / 'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "LiquidMixer") (type "KiCad") (uri "${KIPRJMOD}/LiquidMixer.kicad_sym") (options "") (descr "CI 74HC del proyecto")))\n')
-    (OUT / 'fp-lib-table').write_text('(fp_lib_table (version 7) (lib (name "LiquidMixer") (type "KiCad") (uri "${KIPRJMOD}/LiquidMixer.pretty") (options "") (descr "Bornera de 3,5 mm y conector de barril")))\n')
+    (OUT / 'fp-lib-table').write_text('(fp_lib_table (version 7) (lib (name "LiquidMixer") (type "KiCad") (uri "${KIPRJMOD}/LiquidMixer.pretty") (options "") (descr "Bornera de 3,5 mm, conector de barril y display")))\n')
     huella_bornera()
+    huella_zocalo('ESP32_Zocalo_Doble', (0, 2.54))
+    huella_zocalo('ESP32_Zocalo', (0,), abierta=True)
     # El conector de barril es el mismo de MUX7 (Same Sky PJ-202A)
     shutil.copy(ROOT / 'tools/recursos/BarrelJack_Horizontal.kicad_mod', OUT / 'LiquidMixer.pretty/BarrelJack_Horizontal.kicad_mod')
+    # Display, huella y modelo 3D de MUX7
+    shutil.copy(ROOT / 'tools/recursos/5101AS.kicad_mod', OUT / 'LiquidMixer.pretty/5101AS.kicad_mod')
+    (OUT / 'LiquidMixer.3dshapes').mkdir(exist_ok=True)
+    shutil.copy(ROOT / 'tools/recursos/Display7Segmentos.wrl', OUT / 'LiquidMixer.3dshapes/Display7Segmentos.wrl')
     print('Biblioteca del proyecto generada')
 
 

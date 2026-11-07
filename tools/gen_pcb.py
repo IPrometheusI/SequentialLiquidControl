@@ -26,10 +26,11 @@ SILK_MIN = 0.15        # las huellas de KiCad traen 0,12 mm; los fabricantes pid
 mm = pcbnew.FromMM
 
 # Nombre, x, y y ancho de los logos en serigrafía (mm desde la esquina de la placa)
-LOGO_SLC = (74.0, 63.1, 16.0)
+LOGO_SLC = (4.3, 72.0, 10.9)
 LOGO_TEC = (7.6, 1.1, 34.0)
 # Zonas sin vías de unión: bajo los logos, textos y leyendas de serigrafía
-ZONAS_SIN_VIAS = [(6.5, 0, 43.0, 14.6), (73.5, 62.2, 90.5, 77.5), (7.3, 15.0, 13.2, 44.0), (84.9, 16.5, 90.6, 52.5), (84.8, 52.5, 97.6, 62.3)]
+ZONAS_SIN_VIAS = [(6.5, 0, 43.0, 14.6), (4.0, 71.6, 15.4, 82.0), (7.3, 15.0, 14.2, 44.0), (87.85, 16.5, 92.7, 52.5), (31.8, 89.0, 43.0, 99.0),
+                  (58.0, 85.8, 71.0, 96.0), (87.9, 67.0, 96.6, 76.0), (76.5, 69.4, 78.3, 86.3), (21.0, 81.2, 28.0, 83.0), (51.0, 90.4, 57.8, 91.6), (51.0, 95.6, 57.8, 97.0)]
 
 
 def pt(x, y):
@@ -153,28 +154,32 @@ def serigrafia(b):
     texto(b, 'Autores: ' + D.AUTORES, xc, y, 1.0, 0.72)
     texto(b, 'EL-3307 Diseño Lógico   Rev ' + D.REVISION, xc, y + 1.9, 1.0, 0.72)
     texto(b, 'Sequential Liquid Control', xc, y + 3.8, 1.0, 0.72)
-    # Reverso de la zona de logos: leyenda de uso, leída desde la cara inferior
-    lineas = ('SW1  1 NI  2 START  3 STOP  4 TEST (desde Init)', '5 a 8: tiempo D en s, con pesos 1, 2, 4 y 8', 'Mezcla: D + 1 s',
-              'J1: batería de 8,4 a 9 V, centro +', 'Filtros de carga junto a J6 a J10; 400 mA máx.')
-    for k, ln in enumerate(lineas):
-        texto(b, ln, 42.0, 2.2 + 2.3 * k, 1.0, 0.72, justify='left', capa=B_SilkS)
+    # Cara inferior, detrás de los logos, donde no hay pads: ecuaciones de la máquina de estados
+    for k, ln in enumerate(D.ECUACIONES):
+        texto(b, ln, 42.0, 5.0 + 2.3 * k, 1.1, 0.8, justify='left', capa=B_SilkS)
     # Función de cada pin de las borneras
     for x, y, t, j in D.BORNES:
-        texto(b, t, x, y, 1.0, 0.62, justify=j)
+        texto(b, t, x, y, 1.0, 0.56, justify=j)
     # Nombre de cada indicador
     for p in D.PIEZAS:
         if p['fp'] == D.FP_LED and p.get('etiqueta'):
             x, y, a = p['pcb']
-            if p['ref'] == 'D3':       # la fila de arriba no deja sitio: a la derecha del LED
-                texto(b, p['etiqueta'], x + 2.6, y, 1.0, 0.7)
+            if p['ref'] in ('D3', 'D9'):       # sus referencias van junto al nombre, debajo del LED
+                texto(b, p['etiqueta'], x - 1.27, y + 2.85, 1.0, 0.7)
             elif a == 180:
                 texto(b, p['etiqueta'], x - 1.27, y - 2.8, 1.0, 0.7)
-    texto(b, '9 V', 90.3, 5.4, 1.0, 0.8)
+    texto(b, '9 V', 92.3, 5.4, 1.0, 0.8)
+    texto(b, 'CUENTA', 24.5, 82.0, 1.0, 0.7)
     # Interruptores: leyenda sobre la fila superior y guía en el lado libre
     for k, s in enumerate(['NI', 'ST', 'SP', 'TS', '1', '2', '4', '8']):
         texto(b, s, D.XSW + 2.54 * k, D.YSW - 9.65, 1.0, 0.62)
     for k, ln in enumerate(('SW1, ON hacia arriba', 'NI: 3 ingredientes', 'ST: START  SP: STOP', 'TS: prueba de alarma', '1 a 8: tiempo en s')):
-        texto(b, ln, 85.2, 53.5 + 1.95 * k, 1.0, 0.56, justify='left')
+        texto(b, ln, 32.4, 89.9 + 1.9 * k, 1.0, 0.56, justify='left')
+    # Señales que lee la ESP32, y orientación de sus zócalos
+    for k, ln in enumerate(('S2 S1 S0: canal 0 a 7', 'Z1: V1 V2 V3 MX', 'V0 AL ST SP', 'Z2: L0 L1 L2 L3', 'Q0 Q1 Q2 Q3')):
+        texto(b, ln, 58.2, 86.7 + 1.7 * k, 1.0, 0.56, justify='left')
+    for k, ln in enumerate(('ESP32 DevKit V1', 'USB hacia abajo', 'Fila izq. externa', '25,4 mm; interna', '22,86 mm')):
+        texto(b, ln, 88.1, 67.5 + 1.9 * k, 1.0, 0.56, justify='left')
 
 
 def construir():
@@ -257,6 +262,18 @@ def construir():
         t.SetNet(redes['GND'])
         t.SetLocked(True)
         b.Add(t)
+    # Redes de señal trazadas a mano
+    for nombre, capa, puntos in D.PRE_SENAL:
+        red = next(n for k, n in redes.items() if k.rsplit('/', 1)[-1] == nombre)
+        for (x1, y1), (x2, y2) in zip(puntos, puntos[1:]):
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(pt(x1, y1))
+            t.SetEnd(pt(x2, y2))
+            t.SetLayer(F_Cu if capa == 'F.Cu' else B_Cu)
+            t.SetWidth(mm(0.25))
+            t.SetNet(red)
+            t.SetLocked(True)
+            b.Add(t)
     serigrafia(b)
     b.BuildConnectivity()
     return b, redes
@@ -289,7 +306,7 @@ def rotulo(fp, p):
         return
     pos = D.ROTULOS.get(r)
     if pos is None:
-        ref.SetVisible(False)     # filtros de carga: no hay sitio; se indican en la leyenda del reverso
+        ref.SetVisible(False)     # filtros de los sensores, C15 a C18: no hay sitio junto a U5
         return
     ref.SetTextAngleDegrees(pos[2] if len(pos) > 2 else 0)
     ref.SetPosition(pt(pos[0], pos[1]))

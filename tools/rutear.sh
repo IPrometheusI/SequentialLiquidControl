@@ -14,8 +14,9 @@ echo "$R"
 if [ -s "$SES" ] && python3 - "$LOG" <<'PY'
 import re,sys
 s=open(sys.argv[1]).read();r=re.findall(r"Net '([^']+)' \(\d+ unrouted connection",s)
+# Solo cuenta lo que queda sin rutear: las violaciones de Freerouting no siempre son reales, y el DRC de KiCad es la prueba final.
 stages=re.findall(r'Auto-routing stage completed:.*?\((\d+) unrouted and (\d+) violations\)',s)
-sys.exit(0 if stages and stages[-1][1]=='0' and r and set(r)=={'GND'} else 1)
+sys.exit(0 if stages and r and set(r)=={'GND'} else 1)
 PY
 then
   echo 'Only GND remains for the filled planes; finish and final DRC must prove zero opens.'

@@ -1,6 +1,6 @@
 # Montaje y uso — revisión B
 
-PCB THT de 97,8 × 77,5 mm, dos capas, FR-4 de 1,6 mm y cobre de 1 oz.
+PCB THT de 99,8 × 99,9 mm, dos capas, FR-4 de 1,6 mm y cobre de 1 oz.
 
 ## Alimentación
 
@@ -11,6 +11,7 @@ También sirve un adaptador de pared de 9 V y al menos 1 A. No usar más de 12 V
 - D1 protege contra la polaridad invertida.
 - **+5 V** (MCP1702): alimenta solo la lógica.
 - **VLOAD ≈ 5,96 V** (LM1117): alimenta bombas y motor. La placa no lleva interruptor general: se apaga quitando el plug.
+- La ESP32 y el OLED no consumen de la batería: se alimentan por el USB de la computadora.
 
 Las dos ramas están separadas pero comparten batería y GND: no hay aislamiento galvánico. Los detalles están en [Validación](VALIDACION.md).
 
@@ -29,6 +30,8 @@ Todas son borneras de tornillo de 3,5 mm (cable 24–18 AWG, pelar 5–6 mm). La
 | J8 | BOMBA3 + / BOMBA3 - | Bomba del ingrediente 3 (V3) |
 | J9 | MOTOR + / MOTOR - | Motor mezclador (MX) |
 | J10 | SALIDA + / SALIDA - | Bomba de vaciado (V0) |
+| J11, J12 | Filas de la ESP32 | Zócalos hembra de 15 pines |
+| J13 | GND 3V3 SCL SDA | Header macho de 4 pines para el OLED |
 
 **Nunca unir un pin `-` de J6…J10 a GND:** es la salida del ULN2003.
 
@@ -50,29 +53,67 @@ Un solo DIP de 8 posiciones, SW1, con ON hacia arriba en la placa.
 
 El motor funciona **D + 1 segundos**, de 1 a 16 s. Ejemplo: 2 y 8 en ON dan D = 10, unos 11 s de mezcla. Ajustar NI y D antes de START.
 
-## Secuencia
+## Display
 
-Init → V1 hasta L1 → V2 hasta L2 → (si NI = 1) V3 hasta L3 → MX durante D → V0 hasta L0 → Init.
+DS1 muestra el tiempo D fuera de Mix y cuenta hacia abajo durante Mix, hasta 0. De 10 a 15 queda **en blanco**, porque el CD4511 solo decodifica de 0 a 9:
+con D = 15, el display se enciende a partir del 9, a los 6 s de empezar la mezcla. El 6 aparece sin el trazo superior y el 9 sin el inferior.
 
-- **START** se muestrea con el reloj: dejarlo en ON al menos 1 s y luego volver a OFF. Si queda en ON, al terminar arranca otro ciclo.
-- **STOP** actúa sin esperar al reloj y apaga todas las salidas. Con START en OFF, al soltarlo queda en Init.
-- **Alarma:** si la máquina cae en un estado inválido (100 o 101) enciende el LED ALARMA, mantiene las cargas apagadas y solo sale con STOP.
-  Para demostrarla: en Init, poner TS en ON un segundo, volver a OFF y comprobar el LED; STOP la borra.
+## ESP32 y OLED
 
-Cada salida tiene su LED, que indica que el ULN2003 está conduciendo, no que la carga gire. El LED CLK parpadea a 1 Hz y también indica que hay alimentación.
-El reloj no necesita calibración: su periodo real puede variar alrededor de un ±12 % según las piezas.
+La ESP32 solo lee: la máquina de estados funciona igual sin ella. Se calza en J11 y J12 con el USB hacia el borde inferior de la placa, y se alimenta por ese USB desde la computadora. Con la batería no se forma ningún lazo de GND, porque la batería no está unida a tierra.
+
+**Antes de soldar los zócalos,** medir la distancia entre las dos filas de pines de la ESP32, porque cambia según el fabricante:
+
+| Separación | Columna de J11 donde se suelda el zócalo izquierdo |
+|---:|---|
+| 25,4 mm | La externa, la más alejada de J12 |
+| 22,86 mm | La interna, la más cercana a J12 |
+
+Comprobar también que los nombres impresos en la ESP32 coinciden con esta tabla: EN arriba a la izquierda y D23 arriba a la derecha, con el USB abajo. Las placas de otros fabricantes pueden cambiar el orden.
+
+| Señal | Pin de la ESP32 | Modo del pin |
+|---|---|---|
+| S0, S1, S2 | D25, D26, D27 | Salida |
+| Z1, Z2 | D34, D35 | Entrada |
+| SCL, SDA | D22, D21 | I2C |
+| GND | Los dos GND | |
+| 3V3 | 3V3 | Solo alimenta el OLED |
+| VIN | VIN | Sin conectar |
+
+S2 S1 S0 eligen un canal de 0 a 7, y Z1 y Z2 entregan a la vez la señal de ese canal en cada multiplexor:
+
+| Canal | S2 S1 S0 | Z1 (U14) | Z2 (U15) |
+|---:|---|---|---|
+| 0 | 000 | V1 | L0 |
+| 1 | 001 | V2 | L1 |
+| 2 | 010 | V3 | L2 |
+| 3 | 011 | MX | L3 |
+| 4 | 100 | V0 | Q0 |
+| 5 | 101 | /ALARMA | Q1 |
+| 6 | 110 | START | Q2 |
+| 7 | 111 | /RESET (bajo con STOP o al encender) | Q3 |
+
+/ALARMA y /RESET están activas en bajo; las demás, en alto. Q3…Q0 es la cuenta del display en binario. V1…V0 y MX son el nivel lógico de cada salida, no si la carga gira.
+
+- **Niveles:** un divisor en la placa deja el nivel alto de Z1 y Z2 en unos 3,2 V, y los selectores aceptan los 3,3 V de la ESP32. No hacen falta componentes externos.
+- **Se encienden por separado:** la ESP32 puede estar encendida con la placa apagada, y al revés. La serie de 1 kΩ de los selectores y el divisor de Z1 y Z2 limitan esa corriente.
+- **Sin ESP32,** RN4 mantiene el selector en 0 y la placa funciona igual.
+- **Zona bajo la ESP32:** el NE555 y las resistencias de lectura quedan debajo. Si se usan zócalos para los CI, comprobar que U1 no toque la ESP32.
+- **Wi-Fi:** la antena queda sobre el plano de GND de la placa, lo que puede reducir su alcance.
+
+**OLED:** se une a J13 con cuatro cables hembra-hembra. El header lleva GND, 3V3, SCL y SDA, en el mismo orden que el OLED LCD-CB0088 de CRCibernética; otros modelos pueden traer VCC y GND al revés, así que hay que comparar con lo impreso en el módulo. Normalmente los módulos traen sus propias resistencias de pull-up de I2C; la placa no agrega otras.
 
 ## Soldadura y puesta en marcha
 
-1. Soldar de menor a mayor altura: resistencias, diodos, CI o zócalos, condensadores, LED, redes RN1 y RN2, SW1, borneras, reguladores y J1.
-2. Revisar la polaridad: banda de D1 y D2, `+` de electrolíticos, LED (pata larga al ánodo), muesca de los CI, punto de pin 1 de RN1 y RN2.
+1. Soldar de menor a mayor altura: resistencias acostadas, diodos, CI o zócalos, condensadores, LED, redes RN1, RN2 y RN3, SW1, DS1, J13, zócalos de la ESP32, borneras, reguladores y J1.
+2. Revisar la polaridad: banda de D1 y D2, `+` de electrolíticos, LED (pata larga al ánodo), muesca de los CI, punto de pin 1 de RN1 a RN4, y orientación de DS1 (punto decimal abajo a la derecha). U16 y RN3 van girados 180° respecto a los demás: guiarse por la serigrafía.
 3. MCP1702-5002E/TO: abrir las patas de 1,27 a 2,54 mm. 1 = GND, 2 = entrada, 3 = salida, con la cara plana como marca la serigrafía.
 4. LM1117T: 1 = ADJ, 2 = salida, 3 = entrada; **su pestaña está conectada a VLOAD,** no debe tocar nada metálico.
 5. Las borneras encajan entre sí: unir J2…J5 y J6…J10 en una tira antes de soldarlas.
 6. Sin CI ni cargas, alimentar con límite de corriente si es posible y medir: +5 V en C4 y unos 6 V en C2.
-7. Colocar los CI con STOP en ON y START en OFF. Comprobar que el LED CLK parpadea a cerca de 1 Hz.
-8. Soltar STOP y probar la secuencia con los LED, puenteando J2…J5 para simular los sensores.
-9. Conectar una carga cada vez. Medir corriente de arranque, caída de VLOAD y temperatura del LM1117 y del ULN2003, y comprobar que la protección de la batería no corta.
+7. Colocar los CI con STOP en ON y START en OFF. Comprobar que el LED CLK parpadea a cerca de 1 Hz y que DS1 muestra el valor de 1, 2, 4 y 8 en SW1.
+8. Soltar STOP y probar la secuencia con los LED, puenteando J2…J5 para simular los sensores. Durante Mix, DS1 debe contar hacia abajo.
+9. Conectar una carga cada vez. Medir corriente de arranque, caída de VLOAD y temperatura del LM1117 y del ULN2003, y comprobar que la protección de la batería no corta. Repetirlo con la ESP32 en sus zócalos y comprobar si se reinicia al arrancar un motor.
 10. Conectar los sensores y comprobar la polaridad de cada uno antes de un ciclo con agua.
 
 Mantener los cables de motor cortos y lejos de los de los sensores. Si hay inestabilidad al arrancar un motor, soldar además un cerámico de 100 nF directamente en sus terminales.

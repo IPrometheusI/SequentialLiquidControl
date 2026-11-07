@@ -467,18 +467,19 @@ def pagina_entradas(h):
     h.talones(sw, omitir=('1', '2', '3', '4', '5', '6', '7', '8'), largo=5.08)
     h.barra(sw, ['1', '2'], 'GND', extremo='arriba')
     h.talon(sw, '3', 7.62)
-    h.barra(sw, ['4', '5', '6', '7', '8'], 'GND')
+    h.talon(sw, '4', 5.08)
+    h.barra(sw, ['5', '6', '7', '8'], '+5V')
     h.texto('SW1 (ON = cerrado)', 185.42, 45.72, 1.5, True)
     tabla = ['1  NI = 1: tres ingredientes', '2  START', '3  STOP (a +5 V)', '4  TEST: fuerza estado inválido',
              '5  Tiempo D: peso 1 s', '6  Tiempo D: peso 2 s', '7  Tiempo D: peso 4 s', '8  Tiempo D: peso 8 s']
     for k, t in enumerate(tabla):
         h.texto(t, 243.84, 66.04 + 3.81 * k)
-    rn = h.pieza('RN1', 198.12, 124.46, ref_at=(185.42, 114.3, 'left'), val_at=(198.12, 114.3, 'left'))
-    h.talones(rn, largo=5.08)
-    rn = h.pieza('RN2', 198.12, 165.1, ref_at=(185.42, 154.94, 'left'), val_at=(198.12, 154.94, 'left'))
-    h.talones(rn, largo=5.08)
-    h.texto('NI, START, TEST y el tiempo son interruptores locales que se muestrean con el reloj: no llevan RC.', 185.42, 190.5)
-    h.texto('Un bit de tiempo en ON pone un 0 en la entrada del contador: se carga 15 - D sin inversores.', 185.42, 194.31)
+    for ref, y in (('RN1', 127.0), ('RN2', 157.48), ('RN3', 187.96)):
+        rn = h.pieza(ref, 198.12, y, ref_at=(185.42, y - 10.16, 'left'), val_at=(198.12, y - 10.16, 'left'))
+        h.talones(rn, largo=5.08)
+    h.texto('RN1 y RN2 son pull-up; RN3, pull-down de los bits de tiempo.', 185.42, 210.82)
+    h.texto('NI, START, TEST y el tiempo son interruptores locales que se muestrean con el reloj: no llevan RC.', 185.42, 214.63)
+    h.texto('Un bit de tiempo en ON pone un 1 en la entrada del contador: se carga D directamente.', 185.42, 218.44)
 
 
 def pagina_maquina(h):
@@ -494,7 +495,7 @@ def pagina_maquina(h):
     # Bloques NAND-NAND
     x1, x2, x3 = 139.7, 180.34, 226.06
     # DA
-    h.texto('DA = A·/(S7·L0) + S3·L2·/NI + S2·L3 + /TEST', x1 - 15.24, 40.64, 1.27, True)
+    h.texto('DA = A·/(S7·L0) + S3·L2·/NI + S2·L3 + TEST', x1 - 15.24, 40.64, 1.27, True)
     g_a = h.compuerta('U7', 1, x1, 50.8)
     g_x = h.compuerta('U9', 1, x1, 66.04)
     g_y = h.compuerta('U7', 2, x1, 81.28)
@@ -505,15 +506,10 @@ def pagina_maquina(h):
     h.enlace(g_x, '12', g_da, '2', x1 + 15.24)
     h.enlace(g_y, '6', g_da, '4', x1 + 17.78)
     h.talones(g_da, omitir=('1', '2', '4'), largo=5.08)
-    # PST
-    g_pst = h.compuerta('U7', 3, x2, 88.9)
-    g_pstn = h.compuerta('U7', 4, x3, 88.9)
-    h.talones(g_pst)
-    h.linea(g_pst.xy('8'), (g_pstn.xy('12')[0] - 2.54, g_pst.xy('8')[1]))
-    h.linea(g_pstn.xy('12'), (g_pstn.xy('12')[0] - 2.54, g_pstn.xy('12')[1]), (g_pstn.xy('12')[0] - 2.54, g_pstn.xy('13')[1]), g_pstn.xy('13'))
-    h.union(g_pstn.xy('12')[0] - 2.54, g_pst.xy('8')[1])
-    h.talon(g_pstn, '11', 5.08)
-    h.texto('PST carga D en el temporizador al pasar a Mix', x3 - 7.62, 96.52)
+    # Compuertas libres
+    h.talones(h.compuerta('U7', 3, x2, 88.9))
+    h.talones(h.compuerta('U7', 4, x3, 88.9))
+    h.texto('Compuertas libres: entradas a GND para que no floten', x2 - 7.62, 96.52)
     # DB
     h.texto('DB = S1·L1 + B·/(S7·L0)', x1 - 15.24, 104.14, 1.27, True)
     g_1 = h.compuerta('U6', 2, x1, 114.3)
@@ -526,17 +522,17 @@ def pagina_maquina(h):
     h.talon(g_db, '11', 5.08)
     # DC
     h.texto('DC = S0·START + /A·C·/(B·L2) + TZ + S7·/L0', x1 - 15.24, 144.78, 1.27, True)
-    g_go = h.compuerta('U8', 1, x1, 154.94)
-    g_bl = h.compuerta('U8', 3, x1 - 25.4, 175.26)
+    g_go = h.compuerta('U8', 3, x1, 154.94)
+    g_bl = h.compuerta('U8', 1, x1 - 25.4, 175.26)
     g_t = h.compuerta('U9', 2, x1, 172.72)
     g_h = h.compuerta('U8', 2, x1, 190.5)
     g_dc = h.compuerta('U10', 2, x2, 172.72)
-    h.talones(g_go, omitir=('3',))
-    h.talones(g_bl, omitir=('8',))
+    h.talones(g_go, omitir=('8',))
+    h.talones(g_bl, omitir=('3',))
     h.talones(g_t, omitir=('5', '6'))
     h.talones(g_h, omitir=('6',))
-    h.enlace(g_bl, '8', g_t, '5', x1 - 12.7)
-    h.enlace(g_go, '3', g_dc, '9', x1 + 17.78)
+    h.enlace(g_bl, '3', g_t, '5', x1 - 12.7)
+    h.enlace(g_go, '8', g_dc, '9', x1 + 17.78)
     h.enlace(g_t, '6', g_dc, '10', x1 + 15.24)
     h.enlace(g_h, '6', g_dc, '13', x1 + 17.78)
     h.talones(g_dc, omitir=('9', '10', '13'), largo=5.08)
@@ -544,7 +540,7 @@ def pagina_maquina(h):
     x4 = 279.4
     h.texto('Fin del vaciado: /(S7·L0)', x4 - 12.7, 40.64, 1.27, True)
     h.talones(h.compuerta('U6', 1, x4, 50.8), largo=5.08)
-    h.texto('TZ invertido, para la entrada de DC', x4 - 12.7, 66.04, 1.27, True)
+    h.texto('/TZ = /(S6 · cuenta en 0), para la entrada de DC', x4 - 12.7, 66.04, 1.27, True)
     h.talones(h.compuerta('U9', 3, x4, 76.2), largo=5.08)
     # Alarma
     h.texto('Alarma de estado inválido: A·/B', x4 - 12.7, 104.14, 1.27, True)
@@ -595,11 +591,26 @@ def pagina_tiempo(h):
     h.etiqueta('LED_CLK', 147.32, 76.2)
     h.talon(d3, '1')
     h.texto('Temporizador de mezcla de 4 bits', 25.4, 134.62, 2.0, True)
-    h.texto('PST carga 15 - D al entrar a Mix; S6 habilita la cuenta. Cuando llega a 15, RCO activa TZ.', 25.4, 139.7)
-    h.texto('El motor funciona D + 1 periodos: D segundos de cuenta más el segundo con TZ activo. Máximo: 16 s.', 25.4, 143.51)
+    h.texto('Fuera de Mix, /LOAD = S6 = 0 mantiene D cargado. En Mix cuenta hacia abajo.', 25.4, 139.7)
+    h.texto('Con la cuenta en 0, MAX/MIN activa TZ. El motor funciona D + 1 periodos: 16 s como máximo.', 25.4, 143.51)
     u4 = h.pieza('U4', 66.04, 182.88, ref_at=(55.88, 162.0, 'left'), val_at=(68.58, 162.0, 'left'))
-    h.talones(u4, omitir=('1',))
-    h.talon(u4, '1', 7.62)
+    h.talones(u4, omitir=('5',))
+    h.talon(u4, '5', 7.62)
+    # Display
+    h.texto('Display de la cuenta', 134.62, 134.62, 2.0, True)
+    h.texto('Muestra D fuera de Mix y la cuenta regresiva durante Mix.', 134.62, 139.7)
+    h.texto('De 10 a 15 el CD4511 deja el display en blanco.', 134.62, 143.51)
+    u16 = h.pieza('U16', 165.1, 182.88, ref_at=(154.94, 162.0, 'left'), val_at=(167.64, 162.0, 'left'))
+    h.talones(u16, omitir=('4',))
+    h.talon(u16, '4', 7.62)
+    x_r = 215.9
+    for k, s in enumerate('ABCDEFG'):
+        ref = next(p['ref'] for p in D.PIEZAS if p['ref'].startswith('R') and 'SEG_' + s in p['pines'].values())
+        y = 162.56 + k * 6.35
+        r = h.pieza(ref, x_r, y, rot=90, ref_at=(x_r, y - 2.54), val_at=(x_r, y + 2.54))
+        h.talones(r)
+    ds = h.pieza('DS1', 271.78, 182.88, ref_at=(261.62, 165.1, 'left'), val_at=(274.32, 165.1, 'left'))
+    h.talones(ds)
 
 
 def pagina_salidas(h):
@@ -642,11 +653,50 @@ def pagina_salidas(h):
         h.texto(nom + ': ' + titulo, xj + 5.08, y + 8.89)
 
 
+def pagina_lectura(h):
+    h.texto('Lectura con una ESP32 DevKit V1', 25.4, 25.4, 2.0, True)
+    h.texto('Dos multiplexores 4051 con selector común: S2 S1 S0 eligen el canal y Z1 y Z2 entregan las dos señales a la vez.', 25.4, 30.48)
+    h.texto('RN4 mantiene el selector en 0 sin ESP32. Los selectores tienen niveles TTL y aceptan sus 3,3 V.', 25.4, 34.29)
+    filas = [('U14', 76.2, 'Z1'), ('U15', 137.16, 'Z2')]
+    for ref, y, z in filas:
+        u = h.pieza(ref, 76.2, y, ref_at=(66.04, y - 20.32, 'left'), val_at=(78.74, y - 20.32, 'left'))
+        h.talones(u, omitir=('6', '7'))
+        h.barra(u, ['6', '7'], 'GND', largo=5.08)
+        h.texto('Salida ' + z, 104.14, y - 12.7, 1.27, True)
+        for k, s in enumerate(D.CANALES[ref]):
+            h.texto(f'{k}: {s}', 104.14, y - 8.89 + k * 3.81)
+    xr = 152.4
+
+    def resistencia(a, b, y):
+        ref = next(p['ref'] for p in D.PIEZAS if p['ref'].startswith('R') and set(p['pines'].values()) == {a, b})
+        h.talones(h.pieza(ref, xr, y, rot=90, ref_at=(xr, y - 3.81), val_at=(xr, y + 3.81)))
+
+    h.texto('Divisores de Z1 y Z2', xr - 15.24, 53.34, 1.5, True)
+    for k, z in enumerate(('Z1', 'Z2')):
+        resistencia('MON_' + z, z, 63.5 + k * 25.4)
+        resistencia(z, 'GND', 76.2 + k * 25.4)
+    h.texto('Serie de los selectores', xr - 15.24, 121.92, 1.5, True)
+    for k in range(3):
+        resistencia(f'ESP_S{k}', f'SEL{k}', 132.08 + k * 12.7)
+    h.talones(h.pieza('RN4', 182.88, 142.24, ref_at=(175.26, 132.08, 'left'), val_at=(182.88, 132.08, 'left')), largo=5.08)
+    h.texto('Zócalos de la ESP32', 205.74, 53.34, 1.5, True)
+    h.talones(h.pieza('J11', 218.44, 88.9, ref_at=(205.74, 66.04, 'left'), val_at=(218.44, 66.04, 'left')))
+    h.talones(h.pieza('J12', 281.94, 88.9, ref_at=(269.24, 66.04, 'left'), val_at=(281.94, 66.04, 'left')))
+    h.texto('OLED por I2C', 205.74, 124.46, 1.5, True)
+    h.talones(h.pieza('J13', 218.44, 137.16, ref_at=(210.82, 129.54, 'left'), val_at=(210.82, 146.05, 'left')))
+    for k, t in enumerate(('La ESP32 se alimenta por su USB: VIN queda sin conectar y J11 y J12 solo le dan GND y señales.',
+                           '10 kΩ y 18 kΩ dejan Z1 y Z2 en unos 3,2 V y limitan la corriente si la ESP32 está apagada.',
+                           'La serie de 1 kΩ limita la corriente si la ESP32 pone un selector en alto con la placa apagada.',
+                           'J13 lleva GND, 3V3, SCL y SDA. Los 3,3 V salen de la ESP32 y no tocan ningún otro riel.',
+                           'La fila izquierda tiene dos columnas en la PCB, para 25,4 o 22,86 mm entre filas: se suelda solo una.')):
+        h.texto(t, 205.74, 160.02 + k * 3.81)
+
+
 def raiz():
     h = Hoja()
     h.texto(D.TITULO + ' — Mezclador secuencial de líquidos', 25.4, 20.32, 2.54, True)
     h.texto(f'{D.COMPANIA}. Autores: {D.AUTORES}. Revisión {D.REVISION}.', 25.4, 27.94, 1.52)
-    h.texto('Batería recargable por conector de barril. Lógica 74HC a 5 V, tres flip-flops de estado, alarma de estado inválido, temporizador de 4 bits.', 25.4, 32.0, 1.27)
+    h.texto('Batería recargable por conector de barril. Lógica 74HC a 5 V, tres flip-flops de estado, alarma de estado inválido, temporizador de 4 bits con display y lectura por multiplexores.', 25.4, 32.0, 1.27)
     for index, (page, title) in enumerate(D.PAGINAS.items(), 2):
         sid = uid('sheet', page)
         col, row = (index - 2) % 3, (index - 2) // 3
@@ -660,7 +710,7 @@ def raiz():
     y = 170.18
     h.texto('Secuencia', 25.4, y, 1.8, True)
     for k, t in enumerate(['Init (START) → Fill_1: V1 hasta L1 → Fill_2: V2 hasta L2 → NI=1: Fill_3: V3 hasta L3 → Mix: MX durante D → Empty: V0 hasta L0 → Init',
-                           'NI=0: de Fill_2 a Mix directamente. PST carga 15 - D, con D de SW1, en el temporizador al entrar a Mix.',
+                           'NI=0: de Fill_2 a Mix directamente. Fuera de Mix el temporizador mantiene D, de SW1; en Mix cuenta hacia abajo hasta 0.',
                            'STOP y el encendido borran el registro sin esperar al reloj; todas las salidas se apagan de inmediato.',
                            'Estados 100 y 101: ALARMA encendida y cargas apagadas hasta STOP. SW1.4 (TEST) los fuerza desde Init para demostrarlo.']):
         h.texto(t, 25.4, y + 5.08 + k * 4.5)
@@ -687,7 +737,7 @@ def main():
     biblioteca()
     for f_old in OUT.glob('*.kicad_sch'):
         f_old.unlink()
-    dib = dict(Alimentacion=pagina_alimentacion, Entradas=pagina_entradas, Maquina=pagina_maquina, Tiempo=pagina_tiempo, Salidas=pagina_salidas)
+    dib = dict(Alimentacion=pagina_alimentacion, Entradas=pagina_entradas, Maquina=pagina_maquina, Tiempo=pagina_tiempo, Salidas=pagina_salidas, Lectura=pagina_lectura)
     for index, (page, title) in enumerate(D.PAGINAS.items(), 2):
         h = Hoja(page + '.kicad_sch', title, index, uid('sheet', page), page)
         dib[page](h)

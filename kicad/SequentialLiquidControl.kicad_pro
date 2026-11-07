@@ -575,6 +575,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "3V3"
+      },
+      {
+        "netclass": "Power",
         "pattern": "VIN_LOG"
       },
       {
@@ -770,6 +774,10 @@
     [
       "26692592-9929-5ada-bfe1-754f40a4f2da",
       "Salidas"
+    ],
+    [
+      "211c4006-dd29-51aa-a2e4-5329aab1cde4",
+      "Lectura"
     ]
   ],
   "text_variables": {},

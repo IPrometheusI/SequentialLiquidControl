@@ -6,8 +6,8 @@
       "MouserPartNumber": "512-1N4148",
       "Description": "Diodos de Conmutación de Señal Baja 100V Io/200mA BULK",
       "Category": "Diodos de Conmutación de Señal Baja",
-      "Availability": "1046362 En existencias",
-      "AvailabilityInStock": "1046362",
+      "Availability": "1046251 En existencias",
+      "AvailabilityInStock": "1046251",
       "LifecycleStatus": null,
       "IsDiscontinued": null,
       "Min": "1",
@@ -64,7 +64,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:42.558161+00:00"
+      "timestamp_utc": "2026-11-07T08:08:23.111707+00:00"
     },
     "1N5819": {
       "ManufacturerPartNumber": "1N5819",
@@ -124,7 +124,73 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:45.426036+00:00"
+      "timestamp_utc": "2026-11-07T08:08:25.849523+00:00"
+    },
+    "4605X-101-103LF": {
+      "ManufacturerPartNumber": "4605X-101-103LF",
+      "Manufacturer": "Bourns",
+      "MouserPartNumber": "652-4605X-1LF-10K",
+      "Description": "Conjuntos y redes para resistores 5pins 10Kohms Bussed",
+      "Category": "Conjuntos y redes para resistores",
+      "Availability": "10458 En existencias",
+      "AvailabilityInStock": "10458",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "https://www.mouser.com/datasheet/3/40/1/4600x.pdf",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Bourns/4605X-101-103LF?qs=fY9U8%252BfrILOSaQNeIwg%252BVw%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡176,96",
+          "RawPrice": 176.96,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡110,34",
+          "RawPrice": 110.34,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡82,23",
+          "RawPrice": 82.23,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡58,29",
+          "RawPrice": 58.29,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡50,49",
+          "RawPrice": 50.49,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡48,40",
+          "RawPrice": 48.4,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡44,76",
+          "RawPrice": 44.76,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡36,43",
+          "RawPrice": 36.43,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:08:28.471942+00:00"
     },
     "4606X-101-103LF": {
       "ManufacturerPartNumber": "4606X-101-103LF",
@@ -190,79 +256,61 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:48.341698+00:00"
+      "timestamp_utc": "2026-11-07T08:08:31.186108+00:00"
     },
-    "4609X-101-103LF": {
-      "ManufacturerPartNumber": "4609X-101-103LF",
-      "Manufacturer": "Bourns",
-      "MouserPartNumber": "652-4609X-1LF-10K",
-      "Description": "Conjuntos y redes para resistores 9pins 10Kohms Bussed",
-      "Category": "Conjuntos y redes para resistores",
-      "Availability": "62424 En existencias",
-      "AvailabilityInStock": "62424",
+    "61300411121": {
+      "ManufacturerPartNumber": "61300411121",
+      "Manufacturer": "Wurth Elektronik",
+      "MouserPartNumber": "710-61300411121",
+      "Description": "Alojamientos de cables y cabecera WR-PHD 2.54mm Hdr 4P Single Str Gold",
+      "Category": "Alojamientos de cables y cabecera",
+      "Availability": "115422 En existencias",
+      "AvailabilityInStock": "115422",
       "LifecycleStatus": null,
       "IsDiscontinued": null,
       "Min": "1",
       "Mult": "1",
-      "DataSheetUrl": "https://www.mouser.com/datasheet/3/40/1/4600x.pdf",
-      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Bourns/4609X-101-103LF?qs=1dK%2Fvx87kV0Ren26sFot6A%3D%3D",
+      "DataSheetUrl": "",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Wurth-Elektronik/61300411121?qs=PhR8RmCirEYQcLLqXD8rAA%3D%3D",
       "PriceBreaks": [
         {
           "Quantity": 1,
-          "Price": "₡150,93",
-          "RawPrice": 150.93,
+          "Price": "₡98,89",
+          "RawPrice": 98.89,
           "Currency": "CRC"
         },
         {
           "Quantity": 10,
-          "Price": "₡100,97",
-          "RawPrice": 100.97,
+          "Price": "₡84,84",
+          "RawPrice": 84.84,
           "Currency": "CRC"
         },
         {
           "Quantity": 25,
-          "Price": "₡80,67",
-          "RawPrice": 80.67,
+          "Price": "₡70,26",
+          "RawPrice": 70.26,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 50,
+          "Price": "₡58,81",
+          "RawPrice": 58.81,
           "Currency": "CRC"
         },
         {
           "Quantity": 100,
-          "Price": "₡66,62",
-          "RawPrice": 66.62,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 250,
-          "Price": "₡62,98",
-          "RawPrice": 62.98,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 500,
-          "Price": "₡60,89",
-          "RawPrice": 60.89,
+          "Price": "₡53,09",
+          "RawPrice": 53.09,
           "Currency": "CRC"
         },
         {
           "Quantity": 1000,
-          "Price": "₡56,21",
-          "RawPrice": 56.21,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 5000,
-          "Price": "₡49,96",
-          "RawPrice": 49.96,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 10000,
-          "Price": "₡49,44",
-          "RawPrice": 49.44,
+          "Price": "₡48,92",
+          "RawPrice": 48.92,
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:51.057302+00:00"
+      "timestamp_utc": "2026-11-07T08:08:33.888117+00:00"
     },
     "860010372004": {
       "ManufacturerPartNumber": "860010372004",
@@ -322,7 +370,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:53.821956+00:00"
+      "timestamp_utc": "2026-11-07T08:08:36.528558+00:00"
     },
     "860010372006": {
       "ManufacturerPartNumber": "860010372006",
@@ -382,7 +430,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:56.449330+00:00"
+      "timestamp_utc": "2026-11-07T08:08:39.247988+00:00"
     },
     "860020374012": {
       "ManufacturerPartNumber": "860020374012",
@@ -430,7 +478,79 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:11:59.155100+00:00"
+      "timestamp_utc": "2026-11-07T08:08:41.891605+00:00"
+    },
+    "CD4511BE": {
+      "ManufacturerPartNumber": "CD4511BE",
+      "Manufacturer": "Texas Instruments",
+      "MouserPartNumber": "595-CD4511BE",
+      "Description": "Codificadores, decodificadores, multiplexores y demultiplexores BCD to 7 Segment",
+      "Category": "Codificadores, decodificadores, multiplexores y demultiplexores",
+      "Availability": "8540 En existencias",
+      "AvailabilityInStock": "8540",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Texas-Instruments/CD4511BE?qs=pt%2FIv5r0EPdhGGYgwfpYEw%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡515,26",
+          "RawPrice": 515.26,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡370,57",
+          "RawPrice": 370.57,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡333,10",
+          "RawPrice": 333.1,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡293,02",
+          "RawPrice": 293.02,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡273,76",
+          "RawPrice": 273.76,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡262,31",
+          "RawPrice": 262.31,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡259,71",
+          "RawPrice": 259.71,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 2500,
+          "Price": "₡248,78",
+          "RawPrice": 248.78,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡241,50",
+          "RawPrice": 241.5,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:08:44.674305+00:00"
     },
     "CD74HC238E": {
       "ManufacturerPartNumber": "CD74HC238E",
@@ -502,7 +622,217 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:02.014043+00:00"
+      "timestamp_utc": "2026-11-07T08:08:47.439002+00:00"
+    },
+    "CD74HCT4051E": {
+      "ManufacturerPartNumber": "CD74HCT4051E",
+      "Manufacturer": "Texas Instruments",
+      "MouserPartNumber": "595-CD74HCT4051E",
+      "Description": "Circuitos integrados de interruptor multiplexor 8-Channel Analog",
+      "Category": "Circuitos integrados de interruptor multiplexor",
+      "Availability": "1683 En existencias",
+      "AvailabilityInStock": "1683",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Texas-Instruments/CD74HCT4051E?qs=6aLkNDRfRUa6VdkEbd4fBA%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡541,28",
+          "RawPrice": 541.28,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡422,10",
+          "RawPrice": 422.1,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡409,09",
+          "RawPrice": 409.09,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡383,06",
+          "RawPrice": 383.06,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡368,49",
+          "RawPrice": 368.49,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡356,00",
+          "RawPrice": 356.0,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 2500,
+          "Price": "₡315,92",
+          "RawPrice": 315.92,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡311,24",
+          "RawPrice": 311.24,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:08:50.203737+00:00"
+    },
+    "CF14JT10K0": {
+      "ManufacturerPartNumber": "CF14JT10K0",
+      "Manufacturer": "SEI Stackpole",
+      "MouserPartNumber": "708-CF14JT10K0",
+      "Description": "Resistores de película de carbono - a través de orificio 10KOhms 1/4W 5% Std Carbon",
+      "Category": "Resistores de película de carbono - a través de orificio",
+      "Availability": "281322 En existencias",
+      "AvailabilityInStock": "281322",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/SEI-Stackpole/CF14JT10K0?qs=FESYatJ8odJcEE4HXxUVCA%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡52,05",
+          "RawPrice": 52.05,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡14,05",
+          "RawPrice": 14.05,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡10,41",
+          "RawPrice": 10.41,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡9,37",
+          "RawPrice": 9.37,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡7,81",
+          "RawPrice": 7.81,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡6,77",
+          "RawPrice": 6.77,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡6,25",
+          "RawPrice": 6.25,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡4,16",
+          "RawPrice": 4.16,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10000,
+          "Price": "₡3,64",
+          "RawPrice": 3.64,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:08:52.968682+00:00"
+    },
+    "CF14JT18K0": {
+      "ManufacturerPartNumber": "CF14JT18K0",
+      "Manufacturer": "SEI Stackpole",
+      "MouserPartNumber": "708-CF14JT18K0",
+      "Description": "Resistores de película de carbono - a través de orificio 18KOhms 1/4W 5% Std Carbon",
+      "Category": "Resistores de película de carbono - a través de orificio",
+      "Availability": "17649 En existencias",
+      "AvailabilityInStock": "17649",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "https://www.mouser.com/datasheet/3/1099/1/SEI_CF_CFM.pdf",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/SEI-Stackpole/CF14JT18K0?qs=FESYatJ8odLDCrgoAYiOSQ%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡52,05",
+          "RawPrice": 52.05,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡14,05",
+          "RawPrice": 14.05,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡10,41",
+          "RawPrice": 10.41,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡9,37",
+          "RawPrice": 9.37,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡7,81",
+          "RawPrice": 7.81,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡6,77",
+          "RawPrice": 6.77,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡6,25",
+          "RawPrice": 6.25,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡4,68",
+          "RawPrice": 4.68,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10000,
+          "Price": "₡4,16",
+          "RawPrice": 4.16,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:08:55.694540+00:00"
     },
     "CF14JT1K00": {
       "ManufacturerPartNumber": "CF14JT1K00",
@@ -574,7 +904,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:04.880553+00:00"
+      "timestamp_utc": "2026-11-07T08:08:58.340584+00:00"
     },
     "DS01C-254-L-08BE": {
       "ManufacturerPartNumber": "DS01C-254-L-08BE",
@@ -646,7 +976,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:07.645697+00:00"
+      "timestamp_utc": "2026-11-07T08:09:01.160710+00:00"
     },
     "FG18X5R1E475KRT06": {
       "ManufacturerPartNumber": "FG18X5R1E475KRT06",
@@ -718,7 +1048,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:10.521811+00:00"
+      "timestamp_utc": "2026-11-07T08:09:03.862398+00:00"
     },
     "K104K15X7RF53L2": {
       "ManufacturerPartNumber": "K104K15X7RF53L2",
@@ -784,7 +1114,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:13.165668+00:00"
+      "timestamp_utc": "2026-11-07T08:09:06.735767+00:00"
     },
     "LM1117T-ADJ/NOPB": {
       "ManufacturerPartNumber": "LM1117T-ADJ/NOPB",
@@ -792,8 +1122,8 @@
       "MouserPartNumber": "926-LM1117T-ADJ/NOPB",
       "Description": "Reguladores de tensión LDO 800mA LDO Linear Reg",
       "Category": "Reguladores de tensión LDO",
-      "Availability": "1361 En existencias",
-      "AvailabilityInStock": "1361",
+      "Availability": "1405 En existencias",
+      "AvailabilityInStock": "1405",
       "LifecycleStatus": null,
       "IsDiscontinued": null,
       "Min": "1",
@@ -856,7 +1186,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:15.989401+00:00"
+      "timestamp_utc": "2026-11-07T08:09:09.382448+00:00"
     },
     "LTL-4221": {
       "ManufacturerPartNumber": "LTL-4221",
@@ -928,7 +1258,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:18.805771+00:00"
+      "timestamp_utc": "2026-11-07T08:09:12.117545+00:00"
     },
     "LTL-4231": {
       "ManufacturerPartNumber": "LTL-4231",
@@ -1000,7 +1330,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:21.494184+00:00"
+      "timestamp_utc": "2026-11-07T08:09:14.882196+00:00"
     },
     "MCP1702-5002E/TO": {
       "ManufacturerPartNumber": "MCP1702-5002E/TO",
@@ -1036,7 +1366,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:24.594933+00:00"
+      "timestamp_utc": "2026-11-07T08:09:17.571612+00:00"
     },
     "MFR-25FBF52-154K": {
       "ManufacturerPartNumber": "MFR-25FBF52-154K",
@@ -1108,7 +1438,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:27.715857+00:00"
+      "timestamp_utc": "2026-11-07T08:09:20.303379+00:00"
     },
     "MFR-25FBF52-220R": {
       "ManufacturerPartNumber": "MFR-25FBF52-220R",
@@ -1116,8 +1446,8 @@
       "MouserPartNumber": "603-MFR-25FBF52-220R",
       "Description": "Resistores de película metálica - a través de orificio 220 OHM 1/4W 1%",
       "Category": "Resistores de película metálica - a través de orificio",
-      "Availability": "15584 En existencias",
-      "AvailabilityInStock": "15584",
+      "Availability": "15581 En existencias",
+      "AvailabilityInStock": "15581",
       "LifecycleStatus": null,
       "IsDiscontinued": null,
       "Min": "1",
@@ -1180,7 +1510,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:30.685555+00:00"
+      "timestamp_utc": "2026-11-07T08:09:23.021097+00:00"
     },
     "MFR-25FBF52-820R": {
       "ManufacturerPartNumber": "MFR-25FBF52-820R",
@@ -1188,8 +1518,8 @@
       "MouserPartNumber": "603-MFR-25FBF52-820R",
       "Description": "Resistores de película metálica - a través de orificio 820 OHM 1/4W 1%",
       "Category": "Resistores de película metálica - a través de orificio",
-      "Availability": "11603 En existencias",
-      "AvailabilityInStock": "11603",
+      "Availability": "11602 En existencias",
+      "AvailabilityInStock": "11602",
       "LifecycleStatus": null,
       "IsDiscontinued": null,
       "Min": "1",
@@ -1252,7 +1582,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:33.410124+00:00"
+      "timestamp_utc": "2026-11-07T08:09:25.736560+00:00"
     },
     "NE555P": {
       "ManufacturerPartNumber": "NE555P",
@@ -1324,7 +1654,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:36.056062+00:00"
+      "timestamp_utc": "2026-11-07T08:09:28.501431+00:00"
     },
     "PJ-202A": {
       "ManufacturerPartNumber": "PJ-202A",
@@ -1396,7 +1726,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:38.877130+00:00"
+      "timestamp_utc": "2026-11-07T08:09:31.266151+00:00"
     },
     "SN74HC00N": {
       "ManufacturerPartNumber": "SN74HC00N",
@@ -1462,7 +1792,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:41.630860+00:00"
+      "timestamp_utc": "2026-11-07T08:09:33.949004+00:00"
     },
     "SN74HC10N": {
       "ManufacturerPartNumber": "SN74HC10N",
@@ -1534,7 +1864,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:44.355788+00:00"
+      "timestamp_utc": "2026-11-07T08:09:36.587657+00:00"
     },
     "SN74HC14N": {
       "ManufacturerPartNumber": "SN74HC14N",
@@ -1606,79 +1936,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:47.233709+00:00"
-    },
-    "SN74HC161N": {
-      "ManufacturerPartNumber": "SN74HC161N",
-      "Manufacturer": "Texas Instruments",
-      "MouserPartNumber": "595-SN74HC161N",
-      "Description": "Circuitos cerrados para contadores 4-Bit Synch Binary",
-      "Category": "Circuitos cerrados para contadores",
-      "Availability": "1458 En existencias",
-      "AvailabilityInStock": "1458",
-      "LifecycleStatus": null,
-      "IsDiscontinued": null,
-      "Min": "1",
-      "Mult": "1",
-      "DataSheetUrl": "",
-      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Texas-Instruments/SN74HC161N?qs=bvpNxolhIUP7VQyQMWPUIQ%3D%3D",
-      "PriceBreaks": [
-        {
-          "Quantity": 1,
-          "Price": "₡504,85",
-          "RawPrice": 504.85,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 10,
-          "Price": "₡361,20",
-          "RawPrice": 361.2,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 25,
-          "Price": "₡326,33",
-          "RawPrice": 326.33,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 100,
-          "Price": "₡287,30",
-          "RawPrice": 287.3,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 250,
-          "Price": "₡268,56",
-          "RawPrice": 268.56,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 500,
-          "Price": "₡257,63",
-          "RawPrice": 257.63,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 1000,
-          "Price": "₡247,74",
-          "RawPrice": 247.74,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 2000,
-          "Price": "₡245,66",
-          "RawPrice": 245.66,
-          "Currency": "CRC"
-        },
-        {
-          "Quantity": 5000,
-          "Price": "₡232,13",
-          "RawPrice": 232.13,
-          "Currency": "CRC"
-        }
-      ],
-      "timestamp_utc": "2026-11-07T05:12:50.151064+00:00"
+      "timestamp_utc": "2026-11-07T08:09:39.355681+00:00"
     },
     "SN74HC175N": {
       "ManufacturerPartNumber": "SN74HC175N",
@@ -1750,7 +2008,79 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:53.184929+00:00"
+      "timestamp_utc": "2026-11-07T08:09:42.016501+00:00"
+    },
+    "SN74HC191N": {
+      "ManufacturerPartNumber": "SN74HC191N",
+      "Manufacturer": "Texas Instruments",
+      "MouserPartNumber": "595-SN74HC191N",
+      "Description": "Circuitos cerrados para contadores 4-Bit Sync UpDn Bnry",
+      "Category": "Circuitos cerrados para contadores",
+      "Availability": "1405 En existencias",
+      "AvailabilityInStock": "1405",
+      "LifecycleStatus": null,
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Texas-Instruments/SN74HC191N?qs=pt%2FIv5r0EPd6IhamUgZu9w%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡676,61",
+          "RawPrice": 676.61,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡489,76",
+          "RawPrice": 489.76,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 25,
+          "Price": "₡452,28",
+          "RawPrice": 452.28,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡391,39",
+          "RawPrice": 391.39,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡375,78",
+          "RawPrice": 375.78,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 500,
+          "Price": "₡352,36",
+          "RawPrice": 352.36,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡339,34",
+          "RawPrice": 339.34,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 2500,
+          "Price": "₡332,06",
+          "RawPrice": 332.06,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡324,25",
+          "RawPrice": 324.25,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:09:44.776856+00:00"
     },
     "SN74HC20N": {
       "ManufacturerPartNumber": "SN74HC20N",
@@ -1822,7 +2152,73 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:55.897603+00:00"
+      "timestamp_utc": "2026-11-07T08:09:47.557326+00:00"
+    },
+    "SSK02-FPH-254-A15": {
+      "ManufacturerPartNumber": "SSK02-FPH-254-A15",
+      "Manufacturer": "Same Sky",
+      "MouserPartNumber": "179-SSK02FPH254A15",
+      "Description": "Alojamientos de cables y cabecera 2.54mm Female Header, 1X15pin, Straight, PA6T, Gold Flash",
+      "Category": "Alojamientos de cables y cabecera",
+      "Availability": "1280 En existencias",
+      "AvailabilityInStock": "1280",
+      "LifecycleStatus": "New Product",
+      "IsDiscontinued": null,
+      "Min": "1",
+      "Mult": "1",
+      "DataSheetUrl": "",
+      "ProductDetailUrl": "https://www.mouser.co.cr/es/ProductDetail/Same-Sky/SSK02-FPH-254-A15?qs=G4MbTVxgV4GQOfh9FbikMA%3D%3D",
+      "PriceBreaks": [
+        {
+          "Quantity": 1,
+          "Price": "₡296,67",
+          "RawPrice": 296.67,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10,
+          "Price": "₡249,82",
+          "RawPrice": 249.82,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 100,
+          "Price": "₡197,26",
+          "RawPrice": 197.26,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 250,
+          "Price": "₡187,89",
+          "RawPrice": 187.89,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 1000,
+          "Price": "₡178,52",
+          "RawPrice": 178.52,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 2500,
+          "Price": "₡172,27",
+          "RawPrice": 172.27,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 5000,
+          "Price": "₡160,82",
+          "RawPrice": 160.82,
+          "Currency": "CRC"
+        },
+        {
+          "Quantity": 10000,
+          "Price": "₡153,02",
+          "RawPrice": 153.02,
+          "Currency": "CRC"
+        }
+      ],
+      "timestamp_utc": "2026-11-07T08:09:50.184377+00:00"
     },
     "TB0011-350-02GR": {
       "ManufacturerPartNumber": "TB0011-350-02GR",
@@ -1894,7 +2290,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:12:58.650616+00:00"
+      "timestamp_utc": "2026-11-07T08:09:52.880123+00:00"
     },
     "ULN2003AN": {
       "ManufacturerPartNumber": "ULN2003AN",
@@ -1960,7 +2356,7 @@
           "Currency": "CRC"
         }
       ],
-      "timestamp_utc": "2026-11-07T05:13:01.610054+00:00"
+      "timestamp_utc": "2026-11-07T08:09:55.739847+00:00"
     }
   }
 }

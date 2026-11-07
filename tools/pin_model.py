@@ -1,11 +1,11 @@
 """Simulador digital conectado por pines, con las redes del diseño o del netlist de KiCad.
 
-Evalúa compuertas, decodificador, registro y contador con sus números de pin reales. La parte
-analógica (filtros, reset, reloj, potencia) se comprueba aparte en validar_analogico.py.
+Evalúa compuertas, decodificador, registro, contador, display y multiplexores con sus números de pin reales.
+La parte analógica (filtros, reset, reloj, potencia) se comprueba aparte en validar_analogico.py.
 """
 import copy
 
-from devices import GATES
+from devices import CANALES_4051, GATES
 from sexp import parse
 
 
@@ -37,8 +37,12 @@ def physical_parts(path=None):
 
 
 FF175 = [dict(d='4', q='2', nq='3'), dict(d='5', q='7', nq='6'), dict(d='12', q='10', nq='11'), dict(d='13', q='15', nq='14')]
-ENTRADAS_161 = [3, 4, 5, 6]        # A, B, C, D
-SALIDAS_161 = [14, 13, 12, 11]     # QA, QB, QC, QD
+ENTRADAS_191 = [15, 1, 10, 9]      # A, B, C, D
+SALIDAS_191 = [3, 2, 6, 7]         # QA, QB, QC, QD
+ENTRADAS_4511 = [7, 1, 2, 6]       # A, B, C, D
+PINES_4511 = dict(a=13, b=12, c=11, d=10, e=9, f=15, g=14)
+# Tabla de verdad del CD4511B: el 6 no lleva a y el 9 no lleva d. De 10 a 15, en blanco.
+SEGMENTOS_4511 = {0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg'}
 
 
 class Model:
@@ -47,14 +51,15 @@ class Model:
         self.chips = [p for p in parts if p['kind']]
         self.v = {'+5V': 1, 'GND': 0, 'VLOAD': 1}
         self.ff = next(p for p in self.chips if p['kind'] == 'HC175')
-        self.cnt = next(p for p in self.chips if p['kind'] == 'HC161')
+        self.cnt = next(p for p in self.chips if p['kind'] == 'HC191')
         self.q = [0, 0, 0, 0]      # registro de estado
         self.count = 0
+        self.bcd = {}              # registro interno de cada CD4511
         # Entradas externas en su nivel lógico: contacto abierto, RAW alto
         self.external = {'RAW_L0': 1, 'RAW_L1': 1, 'RAW_L2': 1, 'RAW_L3': 1, 'RAW_START': 1, 'RAW_STOP': 0,
-                         'NI_N': 1, 'TEST_N': 1, 'CLK': 0}
+                         'NI_N': 1, 'TEST_N': 1, 'CLK': 0, 'SEL0': 0, 'SEL1': 0, 'SEL2': 0}
         for k in range(4):
-            self.external['D_N' + str(k)] = 1
+            self.external['D' + str(k)] = 0
         self.settle()
 
     def pin(self, p, n):
@@ -92,12 +97,23 @@ class Model:
                     for i, f in enumerate(FF175):
                         e(f['q'], self.q[i])
                         e(f['nq'], not self.q[i])
-                elif k == 'HC161':
-                    if not g(1):
-                        self.count = 0
-                    for i, n in enumerate(SALIDAS_161):
+                elif k == 'HC191':
+                    if not g(11):       # carga asíncrona: no espera al reloj
+                        self.count = sum(g(n) << i for i, n in enumerate(ENTRADAS_191))
+                    for i, n in enumerate(SALIDAS_191):
                         e(n, (self.count >> i) & 1)
-                    e(15, g(10) and self.count == 15)
+                    limite = self.count == (0 if g(5) else 15)
+                    e(12, limite)
+                    e(13, not (limite and not g(4) and not g(14)))
+                elif k == 'CD4511':
+                    if not g(5):        # LE bajo: transparente; LE alto: retiene
+                        self.bcd[p['ref']] = sum(g(n) << i for i, n in enumerate(ENTRADAS_4511))
+                    encendidos = SEGMENTOS_4511.get(self.bcd.get(p['ref'], 15), '')
+                    for seg, n in PINES_4511.items():
+                        e(n, (not g(3)) or (g(4) and seg in encendidos))
+                elif k == 'HCT4051':
+                    canal = g(11) + 2 * g(10) + 4 * g(9)
+                    e(3, (not g(6)) and g(CANALES_4051[canal]))
             if self.v == before:
                 return
         raise RuntimeError('La lógica combinacional no converge')
@@ -121,11 +137,8 @@ class Model:
         if g(self.ff, 1):
             self.q = [g(self.ff, f['d']) for f in FF175]
         c = self.cnt
-        if g(c, 1):
-            if not g(c, 9):
-                self.count = sum(g(c, n) << i for i, n in enumerate(ENTRADAS_161))
-            elif g(c, 7) and g(c, 10):
-                self.count = (self.count + 1) & 15
+        if g(c, 11) and not g(c, 4):
+            self.count = (self.count + (-1 if g(c, 5) else 1)) & 15
         self.set(CLK=1)
         return before
 
