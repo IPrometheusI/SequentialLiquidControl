@@ -19,6 +19,7 @@ Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese 
 | XSPICE con retardos, desde el netlist | 2 y 3 ingredientes, STOP en mezcla: pasa |
 | ERC / DRC eléctrico / sin conectar / paridad | **0 / 0 / 0 / 0** (0 avisos de serigrafía) |
 | Redes de diseño, netlist y pads de la PCB | 0 diferencias |
+| Lo que el DRC no ve: clase y ancho de las 11 redes de potencia, desacople, cobre bajo los tornillos | 0 fallos; 100 nF a ≤ 6,0 mm del VCC, cobre a ≥ 3,19 mm del centro de cada agujero |
 | Medidas contra los límites de fabricación | Fallos: 1 de 25 (1 de serigrafía, no bloquean) ([detalle](jlcpcb.txt)) |
 | BOM con cantidades y stock de Mouser | 35 MPN, ₡16 527,53 |
 

@@ -28,6 +28,9 @@ def main():
     assert fis['fallos'] == ana['fallos'] == 0 and all(r['paso'] for r in spi)
     pot = ana['potencia']
     jlc = (ROOT / 'docs/jlcpcb.txt').read_text().strip().splitlines()[-1]
+    lay = leer('build/physical/layout.json')
+    assert not lay['fallos'], 'Layout con hallazgos'
+    num = lambda x: str(x).replace('.', ',')
     n_ic = sum(1 for p in D.PIEZAS if p['fp'].startswith('Package_DIP'))
     w, h = D.PLACA
     tabla = '\n'.join(f"| {f['bateria_v']} V | {f['vload_v']} V | {f['bomba_350ma_v']} V | {f['motor_250ma_v']} V | {f['logica_v']} V |" for f in pot['tabla'])
@@ -58,6 +61,7 @@ Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese 
 | XSPICE con retardos, desde el netlist | 2 y 3 ingredientes, STOP en mezcla: pasa |
 | ERC / DRC eléctrico / sin conectar / paridad | **0 / 0 / 0 / 0** ({silk} avisos de serigrafía) |
 | Redes de diseño, netlist y pads de la PCB | 0 diferencias |
+| Lo que el DRC no ve: clase y ancho de las {len(lay['clases'])} redes de potencia, desacople, cobre bajo los tornillos | 0 fallos; 100 nF a ≤ {num(lay['desacople_max_mm'])} mm del VCC, cobre a ≥ {num(lay['agujero_min_mm'])} mm del centro de cada agujero |
 | Medidas contra los límites de fabricación | {jlc} ([detalle](jlcpcb.txt)) |
 | BOM con cantidades y stock de Mouser | {bom['mpn']} MPN, ₡{total} |
 

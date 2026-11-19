@@ -46,6 +46,8 @@ if (( $# == 0 )); then
 fi
 "$KPY" tools/gen_pcb.py finish kicad/ruteo/SequentialLiquidControl.ses 2>&1 | tee build/routing/finish.log | grep -a -E 'Vías|Pistas'
 bash tools/kicad_check.sh kicad
+# Lo que el DRC no ve: clases de red, anchos, desacople y cobre bajo los tornillos
+"$KPY" tools/validar_layout.py "$B.kicad_pcb"
 "$KPY" tools/comparar_redes.py "$N" --pcb "$B.kicad_pcb" 2>/dev/null | tail -2
 "$KPY" tools/medir_jlc.py "$B.kicad_pcb" > docs/jlcpcb.txt 2> build/physical/dfm_stderr.log
 tail -1 docs/jlcpcb.txt

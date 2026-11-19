@@ -241,7 +241,7 @@ def construir():
         huellas[ref] = fp
 
     # Clases de red: también van en el proyecto (configure_project.py)
-    for name, width, via, drill in [('Power', .3, .8, .4), ('HighCurrent', .8, 1.0, .5), ('Ground', .3, .8, .4)]:
+    for name, width, via, drill in [('Power', .3, .8, .4), ('HighCurrent', .6, 1.0, .5), ('Ground', .3, .8, .4)]:
         nc = pcbnew.NETCLASS(name)
         nc.SetClearance(mm(.2))
         nc.SetTrackWidth(mm(width))
@@ -274,6 +274,29 @@ def construir():
             t.SetNet(red)
             t.SetLocked(True)
             b.Add(t)
+    # Zona sin pistas ni vías bajo la cabeza del tornillo; el plano de GND sí puede llegar
+    capas = pcbnew.LSET()
+    capas.AddLayer(F_Cu)
+    capas.AddLayer(B_Cu)
+    for p in D.PIEZAS:
+        if p['ref'].startswith('H'):
+            x, y, _ = p['pcb']
+            r = D.RADIO_LIBRE_AGUJERO / math.cos(math.pi / 16)     # el polígono de 16 lados contiene al círculo
+            z = pcbnew.ZONE(b)
+            z.SetIsRuleArea(True)
+            z.SetZoneName('libre_' + p['ref'])
+            z.SetLayerSet(capas)
+            z.SetDoNotAllowTracks(True)
+            z.SetDoNotAllowVias(True)
+            z.SetDoNotAllowPads(False)
+            z.SetDoNotAllowFootprints(False)
+            z.SetDoNotAllowZoneFills(False)
+            o = z.Outline()
+            o.NewOutline()
+            for k in range(16):
+                a = 2 * math.pi * (k + .5) / 16
+                o.Append(mm(x + OX + r * math.cos(a)), mm(y + OY + r * math.sin(a)))
+            b.Add(z)
     serigrafia(b)
     b.BuildConnectivity()
     return b, redes

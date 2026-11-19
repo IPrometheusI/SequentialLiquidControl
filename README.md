@@ -206,6 +206,7 @@ la placa:
 | Selector, divisor y señal de los 16 canales hasta la ESP32, y conexiones del OLED | 7168 lecturas | 0 fallos |
 | XSPICE con retardos: 2 y 3 ingredientes, `STOP` en mezcla | 3 casos | Pasa |
 | ERC, DRC eléctrico, sin conectar y paridad | Toda la placa | 0, 0, 0 y 0 |
+| Lo que el DRC no ve: clase y ancho de las redes de potencia, desacople y cobre bajo los tornillos ([`validar_layout.py`](tools/validar_layout.py)) | 11 redes, 13 CI, 4 agujeros | 0 fallos |
 
 También se probó que estas pruebas detectan errores: 24 cableados equivocados a
 propósito hicieron fallar la validación los 24. Esa prueba se corrió una vez y no

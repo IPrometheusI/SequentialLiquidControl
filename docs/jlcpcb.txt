@@ -12,50 +12,50 @@ Agujero NPTH mínimo                                           3.200    0.500  O
 Ranura metalizada, ancho mínimo (J1-1)                        1.000    0.500  OK  
 Ranura: largo / ancho mínimo                                  3.000    2.000  OK  3 ranuras
 Agujero de pad a agujero de pad (C2-1 / C2-2)                 1.200    0.450  OK  
-Agujero de pad a agujero de vía (U2-16 / vía)                 0.873    0.450  OK  se aplica el límite de pad, el más exigente
-Agujero de vía a agujero de vía (vía / vía)                   0.889    0.200  OK  
-Agujero PTH a pista (J11-8 / CLK)                             0.552    0.280  OK  recomendado 0,35
-Agujero de vía a pista (vía / +5V)                            0.402    0.200  OK  
-Agujero NPTH a pista (H4- / 3V3)                              0.489    0.200  OK  
-Separación mínima entre pads (C3-1 / C3-2)                    0.400    0.100  OK  cota inferior por caja
+Agujero de pad a agujero de vía (U8-8 / vía)                  0.852    0.450  OK  se aplica el límite de pad, el más exigente
+Agujero de vía a agujero de vía (vía / vía)                   0.822    0.200  OK  
+Agujero PTH a pista (J12-6 / SDA)                             0.552    0.280  OK  recomendado 0,35
+Agujero de vía a pista (vía / C)                              0.402    0.200  OK  
+Agujero NPTH a pista (H4- / 3V3)                              1.585    0.200  OK  
+Separación mínima entre pads (C2-1 / C2-2)                    0.400    0.100  OK  cota inferior por caja
 Expansión de máscara del diseño (mm), 1:1                     0.000    0.000  OK  
 Línea mínima de serigrafía                                    0.150    0.150  OK  0 líneas bajo 0,15
 Alto mínimo de texto                                          1.000    1.000  OK  
 Trazo mínimo de texto                                         0.150    0.150  OK  
 Serigrafía a pad (texto J1:J1 / J1-2)                         0.075    0.150  NO  33 pares bajo 0,15
 Cobre al borde (pad J12-15)                                   0.372    0.200  OK  
-Anchos de línea de serigrafía por origen: [(('Resistor_THT', 0.15), 194), (('Capacitor_THT', 0.15), 674), (('LiquidMixer', 0.15), 44), (('LED_THT', 0.15), 42), (('Package_DIP', 0.15), 84), (('Diode_THT', 0.15), 15), (('Connector_PinHeader_2.54mm', 0.15), 6), (('Button_Switch_THT', 0.15), 30), (('Package_TO_SOT_THT', 0.15), 12)]
+Anchos de línea de serigrafía por origen: [(('Package_TO_SOT_THT', 0.15), 12), (('Resistor_THT', 0.15), 194), (('Capacitor_THT', 0.15), 674), (('Package_DIP', 0.15), 84), (('Diode_THT', 0.15), 15), (('LiquidMixer', 0.15), 44), (('LED_THT', 0.15), 42), (('Button_Switch_THT', 0.15), 30), (('Connector_PinHeader_2.54mm', 0.15), 6)]
   serigrafía cerca de pad: texto J1:J1 / J1-2: 0.075 mm
-  serigrafía cerca de pad: texto J8:J8 / J8-1: 0.075 mm
-  serigrafía cerca de pad: texto J6:J6 / J6-1: 0.075 mm
-  serigrafía cerca de pad: texto J7:J7 / J7-1: 0.075 mm
   serigrafía cerca de pad: texto J5:J5 / J5-1: 0.075 mm
-  serigrafía cerca de pad: texto J2:J2 / J2-1: 0.075 mm
-  serigrafía cerca de pad: texto J9:J9 / J9-1: 0.075 mm
-  serigrafía cerca de pad: texto J10:J10 / J10-1: 0.075 mm
-  serigrafía cerca de pad: texto J4:J4 / J4-1: 0.075 mm
   serigrafía cerca de pad: texto J3:J3 / J3-1: 0.075 mm
-  serigrafía cerca de pad: texto J8:J8 / J8-2: 0.075 mm
-  serigrafía cerca de pad: texto J6:J6 / J6-2: 0.075 mm
-  serigrafía cerca de pad: texto J7:J7 / J7-2: 0.075 mm
+  serigrafía cerca de pad: texto J2:J2 / J2-1: 0.075 mm
+  serigrafía cerca de pad: texto J10:J10 / J10-1: 0.075 mm
+  serigrafía cerca de pad: texto J7:J7 / J7-1: 0.075 mm
+  serigrafía cerca de pad: texto J6:J6 / J6-1: 0.075 mm
+  serigrafía cerca de pad: texto J4:J4 / J4-1: 0.075 mm
+  serigrafía cerca de pad: texto J9:J9 / J9-1: 0.075 mm
+  serigrafía cerca de pad: texto J8:J8 / J8-1: 0.075 mm
   serigrafía cerca de pad: texto J5:J5 / J5-2: 0.075 mm
-  serigrafía cerca de pad: texto J2:J2 / J2-2: 0.075 mm
-  serigrafía cerca de pad: texto J9:J9 / J9-2: 0.075 mm
-  serigrafía cerca de pad: texto J10:J10 / J10-2: 0.075 mm
-  serigrafía cerca de pad: texto J4:J4 / J4-2: 0.075 mm
   serigrafía cerca de pad: texto J3:J3 / J3-2: 0.075 mm
+  serigrafía cerca de pad: texto J2:J2 / J2-2: 0.075 mm
+  serigrafía cerca de pad: texto J10:J10 / J10-2: 0.075 mm
+  serigrafía cerca de pad: texto J7:J7 / J7-2: 0.075 mm
+  serigrafía cerca de pad: texto J6:J6 / J6-2: 0.075 mm
+  serigrafía cerca de pad: texto J4:J4 / J4-2: 0.075 mm
+  serigrafía cerca de pad: texto J9:J9 / J9-2: 0.075 mm
+  serigrafía cerca de pad: texto J8:J8 / J8-2: 0.075 mm
   serigrafía cerca de pad: serigrafía de D9 / D9-1: 0.105 mm
+  serigrafía cerca de pad: serigrafía de D6 / D6-1: 0.105 mm
+  serigrafía cerca de pad: serigrafía de D5 / D5-1: 0.105 mm
+  serigrafía cerca de pad: serigrafía de D4 / D4-1: 0.105 mm
   serigrafía cerca de pad: serigrafía de D8 / D8-1: 0.105 mm
   serigrafía cerca de pad: serigrafía de D7 / D7-1: 0.105 mm
-  serigrafía cerca de pad: serigrafía de D4 / D4-1: 0.105 mm
-  serigrafía cerca de pad: serigrafía de D5 / D5-1: 0.105 mm
-  serigrafía cerca de pad: serigrafía de D6 / D6-1: 0.105 mm
   serigrafía cerca de pad: serigrafía de D3 / D3-1: 0.105 mm
+  serigrafía cerca de pad: serigrafía de D6 / D6-2: 0.129 mm
   serigrafía cerca de pad: serigrafía de D8 / D8-2: 0.129 mm
   serigrafía cerca de pad: serigrafía de D7 / D7-2: 0.129 mm
-  serigrafía cerca de pad: serigrafía de D6 / D6-2: 0.129 mm
-  serigrafía cerca de pad: serigrafía de D4 / D4-2: 0.129 mm
   serigrafía cerca de pad: serigrafía de D5 / D5-2: 0.129 mm
+  serigrafía cerca de pad: serigrafía de D4 / D4-2: 0.129 mm
   serigrafía cerca de pad: serigrafía de D3 / D3-2: 0.129 mm
   serigrafía cerca de pad: serigrafía de D9 / D9-2: 0.129 mm
 Fallos: 1 de 25 (1 de serigrafía, no bloquean)

@@ -537,7 +537,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
+        "track_width": 0.6,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -575,15 +575,23 @@
       },
       {
         "netclass": "Power",
-        "pattern": "3V3"
+        "pattern": "*/+5V"
       },
       {
         "netclass": "Power",
         "pattern": "VIN_LOG"
       },
       {
+        "netclass": "Power",
+        "pattern": "*/VIN_LOG"
+      },
+      {
         "netclass": "Ground",
         "pattern": "GND"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "*/GND"
       },
       {
         "netclass": "HighCurrent",
@@ -591,7 +599,15 @@
       },
       {
         "netclass": "HighCurrent",
+        "pattern": "*/OUT_MX"
+      },
+      {
+        "netclass": "HighCurrent",
         "pattern": "OUT_V0"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*/OUT_V0"
       },
       {
         "netclass": "HighCurrent",
@@ -599,7 +615,15 @@
       },
       {
         "netclass": "HighCurrent",
+        "pattern": "*/OUT_V1"
+      },
+      {
+        "netclass": "HighCurrent",
         "pattern": "OUT_V2"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*/OUT_V2"
       },
       {
         "netclass": "HighCurrent",
@@ -607,7 +631,15 @@
       },
       {
         "netclass": "HighCurrent",
+        "pattern": "*/OUT_V3"
+      },
+      {
+        "netclass": "HighCurrent",
         "pattern": "VBAT"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*/VBAT"
       },
       {
         "netclass": "HighCurrent",
@@ -615,7 +647,15 @@
       },
       {
         "netclass": "HighCurrent",
+        "pattern": "*/VIN"
+      },
+      {
+        "netclass": "HighCurrent",
         "pattern": "VLOAD"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*/VLOAD"
       }
     ]
   },

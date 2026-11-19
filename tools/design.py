@@ -440,7 +440,10 @@ ECUACIONES = ('DA = A·~{S7·L0} + S3·L2·~{NI} + S2·L3 + TEST',
 
 # Clases de red y retorno de las cargas: pista ancha fija en B.Cu de U11.8 a J1.2, además de los planos de GND
 HIGH_CURRENT = {'VBAT', 'VIN', 'VLOAD'} | {'OUT_' + c[0] for c in _canales}
-POWER_LOGIC = {'+5V', 'VIN_LOG', '3V3'}
+# 3V3 queda en Default (0,25 mm): solo alimenta el OLED, unos 20 mA. Va trazada a mano en PRE_SENAL.
+POWER_LOGIC = {'+5V', 'VIN_LOG'}
+# Sin pistas ni vías alrededor de los agujeros: cabeza de tornillo M3 de 5,5 mm o separador hexagonal de 5,8 mm entre puntas
+RADIO_LIBRE_AGUJERO = 3.0
 _x8, _y8 = XU14, YC + 17.78
 _xr = 72.64     # entre U8/U11 y la columna de resistencias de los LED
 _yr = 61.6      # entre U11 y el desacople de U14
@@ -452,4 +455,7 @@ ANCHO_RETORNO = 1.0
 PRE_SENAL = [('CONTACT_L0', 'F.Cu', [(3.75, 20.75), (1.1, 23.4), (1.1, 45.6), (1.9, 46.4)]),
              ('CONTACT_L1', 'F.Cu', [(3.75, 27.75), (2.0, 29.5), (2.0, 43.0), (3.16, 44.2), (3.16, 49.74), (1.9, 51.0)]),
              ('CONTACT_L3', 'F.Cu', [(3.75, 41.75), (3.75, 58.35), (1.9, 60.2)]),
-             ('CONTACT_L2', 'B.Cu', [(3.75, 34.75), (5.6, 36.6), (5.6, 53.75), (3.75, 55.6), (1.9, 55.6)])]
+             ('CONTACT_L2', 'B.Cu', [(3.75, 34.75), (5.6, 36.6), (5.6, 53.75), (3.75, 55.6), (1.9, 55.6)]),
+             # 3V3, de la ESP32 al OLED. Con la zona libre de H4, el autorruteador no la cierra. Va pegada al borde inferior,
+             # bajo todos los pads, en una franja que ninguna otra red usa: 0,27 mm hasta los pads de J11 y 0,38 mm hasta el borde.
+             ('3V3', 'B.Cu', [(62.14, 97.6), (62.14, 99.0), (62.54, 99.4), (96.81, 99.4), (98.05, 98.16)])]
