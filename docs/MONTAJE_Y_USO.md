@@ -101,14 +101,14 @@ S2 S1 S0 eligen un canal de 0 a 7, y Z1 y Z2 entregan a la vez la señal de ese 
 - **Zona bajo la ESP32:** el NE555 y las resistencias de lectura quedan debajo. Si se usan zócalos para los CI, comprobar que U1 no toque la ESP32.
 - **Wi-Fi:** la antena queda sobre el plano de GND de la placa, lo que puede reducir su alcance.
 
-**OLED:** se une a J13 con cuatro cables hembra-hembra. El header lleva GND, 3V3, SCL y SDA, en el mismo orden que el OLED LCD-CB0088 de CRCibernética; otros modelos pueden traer VCC y GND al revés, así que hay que comparar con lo impreso en el módulo. Normalmente los módulos traen sus propias resistencias de pull-up de I2C; la placa no agrega otras.
+**OLED:** se une a J13 con cuatro cables hembra-hembra. El header lleva GND, 3V3, SCL y SDA, en el mismo orden que el OLED LCD-CB0088 de CRCibernética; otros modelos pueden traer VCC y GND al revés, así que hay que comparar con lo impreso en el módulo. Normalmente los módulos traen sus propias resistencias de pull-up de I2C; la placa no agrega otras. En la consola de la [maqueta](../mecanica/README.md) no caben los conectores Dupont de pie: ahí los cables van soldados.
 
 ## Soldadura y puesta en marcha
 
 1. Soldar de menor a mayor altura: resistencias acostadas, diodos, CI o zócalos, condensadores, LED, redes RN1, RN2 y RN3, SW1, DS1, J13, zócalos de la ESP32, borneras, reguladores y J1.
 2. Revisar la polaridad: banda de D1 y D2, `+` de electrolíticos, LED (pata larga al ánodo), muesca de los CI, punto de pin 1 de RN1 a RN4, y orientación de DS1 (punto decimal abajo a la derecha). U16 y RN3 van girados 180° respecto a los demás: guiarse por la serigrafía.
 3. MCP1702-5002E/TO: abrir las patas de 1,27 a 2,54 mm. 1 = GND, 2 = entrada, 3 = salida, con la cara plana como marca la serigrafía.
-4. LM1117T: 1 = ADJ, 2 = salida, 3 = entrada; **su pestaña está conectada a VLOAD,** no debe tocar nada metálico.
+4. LM1117T: 1 = ADJ, 2 = salida, 3 = entrada; **su pestaña está conectada a VLOAD,** no debe tocar nada metálico. En la maqueta asoma 0,4 mm por la tapa: cubrirla con cinta Kapton.
 5. Las borneras encajan entre sí: unir J2…J5 y J6…J10 en una tira antes de soldarlas.
 6. Sin CI ni cargas, alimentar con límite de corriente si es posible y medir: +5 V en C4 y unos 6 V en C2.
 7. Colocar los CI con STOP en ON y START en OFF. Comprobar que el LED CLK parpadea a cerca de 1 Hz y que DS1 muestra el valor de 1, 2, 4 y 8 en SW1.

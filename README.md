@@ -6,7 +6,7 @@
 
 Mezclador secuencial de líquidos con flip-flops y compuertas 74HC: máquina de
 estados, temporizador con display, salida de potencia y lectura desde una ESP32,
-diseño de PCB en KiCad y simulación de comportamiento en ngspice.
+diseño de PCB en KiCad, simulación de comportamiento en ngspice y maqueta para impresión 3D.
 
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![Logisim](https://img.shields.io/badge/Logisim-circuito_original-008080)
@@ -24,6 +24,7 @@ diseño de PCB en KiCad y simulación de comportamiento en ngspice.
 **[Validación](docs/VALIDACION.md)** ·
 **[Montaje y uso](docs/MONTAJE_Y_USO.md)** ·
 **[Lista de materiales](bom/COMPRAS.md)** ·
+**[Maqueta](mecanica/README.md)** ·
 **[Gerbers](fab/SequentialLiquidControl_gerbers.zip)**
 
 </div>
@@ -52,8 +53,8 @@ que no interviene en el control: la máquina funciona sin ella.
 [Pasa ERC y DRC](docs/VALIDACION.md) sin violaciones.
 
 > **Esta revisión no se ha fabricado ni montado.** Se validó solo con hojas de
-> datos, reglas de diseño y simulación. Ningún valor de este documento es una
-> medición: la primera prueba física será la propia placa.
+> datos, reglas de diseño y simulación. Tampoco se ha impreso la maqueta. Ningún valor
+> de este documento es una medición: la primera prueba física será la propia placa.
 
 ## Características principales
 
@@ -69,6 +70,7 @@ que no interviene en el control: la máquina funciona sin ella.
 - Borneras de 3,5 mm con la función de cada pin en la serigrafía, un solo DIP de 8 posiciones y resistencias acostadas.
 - Esquema jerárquico, PCB, compras, gerbers y validaciones generados desde [`tools/design.py`](tools/design.py).
 - Lista de materiales con precios y existencias de Mouser y CRCibernética.
+- [Maqueta para impresión 3D](mecanica/README.md) con depósitos, tanque, canaletas para los cables y consola para la placa.
 
 ## Qué cambió desde la revisión A
 
@@ -187,6 +189,35 @@ entrega dos señales a la vez:
 El OLED de 0,96" se une a J13, un header macho con `GND`, `3V3`, `SCL` y `SDA`, y lo
 alimenta la salida de 3,3 V de la ESP32.
 
+## Maqueta
+
+Planta completa para usar la placa con agua: tres depósitos con bomba, tanque de mezcla con
+agitador y cuatro sensores, recipiente de producto y consola. Ocupa 335 × 210 mm, y las
+[piezas](mecanica/stl/) caben en una impresora de 220 × 220 mm sin soportes.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="mecanica/vista.png" alt="Modelo 3D de la maqueta" width="390"><br>
+      <sub>Maqueta completa</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="mecanica/cables.png" alt="Recorrido de los cables de la maqueta, visto desde atrás" width="390"><br>
+      <sub>Cables, sin depósitos ni caja: azul, sensores; naranja, motor y bombas</sub>
+    </td>
+  </tr>
+</table>
+
+| Magnitud, calculada | Valor |
+| --- | --- |
+| Ingredientes 1, 2 y 3 por ciclo | 242, 212 y 211 mL |
+| Tanque si falla un sensor de nivel, en el peor caso | 941 mL, y le caben 1032 |
+| Filamento, con 15 % de relleno | Unos 1,15 kg de PLA |
+
+Los nueve cables se modelaron de la pieza a la bornera para comprobar que las aberturas
+alcanzan. El montaje, la tornillería y lo que falta comprar están en la
+[guía de la maqueta](mecanica/README.md).
+
 ## Banco de simulación
 
 La validación lee el netlist exportado de KiCad, evalúa el circuito físico pin a pin
@@ -273,7 +304,8 @@ Solo comparten GND con la placa.
 - **Computadora:** por el USB, el GND de la placa queda unido al de la computadora, y el ruido
   de los motores puede llegar a la ESP32 por ahí. Hay que probarlo.
 - **Seguridad:** es un prototipo de laboratorio, sin protección independiente contra
-  desborde ni marcha en seco.
+  desborde ni marcha en seco. En la maqueta, el volumen de los depósitos evita el desborde
+  solo si no se rellenan durante el ciclo.
 
 En banco falta medir la corriente de la batería, el arranque y el bloqueo de las
 cargas, la temperatura del LM1117 y del ULN2003, el ruido sobre el reloj, su periodo
@@ -294,8 +326,9 @@ de 2026 para una placa, sin envío; no incluyen la fabricación de la PCB:
 
 El pedido a Mouser lleva 3 piezas más de las 104 necesarias, porque comprar 10 borneras
 y 25 resistencias de 1 kΩ sale más barato que comprar las 9 y las 23 justas. La línea
-con menos existencias es SN74HC10N, con 653 unidades. No incluye la ESP32 ni los cuatro
-cables hembra-hembra del OLED.
+con menos existencias es SN74HC10N, con 653 unidades. No incluye la ESP32, los cuatro
+cables hembra-hembra del OLED ni la manguera, el cable y la tornillería de la
+[maqueta](mecanica/README.md#lo-que-falta-comprar).
 
 Al montar, las patas del MCP1702 se abren de 1,27 a 2,54 mm para entrar en su huella.
 La pestaña del LM1117 está conectada a VLOAD y no debe tocar nada metálico. Los 74HC
@@ -352,6 +385,7 @@ en formato IEEE. Se compila con [`compilar.sh`](paper/compilar.sh), y
 | [`docs`](docs/) | Esquemático en PDF, montaje y uso, validación y medición de fabricación. |
 | [`docs/images`](docs/images/) | Vistas de la PCB. |
 | [`simulations`](simulations/) | Circuitos originales del curso en Logisim y Multisim, sin cambios. |
+| [`mecanica`](mecanica/) | Maqueta: STL, ensamble en STEP, generador para Fusion y guía de montaje. |
 | [`paper`](paper/) | Paper, con su fuente en LaTeX, los datos y las figuras. |
 | [`logo`](logo/) | Logo del proyecto y trazados para la serigrafía. |
 
