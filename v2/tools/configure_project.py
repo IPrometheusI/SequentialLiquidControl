@@ -6,7 +6,7 @@ from pathlib import Path
 
 import design as D
 
-p = Path(__file__).resolve().parents[1] / 'kicad' / (D.PROYECTO + '.kicad_pro')
+p = Path(__file__).resolve().parents[1] / 'PCB' / (D.PROYECTO + '.kicad_pro')
 d = json.loads(p.read_text())
 classes = d['net_settings']['classes']
 base = copy.deepcopy(classes[0])

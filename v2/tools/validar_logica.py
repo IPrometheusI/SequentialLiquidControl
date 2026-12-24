@@ -41,7 +41,7 @@ def expression(text, values):
 
 
 def read_equations():
-    return dict(re.findall(r'^(\w+)\s*=\s*(.+)$',(ROOT/'simulations/EQUATIONS.txt').read_text(),re.M))
+    return dict(re.findall(r'^(\w+)\s*=\s*(.+)$',(ROOT.parent/'v1/simulacion/EQUATIONS.txt').read_text(),re.M))
 
 
 def oracle(state,i,blank_stop=False):
@@ -63,7 +63,7 @@ def oracle(state,i,blank_stop=False):
 
 
 def validate():
-    c=Circuit(ROOT/'simulations/STATE_MACHINE_V5.circ','STATE_MACHINE_V4')
+    c=Circuit(ROOT.parent/'v1/simulacion/STATE_MACHINE_V5.circ','STATE_MACHINE_V4')
     equations=read_equations();diff_eq=[];diff_circ=[];stop_unsafe=[]
     count=0
     for state in range(8):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convierte logo/logo.png en polígonos de serigrafía (logo/logo_slc.json).
+"""Convierte PCB/logo/logo.png en polígonos de serigrafía (PCB/logo/logo_slc.json).
 
 Se traza para un ancho físico fijo porque los mínimos de fabricación dependen del tamaño final.
 La frase inferior no se traza: a este tamaño sus letras quedan por debajo del mínimo, así que la placa
@@ -17,8 +17,8 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[1]
-FUENTE = ROOT / 'logo/logo.png'
-SALIDA = ROOT / 'logo/logo_slc.json'
+FUENTE = ROOT / 'PCB/logo/logo.png'
+SALIDA = ROOT / 'PCB/logo/logo_slc.json'
 
 ANCHO_MM = 10.9
 MIN_TRAZO = 0.16     # mm; mínimo habitual de serigrafía: 0,15 mm

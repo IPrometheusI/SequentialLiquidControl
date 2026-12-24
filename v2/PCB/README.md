@@ -1,6 +1,30 @@
-# Montaje y uso — revisión B
+# Placa del mezclador · revisión B
 
-PCB THT de 99,8 × 99,9 mm, dos capas, FR-4 de 1,6 mm y cobre de 1 oz.
+Placa de dos capas, 99,8 × 99,9 mm, con todas las piezas de inserción. KiCad 10.
+
+![Placa](docs/render_3d.png)
+
+| Archivo | Contenido |
+| --- | --- |
+| [`SequentialLiquidControl.kicad_sch`](SequentialLiquidControl.kicad_sch) · [PDF](docs/esquematico.pdf) | Esquemático, en seis hojas |
+| [`SequentialLiquidControl.kicad_pcb`](SequentialLiquidControl.kicad_pcb) | Placa |
+| [`BOM/`](BOM/README.md) | Lista de compra con enlaces, existencias y precios |
+| [`fabricacion/`](fabricacion/README.md) | Gerbers y comparación con los límites de JLCPCB |
+| `ruteo/`, `logo/` | Ruteo guardado y logos de la serigrafía |
+
+Los sensores se conectan a la izquierda y las cargas a la derecha. El display queda sobre los
+interruptores de tiempo, y la ESP32 ocupa la esquina inferior derecha, con el USB hacia el borde. La cara
+de abajo lleva impresas las ecuaciones de la máquina de estados.
+
+| Vista superior | Vista inferior | Pistas |
+| :---: | :---: | :---: |
+| ![Vista superior](docs/render_3d_top.png) | ![Vista inferior](docs/render_3d_bottom.png) | ![Pistas](docs/pistas.png) |
+
+La revisión eléctrica (ERC), las reglas de diseño (DRC) y la paridad entre esquemático y placa dan 0
+errores. Las demás pruebas están en la [validación](../validacion/README.md).
+
+> El esquemático, la placa y la lista de compra se generan con [`tools/`](../tools/). Un cambio hecho a
+> mano en KiCad se pierde al [regenerar](../README.md#regenerar-la-placa).
 
 ## Alimentación
 
@@ -13,7 +37,7 @@ También sirve un adaptador de pared de 9 V y al menos 1 A. No usar más de 12 V
 - **VLOAD ≈ 5,96 V** (LM1117): alimenta bombas y motor. La placa no lleva interruptor general: se apaga quitando el plug.
 - La ESP32 y el OLED no consumen de la batería: se alimentan por el USB de la computadora.
 
-Las dos ramas están separadas pero comparten batería y GND: no hay aislamiento galvánico. Los detalles están en [Validación](VALIDACION.md).
+Las dos ramas están separadas pero comparten batería y GND: no hay aislamiento galvánico. Los detalles están en la [validación](../validacion/README.md).
 
 ## Conexiones
 
@@ -101,20 +125,53 @@ S2 S1 S0 eligen un canal de 0 a 7, y Z1 y Z2 entregan a la vez la señal de ese 
 - **Zona bajo la ESP32:** el NE555 y las resistencias de lectura quedan debajo. Si se usan zócalos para los CI, comprobar que U1 no toque la ESP32.
 - **Wi-Fi:** la antena queda sobre el plano de GND de la placa, lo que puede reducir su alcance.
 
-**OLED:** se une a J13 con cuatro cables hembra-hembra. El header lleva GND, 3V3, SCL y SDA, en el mismo orden que el OLED LCD-CB0088 de CRCibernética; otros modelos pueden traer VCC y GND al revés, así que hay que comparar con lo impreso en el módulo. Normalmente los módulos traen sus propias resistencias de pull-up de I2C; la placa no agrega otras. En la consola de la [maqueta](../mecanica/README.md) no caben los conectores Dupont de pie: ahí los cables van soldados.
+**OLED:** se une a J13 con cuatro cables hembra-hembra. El header lleva GND, 3V3, SCL y SDA, en el mismo orden que el OLED LCD-CB0088 de CRCibernética; otros modelos pueden traer VCC y GND al revés, así que hay que comparar con lo impreso en el módulo. Normalmente los módulos traen sus propias resistencias de pull-up de I2C; la placa no agrega otras. En la consola de la [maqueta](../3D/README.md) no caben los conectores Dupont de pie: ahí los cables van soldados.
 
-## Soldadura y puesta en marcha
+## Armado
 
 1. Soldar de menor a mayor altura: resistencias acostadas, diodos, CI o zócalos, condensadores, LED, redes RN1, RN2 y RN3, SW1, DS1, J13, zócalos de la ESP32, borneras, reguladores y J1.
 2. Revisar la polaridad: banda de D1 y D2, `+` de electrolíticos, LED (pata larga al ánodo), muesca de los CI, punto de pin 1 de RN1 a RN4, y orientación de DS1 (punto decimal abajo a la derecha). U16 y RN3 van girados 180° respecto a los demás: guiarse por la serigrafía.
 3. MCP1702-5002E/TO: abrir las patas de 1,27 a 2,54 mm. 1 = GND, 2 = entrada, 3 = salida, con la cara plana como marca la serigrafía.
 4. LM1117T: 1 = ADJ, 2 = salida, 3 = entrada; **su pestaña está conectada a VLOAD,** no debe tocar nada metálico. En la maqueta asoma 0,4 mm por la tapa: cubrirla con cinta Kapton.
 5. Las borneras encajan entre sí: unir J2…J5 y J6…J10 en una tira antes de soldarlas.
-6. Sin CI ni cargas, alimentar con límite de corriente si es posible y medir: +5 V en C4 y unos 6 V en C2.
-7. Colocar los CI con STOP en ON y START en OFF. Comprobar que el LED CLK parpadea a cerca de 1 Hz y que DS1 muestra el valor de 1, 2, 4 y 8 en SW1.
-8. Soltar STOP y probar la secuencia con los LED, puenteando J2…J5 para simular los sensores. Durante Mix, DS1 debe contar hacia abajo.
-9. Conectar una carga cada vez. Medir corriente de arranque, caída de VLOAD y temperatura del LM1117 y del ULN2003, y comprobar que la protección de la batería no corta. Repetirlo con la ESP32 en sus zócalos y comprobar si se reinicia al arrancar un motor.
-10. Conectar los sensores y comprobar la polaridad de cada uno antes de un ciclo con agua.
+
+## Primer encendido
+
+1. Sin CI ni cargas, alimentar con límite de corriente si es posible y medir: +5 V en C4 y unos 6 V en C2.
+2. Colocar los CI con STOP en ON y START en OFF. Comprobar que el LED CLK parpadea a cerca de 1 Hz y que DS1 muestra el valor de 1, 2, 4 y 8 en SW1.
+3. Soltar STOP y probar la secuencia con los LED, puenteando J2…J5 para simular los sensores. Durante Mix, DS1 debe contar hacia abajo.
+4. Conectar una carga cada vez. Medir corriente de arranque, caída de VLOAD y temperatura del LM1117 y del ULN2003, y comprobar que la protección de la batería no corta. Repetirlo con la ESP32 en sus zócalos y comprobar si se reinicia al arrancar un motor.
+5. Conectar los sensores y comprobar la polaridad de cada uno antes de un ciclo con agua.
 
 Mantener los cables de motor cortos y lejos de los de los sensores. Si hay inestabilidad al arrancar un motor, soldar además un cerámico de 100 nF directamente en sus terminales.
-Prototipo de laboratorio: no incluye protección independiente contra desborde ni marcha en seco.
+Es un prototipo de laboratorio, sin protecciones independientes.
+
+## Lista de compra
+
+La [lista](BOM/README.md) enlaza cada producto, y el [CSV](BOM/BOM.csv) sirve para importarla. Precios del 7
+de noviembre de 2026 para una placa, sin envío ni la fabricación de la PCB:
+
+| Proveedor | Compra | Costo |
+| --- | --- | --- |
+| Mouser | Componentes de la placa: 35 líneas, 107 piezas | **₡16 528**, sin impuestos |
+| [CRCibernética](https://crcibernetica.com/) | Batería, adaptador, display, OLED, motor, 4 bombas y 4 sensores | **$64,41** + IVA ($72,78 con el 13 %) |
+
+Aparte van la ESP32, los cuatro cables del OLED y lo que pide la [maqueta](../3D/README.md#lo-que-falta-comprar).
+
+## Cambios desde la revisión A
+
+La revisión A no está en el repositorio. La B se rehízo para que fuera compacta y barata:
+
+| | Revisión A | Revisión B |
+| --- | --- | --- |
+| Placa | 190 × 180 mm | **99,8 × 99,9 mm** |
+| Componentes en Mouser | ₡35 922 | **₡16 528** |
+| Integrados en DIP | 23 | **14** |
+| Alimentación | 5 V regulados externos | **Batería de 8,4 V** |
+| Potencia | 5 MOSFET, 5 Schottky y 15 pasivos | **Un ULN2003** |
+| Temporizador | 2 contadores de 4 bits y una NAND de 8 | **Un contador de 4 bits**, con display |
+| Reloj | TLC555 con trimmer de calibración | **NE555 fijo** |
+| Interruptores | 2 DIP de 8 y 4 puentes | **1 DIP de 8** |
+
+A cambio, las entradas no pasan por una doble sincronización y ya no hay interruptores para simular
+los sensores: se puentean los dos pines de J2…J5.

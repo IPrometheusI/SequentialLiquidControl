@@ -63,7 +63,7 @@ def main():
     consultado = (datetime.fromisoformat(max(r['Consulta_UTC'] for r in filas)) - timedelta(hours=6)).strftime('%Y-%m-%d')
 
     campos = ['Proveedor', 'Referencias', 'Valor', 'MPN', 'Fabricante', 'Código del proveedor', 'Necesarias', 'Comprar', 'Existencias', 'Unitario', 'Subtotal', 'Moneda', 'Enlace', 'Nota']
-    with (ROOT / 'bom/SequentialLiquidControl_bom.csv').open('w', newline='', encoding='utf-8-sig') as f:
+    with (ROOT / 'PCB/BOM/BOM.csv').open('w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, fieldnames=campos)
         w.writeheader()
         for r in filas:
@@ -87,7 +87,7 @@ def main():
 
     tabla = '\n'.join(f"| {r['Referencias']} | [{r['MPN']}]({r['URL']}) | {r['Cantidad']} | {r['Comprar']} | {r['Stock']} | {crc(r['Unitario_CRC'])} | {crc(r['Subtotal_CRC'])} |" for r in filas)
     tabla_l = '\n'.join(f"| {L['uso']} | [{L['nombre']}]({L['url']}) `{L['sku']}` | {L['cant']} | {L['stock']} | {L['usd']:.2f} | {L['subtotal']:.2f} |" for L in locales)
-    (ROOT / 'bom/COMPRAS.md').write_text(f'''# Compras para una placa — revisión {D.REVISION}
+    (ROOT / 'PCB/BOM/README.md').write_text(f'''# Compras para una placa — revisión {D.REVISION}
 
 Precios y existencias consultados el {consultado}; cambian, así que conviene revisarlos antes de comprar.
 No se ha hecho ningún pedido. La PCB y el envío no están incluidos.

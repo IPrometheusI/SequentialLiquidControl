@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'bom/mouser_snapshot.json'
+OUT = ROOT / 'PCB/BOM/mouser_snapshot.json'
 CAMPOS = ('ManufacturerPartNumber Manufacturer MouserPartNumber Description Category Availability AvailabilityInStock LifecycleStatus '
           'IsDiscontinued Min Mult DataSheetUrl ProductDetailUrl PriceBreaks').split()
 

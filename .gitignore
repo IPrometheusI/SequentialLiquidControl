@@ -1,14 +1,14 @@
-# Intermedios del build: se regeneran con zsh build.sh
-build/
+# Intermedios del build: se regeneran con zsh v2/build.sh
+/v2/build/
 
 # Estado y respaldos que KiCad crea al abrir el proyecto
-kicad/.history/
-kicad/*-backups/
-kicad/*.kicad_prl
-kicad/~*.lck
-kicad/fp-info-cache
-kicad/_autosave-*
-kicad/*-bak
+*.kicad_prl
+*-backups/
+.history/
+_autosave-*
+*.kicad_*-bak
+fp-info-cache
+*.lck
 
 # Sistema y Python
 .DS_Store
@@ -18,8 +18,8 @@ __pycache__/
 *.aux
 *.log
 *.out
-/paper/out.txt
+/v2/paper/out.txt
 
 # Material de terceros sin licencia para redistribuirlo: solo en la copia local
-/datasheets/
-/docs/2-L*gica secuencial.pdf
+/v2/datasheets/
+/v1/enunciado/

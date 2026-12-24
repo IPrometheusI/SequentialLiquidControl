@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera docs/VALIDACION.md con los resultados guardados por el build."""
+"""Genera validacion/README.md con los resultados guardados por el build."""
 import json
 import re
 from pathlib import Path
@@ -27,7 +27,7 @@ def main():
     bom = leer('build/resumen_bom.json')
     assert fis['fallos'] == ana['fallos'] == 0 and all(r['paso'] for r in spi)
     pot = ana['potencia']
-    jlc = (ROOT / 'docs/jlcpcb.txt').read_text().strip().splitlines()[-1]
+    jlc = (ROOT / 'PCB/fabricacion/jlcpcb.txt').read_text().strip().splitlines()[-1]
     lay = leer('build/physical/layout.json')
     assert not lay['fallos'], 'Layout con hallazgos'
     num = lambda x: str(x).replace('.', ',')
@@ -43,7 +43,7 @@ def main():
     texto = (f"""# Validación — revisión {D.REVISION}
 
 **CAD comprobado; hardware sin medir.** Placa de {str(w).replace('.0', '')} × {str(h).replace('.', ',')} mm, dos capas, THT, {n_ic} CI en DIP más dos reguladores.
-Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese mismo proceso.
+Se reconstruye todo con [`build.sh`](../build.sh); los resultados de abajo los escribe ese mismo proceso.
 
 ## Resultados
 
@@ -62,7 +62,7 @@ Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese 
 | ERC / DRC eléctrico / sin conectar / paridad | **0 / 0 / 0 / 0** ({silk} avisos de serigrafía) |
 | Redes de diseño, netlist y pads de la PCB | 0 diferencias |
 | Lo que el DRC no ve: clase y ancho de las {len(lay['clases'])} redes de potencia, desacople, cobre bajo los tornillos | 0 fallos; 100 nF a ≤ {num(lay['desacople_max_mm'])} mm del VCC, cobre a ≥ {num(lay['agujero_min_mm'])} mm del centro de cada agujero |
-| Medidas contra los límites de fabricación | {jlc} ([detalle](jlcpcb.txt)) |
+| Medidas contra los límites de fabricación | {jlc} ([detalle](../PCB/fabricacion/jlcpcb.txt)) |
 | BOM con cantidades y stock de Mouser | {bom['mpn']} MPN, ₡{total} |
 
 También se probó que estas pruebas detectan errores: {MUTACIONES} cableados equivocados a propósito (entradas cruzadas, TZ desconectado,
@@ -70,7 +70,7 @@ carga del contador al aire, bits de tiempo y de cuenta cruzados, segmentos y can
 
 ## Comportamiento que conviene tener presente
 
-- **MX dura D + 1 periodos de reloj,** de 1 a 16 s. MX es salida Moore del estado Mix, como en `EQUATIONS.txt`.
+- **MX dura D + 1 periodos de reloj,** de 1 a 16 s. MX es salida Moore del estado Mix, como en [`EQUATIONS.txt`](../../v1/simulacion/EQUATIONS.txt).
 - **El display muestra D fuera de Mix y cuenta de D a 0 durante Mix.** De 10 a 15 el CD4511 lo deja en blanco, según su hoja de datos: con D = 15 no se ve nada los primeros 6 s.
   El 6 se muestra sin el trazo superior y el 9 sin el inferior, también según esa hoja.
 - **Lectura con la ESP32:** un divisor de 10 kΩ y 18 kΩ deja el nivel alto de Z1 y Z2 en {esp['z_alto_v']} V, entre {esp['z_alto_min_v']} y {esp['z_alto_max_v']} V con las tolerancias. La ESP32 pide al menos {esp['vih_v']} V y admite hasta {esp['vmax_v']} V. Sus selectores llegan a los 4051 con {esp['sel_alto_v']} V, sobre los 2 V que piden.
@@ -123,11 +123,11 @@ Medir la corriente que entrega la batería, el arranque y el bloqueo de bombas y
 cada motor, el periodo real del reloj, el brillo del display y la polaridad de cada flotador. Probar la ESP32 en sus zócalos: lectura de los canales, el OLED y si se reinicia al arrancar un motor. No se afirma funcionamiento físico hasta hacerlo.
 
 Las simulaciones usan modelos funcionales: no cubren metaestabilidad, ruido ni el comportamiento real de las bombas.
-Mapas de pines: `tools/devices.py`, cotejados con las hojas de datos de cada fabricante.
+Mapas de pines: [`devices.py`](../tools/devices.py), cotejados con las hojas de datos de cada fabricante.
 El DRC no tiene exclusiones. Sí se ajustó una regla: `min_resolved_spokes` = 1, porque en esta densidad algunos pads de GND solo admiten un rayo de alivio térmico.
 """)
     # Coma decimal en los valores calculados, sin tocar referencias como SW1.8
-    (ROOT / 'docs/VALIDACION.md').write_text(re.sub(r'(?<![A-Za-z\d.])(\d+)\.(\d+)', r'\1,\2', texto), encoding='utf8')
+    (ROOT / 'validacion/README.md').write_text(re.sub(r'(?<![A-Za-z\d.])(\d+)\.(\d+)', r'\1,\2', texto), encoding='utf8')
     print('Resumen: ERC/DRC/abiertos/paridad = 0; hardware sin medir')
 
 

@@ -1,9 +1,9 @@
-# Maqueta — revisión B
+# Maqueta · revisión B
 
 Planta completa para usar la placa con agua: tres depósitos con bomba, tanque de mezcla con
 agitador y cuatro sensores, recipiente de producto y consola para la PCB. Ocupa 335 × 210 mm.
 
-<img src="vista.png" alt="Maqueta de Sequential Liquid Control en Fusion" width="820">
+<img src="docs/vistas.png" alt="Maqueta de Sequential Liquid Control en Fusion" width="820">
 
 > Diseño sin imprimir ni probar con agua. Las holguras son cálculos.
 
@@ -50,7 +50,7 @@ Los agujeros para inserto miden Ø4 × 7 mm (M3) y Ø3,2 mm (M2.5).
 - Manguera cristal de 1/4" (6,35 mm interior, 9,5 mm exterior): 1,5 m. Entra a presión en la boquilla de 7,45 mm; ayuda calentarla en agua.
 - Cable de dos hilos, de hasta 3,3 mm: 2,5 m para el motor y las prolongaciones.
 
-Bombas, sensores, motor, batería y OLED son los de la [lista de compras](../bom/COMPRAS.md).
+Bombas, sensores, motor, batería y OLED son los de la [lista de compras](../PCB/BOM/README.md).
 
 ## Montaje
 
@@ -74,7 +74,7 @@ Bombas, sensores, motor, batería y OLED son los de la [lista de compras](../bom
 
 ## Recorrido de los cables
 
-<img src="cables.png" alt="Vista trasera con los cables en sus canaletas, sin depósitos ni caja" width="820">
+<img src="docs/cables.png" alt="Vista trasera con los cables en sus canaletas, sin depósitos ni caja" width="820">
 
 Azul, sensores; naranja, motor y bombas. Van en carriles separados hasta la bajante.
 
@@ -107,9 +107,9 @@ Azul, sensores; naranja, motor y bombas. Van en carriles separados hasta la baja
 
 Las medidas están en Fusion, en *Modificar → Parámetros*. Lo que mueve piezas del ensamble se cambia en
 `PARAMETROS`, dentro de [`maqueta.py`](maqueta.py), y se vuelve a ejecutar el script en Fusion. Para que incluya
-la placa como referencia, exportarla antes desde la raíz del repositorio:
+la placa como referencia, exportarla antes desde la carpeta `v2/`:
 
 ```sh
 kicad-cli pcb export step --subst-models -f --user-origin 59.95x149.95mm \
-  -o build/slc_pcb.step kicad/SequentialLiquidControl.kicad_pcb
+  -o build/slc_pcb.step PCB/SequentialLiquidControl.kicad_pcb
 ```

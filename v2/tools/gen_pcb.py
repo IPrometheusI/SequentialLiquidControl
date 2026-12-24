@@ -18,7 +18,7 @@ import design as D  # noqa: E402
 from sexp import parse  # noqa: E402
 
 RAIZ = os.path.dirname(HERE)
-BASE = os.path.join(RAIZ, 'kicad', D.PROYECTO)
+BASE = os.path.join(RAIZ, 'PCB', D.PROYECTO)
 PCB, NET = BASE + '.kicad_pcb', os.path.join(RAIZ, 'build', D.PROYECTO + '.net')
 FPDIR = '/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/'
 OX, OY = 60.0, 50.0    # esquina de la placa dentro de la hoja
@@ -99,7 +99,7 @@ def contorno(b):
 
 def logo(b, archivo, nombre, x0, y0, ancho):
     """Dibuja un logo como polígonos rellenos en F.SilkS, agrupados. Devuelve su alto."""
-    with open(os.path.join(RAIZ, 'logo', archivo), encoding='utf8') as fh:
+    with open(os.path.join(RAIZ, 'PCB', 'logo', archivo), encoding='utf8') as fh:
         data = json.load(fh)
     k = ancho / data['ancho_mm']
     grupo = pcbnew.PCB_GROUP(b)
@@ -204,7 +204,7 @@ def construir():
         ref = p['ref']
         c = piezas[ref]
         lib, nombre = c['fp'].split(':')
-        libdir = os.path.join(RAIZ, 'kicad', lib + '.pretty') if lib == 'LiquidMixer' else FPDIR + lib + '.pretty'
+        libdir = os.path.join(RAIZ, 'PCB', lib + '.pretty') if lib == 'LiquidMixer' else FPDIR + lib + '.pretty'
         fp = pcbnew.FootprintLoad(libdir, nombre)
         if fp is None:
             raise RuntimeError('Falta la huella ' + c['fp'])

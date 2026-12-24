@@ -1,7 +1,7 @@
 # Validación — revisión B
 
 **CAD comprobado; hardware sin medir.** Placa de 99,8 × 99,9 mm, dos capas, THT, 14 CI en DIP más dos reguladores.
-Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese mismo proceso.
+Se reconstruye todo con [`build.sh`](../build.sh); los resultados de abajo los escribe ese mismo proceso.
 
 ## Resultados
 
@@ -20,7 +20,7 @@ Se reconstruye todo con `zsh build.sh`; los resultados de abajo los escribe ese 
 | ERC / DRC eléctrico / sin conectar / paridad | **0 / 0 / 0 / 0** (0 avisos de serigrafía) |
 | Redes de diseño, netlist y pads de la PCB | 0 diferencias |
 | Lo que el DRC no ve: clase y ancho de las 11 redes de potencia, desacople, cobre bajo los tornillos | 0 fallos; 100 nF a ≤ 6,0 mm del VCC, cobre a ≥ 3,19 mm del centro de cada agujero |
-| Medidas contra los límites de fabricación | Fallos: 1 de 25 (1 de serigrafía, no bloquean) ([detalle](jlcpcb.txt)) |
+| Medidas contra los límites de fabricación | Fallos: 1 de 25 (1 de serigrafía, no bloquean) ([detalle](../PCB/fabricacion/jlcpcb.txt)) |
 | BOM con cantidades y stock de Mouser | 35 MPN, ₡16 527,53 |
 
 También se probó que estas pruebas detectan errores: 24 cableados equivocados a propósito (entradas cruzadas, TZ desconectado,
@@ -28,7 +28,7 @@ carga del contador al aire, bits de tiempo y de cuenta cruzados, segmentos y can
 
 ## Comportamiento que conviene tener presente
 
-- **MX dura D + 1 periodos de reloj,** de 1 a 16 s. MX es salida Moore del estado Mix, como en `EQUATIONS.txt`.
+- **MX dura D + 1 periodos de reloj,** de 1 a 16 s. MX es salida Moore del estado Mix, como en [`EQUATIONS.txt`](../../v1/simulacion/EQUATIONS.txt).
 - **El display muestra D fuera de Mix y cuenta de D a 0 durante Mix.** De 10 a 15 el CD4511 lo deja en blanco, según su hoja de datos: con D = 15 no se ve nada los primeros 6 s.
   El 6 se muestra sin el trazo superior y el 9 sin el inferior, también según esa hoja.
 - **Lectura con la ESP32:** un divisor de 10 kΩ y 18 kΩ deja el nivel alto de Z1 y Z2 en 3,2 V, entre 2,65 y 3,39 V con las tolerancias. La ESP32 pide al menos 2,47 V y admite hasta 3,6 V. Sus selectores llegan a los 4051 con 3,0 V, sobre los 2 V que piden.
@@ -85,5 +85,5 @@ Medir la corriente que entrega la batería, el arranque y el bloqueo de bombas y
 cada motor, el periodo real del reloj, el brillo del display y la polaridad de cada flotador. Probar la ESP32 en sus zócalos: lectura de los canales, el OLED y si se reinicia al arrancar un motor. No se afirma funcionamiento físico hasta hacerlo.
 
 Las simulaciones usan modelos funcionales: no cubren metaestabilidad, ruido ni el comportamiento real de las bombas.
-Mapas de pines: `tools/devices.py`, cotejados con las hojas de datos de cada fabricante.
+Mapas de pines: [`devices.py`](../tools/devices.py), cotejados con las hojas de datos de cada fabricante.
 El DRC no tiene exclusiones. Sí se ajustó una regla: `min_resolved_spokes` = 1, porque en esta densidad algunos pads de GND solo admiten un rayo de alivio térmico.

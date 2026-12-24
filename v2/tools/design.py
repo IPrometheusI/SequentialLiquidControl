@@ -1,6 +1,6 @@
 """Fuente única de la revisión B: piezas, pines, redes y posición en la PCB.
 
-Esquemático, PCB, BOM y validación se generan desde aquí. Nada se edita a mano en kicad/.
+Esquemático, PCB, BOM y validación se generan desde aquí. Nada se edita a mano en PCB/.
 
 Lógica (A B C = estado; Init 000, Fill_1 001, Fill_2 011, Fill_3 010, Mix 110, Empty 111):
     DA = A·/(S7·L0) + S3·L2·/NI + S2·L3 + TEST
@@ -34,7 +34,7 @@ PLACA = (99.8, 99.9)         # mm; sigue dentro de la categoría más barata de 
 RADIO_ESQUINA = 3.0
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-_snap = ROOT_DIR / 'bom/mouser_snapshot.json'
+_snap = ROOT_DIR / 'PCB/BOM/mouser_snapshot.json'
 SNAPSHOT = json.loads(_snap.read_text())['parts'] if _snap.exists() else {}
 
 # ------------------------------------------------------------------ catálogo

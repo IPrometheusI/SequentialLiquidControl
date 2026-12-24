@@ -6,7 +6,7 @@ Las posiciones del ensamble y de los rótulos se calculan al generar: si cambia 
 medida exterior, conviene editar PARAMETROS aquí y volver a generar.
 
 Medidas en mm. Las de la bomba, el sensor y el motor son las que publica
-CRCibernética; las de la PCB salen de kicad/SequentialLiquidControl.kicad_pcb.
+CRCibernética; las de la PCB salen de PCB/SequentialLiquidControl.kicad_pcb.
 """
 import math
 import os

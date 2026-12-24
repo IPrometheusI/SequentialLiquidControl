@@ -1,25 +1,25 @@
 {
-  "simulations/EQUATIONS.txt": {
+  "../v1/simulacion/EQUATIONS.txt": {
     "bytes": 346,
     "sha256": "0ec93ec3d4c020b5652c0a1ecf0d4cc54521f0b7c3926b630d0b71b40eab2e96"
   },
-  "simulations/STATE_MACHINE_V5.circ": {
+  "../v1/simulacion/STATE_MACHINE_V5.circ": {
     "bytes": 32789,
     "sha256": "c66bce6edd208853dc857a832d4ec9ddf8b5ba08d7799c2c777ace026de9d0fe"
   },
-  "simulations/TEMPO_EQUATIONS .txt": {
+  "../v1/simulacion/TEMPO_EQUATIONS.txt": {
     "bytes": 146,
     "sha256": "46bc7af450cd1210ca112916140e633712617d55f2a3b81c849fd1eb0ee680d1"
   },
-  "simulations/Temporizador.circ": {
+  "../v1/simulacion/Temporizador.circ": {
     "bytes": 23532,
     "sha256": "0a274fd3795f503e5bb187833def8885c44b9f32121428adfc0b938510da69fb"
   },
-  "simulations/Temporizador.ms14": {
+  "../v1/simulacion/Temporizador.ms14": {
     "bytes": 125675,
     "sha256": "1d2ac556d0e48d65393308966db8f210b0c7ac28f042af3e51997e6e6ebe10bb"
   },
-  "docs/2-Lo\u0301gica secuencial.pdf": {
+  "../v1/enunciado/2-Lo\u0301gica secuencial.pdf": {
     "bytes": 184080,
     "sha256": "a71d96b633c9e300473812bdc9831f8070cedae6c0f93c81e7b39c4da80ed677"
   }

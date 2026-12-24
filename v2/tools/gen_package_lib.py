@@ -12,7 +12,7 @@ from devices import DEVICES, NOMBRES_SIMBOLO, SIMBOLOS_KICAD
 from sexp import Q, dump, parse
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'kicad'
+OUT = ROOT / 'PCB'
 SYMDIR = Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols')
 
 

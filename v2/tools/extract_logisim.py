@@ -110,7 +110,7 @@ class Circuit:
 
 
 if __name__=='__main__':
-    c=Circuit(ROOT/'simulations/STATE_MACHINE_V5.circ','STATE_MACHINE_V4')
+    c=Circuit(ROOT.parent/'v1/simulacion/STATE_MACHINE_V5.circ','STATE_MACHINE_V4')
     report=dict(gates=len(c.gates),floating=c.floating,multiple_drivers=c.multiple,
                 pins={k:dict(net=c.net[x['loc']],**x) for k,x in c.pins.items()})
     out=ROOT/'build/sources/logisim_connectivity.json'

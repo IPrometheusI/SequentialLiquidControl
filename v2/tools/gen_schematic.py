@@ -21,7 +21,7 @@ from devices import DEVICES, NOMBRES_SIMBOLO, POWER_UNIT  # noqa: E402
 from sexp import Q, dump, parse  # noqa: E402
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-OUT = ROOT_DIR / 'kicad'
+OUT = ROOT_DIR / 'PCB'
 SYMDIR = '/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/'
 NS = uuid.uuid5(uuid.NAMESPACE_URL, 'sequential-liquid-control/' + D.REVISION)
 TRAMO = 2.54
@@ -717,7 +717,7 @@ def raiz():
     # Logo del proyecto
     try:
         from PIL import Image
-        im = Image.open(ROOT_DIR / 'logo/logo.png').convert('RGB')
+        im = Image.open(ROOT_DIR / 'PCB/logo/logo.png').convert('RGB')
         im.thumbnail((360, 360))
         buf = BytesIO()
         im.save(buf, 'PNG', optimize=True)

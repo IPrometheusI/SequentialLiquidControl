@@ -5,7 +5,7 @@ from extract_logisim import Circuit, ROOT
 
 
 def validate():
-    c=Circuit(ROOT/'simulations/Temporizador.circ','main')
+    c=Circuit(ROOT.parent/'v1/simulacion/Temporizador.circ','main')
     ff=sorted([x['loc'] for x in c.components if x['name']=='D Flip-Flop'], key=lambda p:p[1])
     data=[(700,290),(700,520),(700,730),(700,930),(690,1130),(700,1340),(700,1560)]
     ports={str(k):(p[0]-40,p[1]+20) for k,p in enumerate(ff)}
