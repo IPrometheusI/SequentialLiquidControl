@@ -5,7 +5,7 @@ agitador y cuatro sensores, recipiente de producto y consola para la PCB. Ocupa 
 
 <img src="vista.png" alt="Maqueta de Sequential Liquid Control en Fusion" width="820">
 
-> Diseño sin imprimir ni probar con agua. Los volúmenes, corrientes y holguras son cálculos.
+> Diseño sin imprimir ni probar con agua. Las holguras son cálculos.
 
 **[STL para imprimir](stl/)** · **[Ensamble en STEP](maqueta.step)** · **[Generador para Fusion](maqueta.py)**
 
@@ -90,21 +90,11 @@ Azul, sensores; naranja, motor y bombas. Van en carriles separados hasta la baja
 - Las canaletas abren hacia arriba y la bajante tiene una ranura lateral. Con unos 5 cm de cable de sobra, la tapa del tanque se levanta sin soltar las borneras.
 - Las bombas traen 20 cm de cable y los sensores 40: hay que prolongar las cuatro bombas, L3 y, por margen, L2. Dejar los empalmes en la canaleta, nunca dentro del agua.
 
-## Números de diseño
+## Al usarla
 
-| Magnitud | Valor |
-|---|---|
-| Ingredientes 1, 2 y 3 por ciclo | 242, 212 y 211 mL |
-| Residuo que queda con L0 cerrado | 63 mL |
-| Primer llenado, con el tanque seco | 305 mL del ingrediente 1 |
-| Volumen de cada depósito, lleno a 1 cm del borde | Unos 345 mL aprovechables: alcanza para un ciclo |
-| Exceso mientras llega el flanco del reloj | Hasta 32 mL, 3 mm de nivel |
-| Motor con las palas en agua | De 230 a 340 mA y de 3500 a 5700 rpm |
-
-- **Sin sifón:** todas las mangueras descargan por encima del nivel más alto del recipiente de origen, así que el agua se detiene al apagar la bomba, también con `STOP`.
-- **Desborde:** si un sensor de nivel no cierra, se vacía un solo depósito. En el peor caso el tanque llega a 941 mL y le caben 1032.
-- **Sin protección contra marcha en seco:** con `START` en ON arranca otro ciclo, y los depósitos no alcanzan para dos.
-- **Un lote por vez:** el recipiente de producto admite 1 L y un lote de tres ingredientes son unos 700 mL.
+- Llenar cada depósito hasta 1 cm del borde: alcanza para un ciclo. No rellenarlo mientras la máquina trabaja.
+- Apagar `START` después de arrancar. Si queda en ON empieza otro ciclo, y las bombas trabajarían en seco.
+- Vaciar el recipiente de producto antes de cada ciclo.
 
 ## Medir antes de imprimir
 

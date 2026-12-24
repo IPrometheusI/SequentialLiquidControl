@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Se presenta el control de un mezclador que llena un tanque con dos o tres líquidos, los agita durante un tiempo programable y lo vacía. No usa microcontrolador: tres flip-flops guardan el estado y quince compuertas NAND calculan las transiciones y la alarma de estado inválido. Un contador regresivo fija la mezcla entre 1 y 16 periodos de un reloj de \qty{1}{\hertz} y muestra la cuenta en un display. El circuito maneja cuatro bombas y un motor con una batería de \qty{8,4}{\volt}, y cabe en una placa de \qtyproduct{99,8 x 99,9}{\milli\metre} con piezas de inserción. El cableado extraído del esquemático se comparó con el diagrama de estados en todas las combinaciones de entrada, sin diferencias, y se simuló con retardos en ngspice. También se diseñó una maqueta para impresión 3D, con depósitos, tanque, sensores y bombas, con volúmenes calculados para que no se desborde si falla un sensor de nivel. Ni la placa ni la maqueta se han fabricado ni medido.
+Se presenta el control de un mezclador que llena un tanque con dos o tres líquidos, los agita durante un tiempo programable y lo vacía. No usa microcontrolador: tres flip-flops guardan el estado y quince compuertas NAND calculan las transiciones y la alarma de estado inválido. Un contador regresivo fija la mezcla entre 1 y 16 periodos de un reloj de \qty{1}{\hertz} y muestra la cuenta en un display. El circuito maneja cuatro bombas y un motor con una batería de \qty{8,4}{\volt}, y cabe en una placa de \qtyproduct{99,8 x 99,9}{\milli\metre} con piezas de inserción. El cableado extraído del esquemático se comparó con el diagrama de estados en todas las combinaciones de entrada, sin diferencias, y se simuló con retardos en ngspice. También se diseñó una maqueta para impresión 3D, con depósitos, tanque, sensores y bombas. Ni la placa ni la maqueta se han fabricado ni medido.
 \end{abstract}
 \begin{IEEEkeywords}
 máquina de estados, lógica secuencial, 74HC, temporizador, control de nivel, circuito impreso, impresión 3D, ngspice
@@ -343,7 +343,7 @@ El diseño pasa la revisión eléctrica y de reglas de KiCad sin errores, y cump
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.86\columnwidth]{figuras/placa.jpg}
+\includegraphics[width=0.68\columnwidth]{figuras/placa.jpg}
 \caption{Modelo tridimensional de la placa.}\label{fig:placa}
 \end{figure}
 
@@ -356,51 +356,28 @@ El diseño pasa la revisión eléctrica y de reglas de KiCad sin errores, y cump
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[height=6.1cm]{figuras/maqueta.jpg}\hfill
-\includegraphics[height=6.1cm]{figuras/maqueta_cables.jpg}
+\includegraphics[height=4.4cm]{figuras/maqueta.jpg}\hspace{1.5cm}
+\includegraphics[height=4.4cm]{figuras/maqueta_cables.jpg}
 \caption{Modelo tridimensional de la maqueta (izquierda) y recorrido de los cables visto desde atrás, sin los depósitos ni la caja de la placa (derecha). En azul, los sensores; en naranja, las bombas y el motor.}\label{fig:maqueta}
 \end{figure*}
 
 \section{Maqueta}
 Para probar la placa con agua se diseñó una maqueta para impresión 3D (Fig.~\ref{fig:maqueta}). Tiene tres depósitos, cada uno con su bomba sumergible~\cite{bomba}; un tanque de mezcla con el agitador, los cuatro sensores~\cite{sensor} y la bomba de vaciado; un recipiente para el producto y una consola para la placa. Ocupa \qtyproduct{335 x 210}{\milli\metre} y se arma con 17 piezas impresas, que caben en una cama de \qtyproduct{220 x 220}{\milli\metre} y no necesitan soportes.
 
-\subsection{Volúmenes}
-La altura de cada sensor fija cuánto entra de cada ingrediente (Tabla~\ref{tab:niveles}). El vaciado se detiene en \red{L0} y deja \qty{63}{\milli\litre}, así que un ciclo agrega unos \qty{242}{\milli\litre}, \qty{212}{\milli\litre} y \qty{211}{\milli\litre} de cada líquido.
-
-\begin{table}[!t]
-\centering
-\caption{Volumen calculado del tanque}\label{tab:niveles}
-\begin{tabular}{lcc}
-\toprule
-Nivel & Altura (\unit{\milli\metre}) & Volumen (\unit{\milli\litre})\\
-\midrule
-\red{L0}, vacío & 21 & 63\\
-\red{L1} & 46 & 305\\
-\red{L2} & 66 & 517\\
-\red{L3} & 86 & 728\\
-Límite bajo la tapa & 114 & \num{1032}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Si un sensor de nivel no cierra, su bomba vacía el depósito, que contiene como mucho \qty{392}{\milli\litre} aprovechables. En el peor caso, cuando falla \red{L3}, el tanque llega a unos \qty{941}{\milli\litre} y no se desborda. Además, todas las mangueras descargan por encima del nivel más alto del recipiente de origen: no se forma un sifón, y el agua deja de pasar al apagar la bomba.
-
-\subsection{Cables y consola}
 Los nueve cables se modelaron desde cada pieza hasta su bornera, para comprobar que caben en las aberturas y no se cruzan. Los de \red{L0} y \red{L1} entran directo a la consola. Los otros siete van por canaletas en la tapa del tanque, con los sensores separados de las cargas, y bajan por un ducto. La tapa de la consola deja a la vista los interruptores, el display y los LED.
 
 \section{Limitaciones}
 Todos los resultados provienen de cálculos y simulación: ni la placa ni la maqueta se han fabricado ni medido. Los modelos son funcionales y no incluyen el ruido de los motores, que podría llegar al reloj por la tierra común.
 
-La máquina solo avanza con el reloj, así que una bomba puede seguir encendida hasta un periodo después de que actúa su sensor. Con los \qty{100}{\litre\per\hour} que anuncia el vendedor~\cite{bomba}, son hasta \qty{32}{\milli\litre} de más, que conviene descontar al colocar los sensores.
+La máquina solo avanza con el reloj, así que una bomba puede seguir encendida hasta un periodo después de que actúa su sensor.
 
 Las entradas no tienen doble sincronización. En los dos pasos que cambian más de un bit, de Fill\_2 a Mix y de Empty a Init, un sensor que cambie justo en el flanco del reloj podría llevar el registro a un estado equivocado~\cite{ginosar}. Es muy improbable, pero posible.
 
-El vendedor de la batería no publica su corriente máxima: hay que comprobar que soporte el arranque de una bomba. El circuito tampoco protege contra desborde: en la maqueta lo evita el volumen de los depósitos, siempre que no se rellenen durante el ciclo. Si \red{START} queda encendido, los depósitos no alcanzan para un segundo ciclo y las bombas trabajarían en seco.
+El vendedor de la batería no publica su corriente máxima: hay que comprobar que soporte el arranque de una bomba. El circuito tampoco protege contra desborde si falla un sensor.
 
 \section{Conclusiones}
-Tres flip-flops y cinco integrados de compuertas bastan para controlar el mezclador, con parada inmediata y alarma de estado inválido. Usar un contador regresivo resuelve con la misma pieza la duración de la mezcla y el tiempo que ve el operador. Comparar el cableado del esquemático con el diagrama de estados cubre todas las combinaciones de entrada, que serían demasiadas para probarlas a mano. La maqueta completa el diseño con un tanque que, según los cálculos, no se desborda aunque falle un sensor de nivel. El paso pendiente es fabricar ambas y medir el reloj, la batería, las temperaturas y los volúmenes reales con las bombas en marcha.
+Tres flip-flops y cinco integrados de compuertas bastan para controlar el mezclador, con parada inmediata y alarma de estado inválido. Usar un contador regresivo resuelve con la misma pieza la duración de la mezcla y el tiempo que ve el operador. Comparar el cableado del esquemático con el diagrama de estados cubre todas las combinaciones de entrada, que serían demasiadas para probarlas a mano. El paso pendiente es fabricar la placa y la maqueta, y medir el reloj, la batería y las temperaturas con las bombas en marcha.
 
-\IEEEtriggeratref{10}
 \begin{thebibliography}{99}
 \bibitem{mano} M. M. Mano y M. D. Ciletti, \textit{Digital Design: With an Introduction to the Verilog HDL}, 5.ª ed. Upper Saddle River: Pearson, 2013.
 \bibitem{enunciado} E. Rivera Alvarado, «Máquina de estados: sistema de mezcla de líquidos», EL-3307 Diseño Lógico, Tecnológico de Costa Rica.

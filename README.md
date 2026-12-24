@@ -208,14 +208,8 @@ agitador y cuatro sensores, recipiente de producto y consola. Ocupa 335 × 210 m
   </tr>
 </table>
 
-| Magnitud, calculada | Valor |
-| --- | --- |
-| Ingredientes 1, 2 y 3 por ciclo | 242, 212 y 211 mL |
-| Tanque si falla un sensor de nivel, en el peor caso | 941 mL, y le caben 1032 |
-| Filamento, con 15 % de relleno | Unos 1,15 kg de PLA |
-
 Los nueve cables se modelaron de la pieza a la bornera para comprobar que las aberturas
-alcanzan. El montaje, la tornillería y lo que falta comprar están en la
+alcanzan. Son unos 1,15 kg de PLA con 15 % de relleno. El montaje, la tornillería y lo que falta comprar están en la
 [guía de la maqueta](mecanica/README.md).
 
 ## Banco de simulación
@@ -304,8 +298,7 @@ Solo comparten GND con la placa.
 - **Computadora:** por el USB, el GND de la placa queda unido al de la computadora, y el ruido
   de los motores puede llegar a la ESP32 por ahí. Hay que probarlo.
 - **Seguridad:** es un prototipo de laboratorio, sin protección independiente contra
-  desborde ni marcha en seco. En la maqueta, el volumen de los depósitos evita el desborde
-  solo si no se rellenan durante el ciclo.
+  desborde ni marcha en seco.
 
 En banco falta medir la corriente de la batería, el arranque y el bloqueo de las
 cargas, la temperatura del LM1117 y del ULN2003, el ruido sobre el reloj, su periodo
