@@ -19,9 +19,13 @@ if (( $# )); then python3 tools/route_fingerprint.py check; fi
 python3 - <<'PY'
 import hashlib,json
 from pathlib import Path
+n=0
 for name,item in json.load(open('tools/originales.json')).items():
+    if name.startswith('docs/') and not Path(name).exists():
+        print('El enunciado no está en el repositorio: se omite');continue
     assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==item['sha256'],name+' cambió'
-print('Seis archivos originales: sin cambios')
+    n+=1
+print(f'Archivos originales: {n} sin cambios')
 PY
 # Diseño original y circuito nuevo contra el diagrama del enunciado
 python3 tools/validar_logica.py

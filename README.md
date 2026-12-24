@@ -20,6 +20,7 @@ diseño de PCB en KiCad y simulación de comportamiento en ngspice.
 
 **[Abrir el proyecto KiCad](kicad/SequentialLiquidControl.kicad_pro)** ·
 **[Esquemático](docs/esquematico.pdf)** ·
+**[Paper](paper/SequentialLiquidControl.pdf)** ·
 **[Validación](docs/VALIDACION.md)** ·
 **[Montaje y uso](docs/MONTAJE_Y_USO.md)** ·
 **[Lista de materiales](bom/COMPRAS.md)** ·
@@ -34,8 +35,8 @@ máquina de estados, sin microcontrolador. Llena un tanque con dos o tres
 ingredientes, los mezcla durante un tiempo programable y vacía el tanque, guiado
 por cuatro sensores de nivel.
 
-El diseño parte del [enunciado del curso](docs/2-L%C3%B3gica%20secuencial.pdf) y
-de los [circuitos originales](simulations/), y los traslada a una PCB de dos capas
+El diseño parte del enunciado del curso y de los
+[circuitos originales](simulations/), y los traslada a una PCB de dos capas
 con componentes de orificio pasante. Tres flip-flops guardan el estado y las
 transiciones se calculan con compuertas 74HC.
 
@@ -334,6 +335,12 @@ puede borrar. Para actualizar precios y existencias se usa
 [`mouser_snapshot.py`](tools/mouser_snapshot.py), con `MOUSER_SEARCH_API_KEY` en el
 entorno.
 
+## Paper
+
+[Mezclador Secuencial de Líquidos con Flip-Flops y Compuertas 74HC en una Sola Placa](paper/SequentialLiquidControl.pdf),
+en formato IEEE. Se compila con [`compilar.sh`](paper/compilar.sh), y
+[`generar_datos.py`](paper/generar_datos.py) vuelve a calcular los datos de sus figuras.
+
 ## Estructura del repositorio
 
 | Carpeta | Contenido |
@@ -342,10 +349,10 @@ entorno.
 | [`tools`](tools/) | Definición del circuito, generación de esquema y PCB, validaciones y compras. |
 | [`bom`](bom/) | Lista de materiales, detalle de compras y precios consultados en Mouser. |
 | [`fab`](fab/) | Gerbers y taladros. |
-| [`docs`](docs/) | Esquemático en PDF, montaje y uso, validación, medición de fabricación y enunciado. |
+| [`docs`](docs/) | Esquemático en PDF, montaje y uso, validación y medición de fabricación. |
 | [`docs/images`](docs/images/) | Vistas de la PCB. |
 | [`simulations`](simulations/) | Circuitos originales del curso en Logisim y Multisim, sin cambios. |
-| [`datasheets/revB`](datasheets/revB/) | Hojas de datos de las piezas. |
+| [`paper`](paper/) | Paper, con su fuente en LaTeX, los datos y las figuras. |
 | [`logo`](logo/) | Logo del proyecto y trazados para la serigrafía. |
 
 ## Autores
@@ -357,5 +364,6 @@ Proyecto del curso **EL-3307 Diseño Lógico**.
 
 ## Licencia
 
-Repositorio privado del proyecto académico. No se ha definido una licencia de
-distribución.
+[CC BY 4.0](LICENSE). Las hojas de datos y el enunciado del curso pertenecen a sus
+autores y no se incluyen; los enlaces a las hojas de datos están en la
+[definición del circuito](tools/design.py).

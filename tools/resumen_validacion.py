@@ -123,7 +123,7 @@ Medir la corriente que entrega la batería, el arranque y el bloqueo de bombas y
 cada motor, el periodo real del reloj, el brillo del display y la polaridad de cada flotador. Probar la ESP32 en sus zócalos: lectura de los canales, el OLED y si se reinicia al arrancar un motor. No se afirma funcionamiento físico hasta hacerlo.
 
 Las simulaciones usan modelos funcionales: no cubren metaestabilidad, ruido ni el comportamiento real de las bombas.
-Mapas de pines: `tools/devices.py`, cotejados con las hojas de datos en `datasheets/revB/`.
+Mapas de pines: `tools/devices.py`, cotejados con las hojas de datos de cada fabricante.
 El DRC no tiene exclusiones. Sí se ajustó una regla: `min_resolved_spokes` = 1, porque en esta densidad algunos pads de GND solo admiten un rayo de alivio térmico.
 """)
     # Coma decimal en los valores calculados, sin tocar referencias como SW1.8

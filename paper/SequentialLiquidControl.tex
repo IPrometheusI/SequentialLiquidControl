@@ -1,0 +1,389 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-lcroman]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,microtype,cite}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},per-mode=symbol,group-minimum-digits=5,group-separator={\,},range-phrase={ a }}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,/pgf/number format/use comma,/pgf/number format/1000 sep={},
+  every axis/.append style={font=\footnotesize,line width=0.5pt,grid=major,
+  grid style={gray!25,line width=0.3pt},tick align=outside,tick pos=left,
+  legend style={font=\scriptsize,draw=gray!50,fill=white,cells={anchor=west}}}}
+\definecolor{azul}{RGB}{31,94,168}
+\definecolor{naranja}{RGB}{208,92,20}
+\definecolor{verde}{RGB}{38,130,80}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mezclador secuencial de líquidos con flip-flops y compuertas 74HC en una sola placa},
+  pdfauthor={Maickol A. Fernández Obando, Jordi Pérez Barquero}}
+\newcommand{\no}[1]{\overline{#1}}
+\newcommand{\red}[1]{\textsf{#1}}
+\newcommand{\traza}[4]{\addplot[#4,line width=0.8pt] table[x=t,y expr=\thisrow{#2}*0.62+#3]{#1};}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\title{Mezclador Secuencial de Líquidos con Flip-Flops\\y Compuertas 74HC en una Sola Placa}
+\author{\IEEEauthorblockN{Maickol A. Fernández Obando}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\unknownhuman@estudiantec.cr}
+\and
+\IEEEauthorblockN{Jordi Pérez Barquero}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\jordiperezb@estudiantec.cr}}
+\maketitle
+
+\begin{abstract}
+Se presenta el control de un mezclador que llena un tanque con dos o tres líquidos, los agita durante un tiempo programable y lo vacía. No usa microcontrolador: tres flip-flops guardan el estado y quince compuertas NAND calculan las transiciones y la alarma de estado inválido. Un contador regresivo fija la mezcla entre 1 y 16 periodos de un reloj de \qty{1}{\hertz} y muestra la cuenta en un display. El circuito maneja cuatro bombas y un motor con una batería de \qty{8,4}{\volt}, y cabe en una placa de \qtyproduct{99,8 x 99,9}{\milli\metre} con piezas de inserción. El cableado extraído del esquemático se comparó con el diagrama de estados en todas las combinaciones de entrada, sin diferencias, y se simuló con retardos en ngspice. La placa aún no se ha fabricado ni medido.
+\end{abstract}
+\begin{IEEEkeywords}
+máquina de estados, lógica secuencial, 74HC, temporizador, control de nivel, circuito impreso, ngspice
+\end{IEEEkeywords}
+
+\section{Introducción}
+Mezclar líquidos por lotes es un proceso secuencial: cada paso empieza cuando un sensor confirma que terminó el anterior. Un controlador de este tipo se describe bien con una máquina de estados finitos~\cite{mano}. El punto de partida de este trabajo es un proyecto de curso~\cite{enunciado} que pide construirla con compuertas y la menor cantidad posible de flip-flops, avisar con una alarma si cae en un estado inválido y poder detenerla en cualquier momento.
+
+Este artículo describe el diseño completo, desde las ecuaciones hasta una placa lista para fabricar. Sus aportes son:
+\begin{itemize}
+\item una máquina de seis estados con tres flip-flops, cuyas ecuaciones caben en cinco integrados de compuertas NAND;
+\item un temporizador con un solo contador, que además muestra el tiempo restante;
+\item una etapa de potencia con un solo integrado y alimentación por batería;
+\item una validación que lee las conexiones del esquemático de fabricación, pin por pin, y las compara con el diagrama de estados.
+\end{itemize}
+
+\section{Funcionamiento}
+La Fig.~\ref{fig:bloques} resume el sistema. Cuatro sensores de nivel de contacto seco indican si el tanque alcanzó el primer, el segundo o el tercer nivel (\red{L1}, \red{L2} y \red{L3}) y si está vacío (\red{L0}). Las salidas son tres bombas de llenado (\red{V1}, \red{V2} y \red{V3}), el motor mezclador (\red{MX}) y la bomba de vaciado (\red{V0}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>={Stealth[length=1.8mm]},
+ b/.style={draw=azul,fill=azul!7,rounded corners=2pt,align=center,minimum height=9mm,minimum width=14.5mm,inner xsep=1.5pt},
+ n/.style={b,draw=naranja,fill=naranja!9},g/.style={b,draw=verde,fill=verde!8}]
+\node[b] (s) at (0,0) {Sensores\\L0 a L3};
+\node[b] (f) at (0,-1.5) {Filtro y\\Schmitt (U5)};
+\node[b] (l) at (2.15,-1.5) {Lógica NAND\\(U6 a U10)};
+\node[b] (r) at (4.3,-1.5) {Registro de\\estado (U2)};
+\node[b] (d) at (6.45,-1.5) {Decodificador\\(U3)};
+\node[b] (p) at (6.45,0) {Potencia\\(U11)};
+\node[b] (c) at (4.3,0) {4 bombas\\y motor};
+\node[n] (sw) at (0,-3.2) {Interruptores\\(SW1)};
+\node[n] (t) at (2.15,-3.2) {Contador\\(U4)};
+\node[n] (k) at (4.3,-3.2) {Reloj \qty{1}{\hertz}\\(U1)};
+\node[n] (v) at (2.15,-4.7) {Display\\(U16, DS1)};
+\node[g] (m) at (6.45,-4.7) {ESP32 (U14,\\U15), opcional};
+\draw[->] (s)--(f); \draw[->] (f)--(l); \draw[->] (l)--(r); \draw[->] (r)--(d); \draw[->] (d)--(p); \draw[->] (p)--(c);
+\draw[->] (sw)--node[above]{$D$}(t); \draw[->] (sw)--(f); \draw[->] (t)--node[left]{TZ}(l);
+\draw[->] (k)--(r); \draw[->] (k)--(t); \draw[->] (t)--(v);
+\draw[->] (d.south) -- ++(0,-0.38) -| node[pos=0.2,below]{estado} ($(l.south)+(0.45,0)$);
+\draw[->,dashed] (6.45,-3.5) node[above,align=center]{16 señales de\\la máquina} -- (m);
+\end{tikzpicture}
+\caption{Diagrama de bloques. En azul, el camino de control; en naranja, el tiempo y los mandos. La ESP32 solo lee.}\label{fig:bloques}
+\end{figure}
+
+La Fig.~\ref{fig:estados} muestra el diagrama de estados y la Tabla~\ref{tab:estados}, la salida de cada uno. El ciclo empieza con \red{START}. El interruptor \red{NI} elige entre dos ingredientes, y se salta Fill\_3, o tres. El fin de la mezcla lo marca la señal \red{TZ} del temporizador. \red{STOP} lleva a Init desde cualquier estado sin esperar al reloj.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>={Stealth[length=1.8mm]},
+ e/.style={circle,draw=azul,fill=azul!7,align=center,minimum size=12.5mm,inner sep=0.5pt},x=1cm,y=1cm]
+\node[e] (i) at (0,0) {Init\\000}; \node[e] (a) at (2.9,0) {Fill\_1\\001}; \node[e] (b) at (5.8,0) {Fill\_2\\011};
+\node[e] (c) at (5.8,-2.5) {Fill\_3\\010}; \node[e] (m) at (2.9,-2.5) {Mix\\110}; \node[e] (v) at (0,-2.5) {Empty\\111};
+\draw[->] (i)--node[above]{START}(a); \draw[->] (a)--node[above]{L1}(b); \draw[->] (b)--node[right]{L2$\,\cdot\,$NI}(c);
+\draw[->] (b)--node[above left=-1pt]{L2$\,\cdot\,\overline{\mathrm{NI}}$}(m); \draw[->] (c)--node[below]{L3}(m); \draw[->] (m)--node[below]{TZ}(v); \draw[->] (v)--node[right]{L0}(i);
+\node[e,draw=naranja,fill=naranja!9,ellipse,minimum height=8mm,minimum width=17mm] (x) at (0,-4.3) {100, 101};
+\node[anchor=west,naranja] at (1.05,-4.3) {Alarma, sin cargas activas};
+\draw[->,naranja] (x.west) .. controls +(-0.75,0.6) and +(-0.95,-0.6) .. node[pos=0.45,left=-1pt,rotate=90,anchor=south]{STOP} (i.west);
+\end{tikzpicture}
+\caption{Diagrama de estados, con el código $ABC$. Si no se cumple la condición, el estado se mantiene. STOP regresa a Init desde todos.}\label{fig:estados}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Estados y salidas}\label{tab:estados}
+\begin{tabular}{lccl}
+\toprule
+Estado & $ABC$ & Salida & Termina con\\
+\midrule
+Init & 000 & Ninguna & \red{START}\\
+Fill\_1 & 001 & \red{V1} & \red{L1}\\
+Fill\_2 & 011 & \red{V2} & \red{L2}\\
+Fill\_3 & 010 & \red{V3} & \red{L3}\\
+Mix & 110 & \red{MX} & \red{TZ}, tras $D+1$ periodos\\
+Empty & 111 & \red{V0} & \red{L0}\\
+Inválidos & 100, 101 & Alarma & \red{STOP}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El operador ajusta todo con ocho interruptores (Tabla~\ref{tab:mandos}). Por ejemplo, con \red{2} y \red{8} encendidos, $D=10$ y la mezcla dura unos \qty{11}{\second}. \red{START} actúa por nivel: si queda encendido, al terminar el vaciado empieza otro ciclo.
+
+\begin{table}[!t]
+\centering
+\caption{Interruptores de mando}\label{tab:mandos}
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Rótulo & Función al encenderlo\\
+\midrule
+\red{NI} & Tres ingredientes; apagado, dos\\
+\red{ST} & Inicia el ciclo (\red{START})\\
+\red{SP} & Apaga todo y mantiene Init (\red{STOP})\\
+\red{TS} & Fuerza un estado inválido para probar la alarma\\
+\red{1}, \red{2}, \red{4}, \red{8} & Suman su valor al tiempo de mezcla, $D$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Diseño del circuito}
+La Tabla~\ref{tab:integrados} reúne los 14 integrados del circuito, sin contar los dos reguladores.
+
+\begin{table}[!t]
+\centering
+\caption{Circuitos integrados}\label{tab:integrados}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pieza & Referencia & Función\\
+\midrule
+SN74HC175 & U2 & Registro de estado\\
+CD74HC238 & U3 & Decodificador de estado\\
+SN74HC00 & U6, U7, U8 & NAND de 2 entradas\\
+SN74HC10 & U9 & NAND de 3 entradas\\
+SN74HC20 & U10 & NAND de 4 entradas\\
+SN74HC14 & U5 & Entradas con histéresis\\
+NE555 & U1 & Reloj\\
+SN74HC191 & U4 & Contador regresivo\\
+CD4511 & U16 & Decodificador del display\\
+ULN2003A & U11 & Potencia\\
+CD74HCT4051 & U14, U15 & Lectura con la ESP32\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Máquina de estados}
+Seis estados necesitan al menos tres flip-flops. Un SN74HC175~\cite{hc175} guarda $A$, $B$ y $C$, y un CD74HC238~\cite{hc238} activa una de sus salidas $S_0$ a $S_7$ según el código. Como solo una puede estar activa, nunca funcionan dos cargas a la vez. Las salidas dependen únicamente del estado: es una máquina de Moore.
+
+Las entradas de los flip-flops son
+\begin{align}
+E&=\no{S_7 L_0},\\
+D_A&=A\,E+S_3 L_2\no{NI}+S_2 L_3+T,\label{eq:da}\\
+D_B&=S_1 L_1+B\,E,\\
+D_C&=S_0\,\mathit{START}+\no{A}\,C\,\no{B L_2}+\mathit{TZ}+S_7\no{L_0},\label{eq:dc}
+\end{align}
+donde $E$ vale 0 solo cuando termina el vaciado y $T$ es un interruptor de prueba. Cada ecuación es una suma de productos, que se construye con dos niveles de compuertas NAND (Fig.~\ref{fig:logica}). Reutilizar las salidas del decodificador evita repetir compuertas: bastan tres SN74HC00, un SN74HC10 y un SN74HC20.
+
+\begin{figure*}[!t]
+\centering
+\begin{circuitikz}[line width=0.5pt,font=\scriptsize]
+\ctikzset{logic ports=ieee,logic ports/scale=0.62}
+\tikzset{ent/.style={left,inner sep=1.5pt},gt/.style={nand port}}
+% --- DA
+\node[gt] (a1) at (1.9,3.0) {}; \node[ent] at (a1.in 1) {$A$}; \node[ent] at (a1.in 2) {$E$};
+\node[gt,number inputs=3] (a2) at (1.9,1.95) {}; \node[ent] at (a2.in 1) {$\no{NI}$}; \draw (a2.in 2) -- ++(-0.4,0) node[ent]{$L_2$}; \node[ent] at (a2.in 3) {$S_3$};
+\node[gt] (a3) at (1.9,0.9) {}; \node[ent] at (a3.in 1) {$S_2$}; \node[ent] at (a3.in 2) {$L_3$};
+\node[gt,number inputs=4] (a4) at (4.3,1.65) {};
+\draw (a1.out) -- ++(0.45,0) |- (a4.in 1); \draw (a2.out) -- ++(0.2,0) |- (a4.in 2); \draw (a3.out) -- ++(0.2,0) |- (a4.in 3);
+\draw (a4.in 4) -- ++(-0.35,0) |- (1.9,0.1) node[ent]{$\no{T}$}; \node[right,inner sep=1.5pt] at (a4.out) {$D_A$};
+% --- DB y E
+\node[gt] (e1) at (7.4,3.0) {}; \node[ent] at (e1.in 1) {$S_7$}; \node[ent] at (e1.in 2) {$L_0$}; \node[right,inner sep=1.5pt] at (e1.out) {$E$};
+\node[gt] (b1) at (7.4,1.75) {}; \node[ent] at (b1.in 1) {$S_1$}; \node[ent] at (b1.in 2) {$L_1$};
+\node[gt] (b2) at (7.4,0.65) {}; \node[ent] at (b2.in 1) {$B$}; \node[ent] at (b2.in 2) {$E$};
+\node[gt] (b3) at (9.6,1.2) {}; \draw (b1.out) -- ++(0.25,0) |- (b3.in 1); \draw (b2.out) -- ++(0.25,0) |- (b3.in 2); \node[right,inner sep=1.5pt] at (b3.out) {$D_B$};
+% --- DC
+\node[gt] (c1) at (14.4,3.3) {}; \node[ent] at (c1.in 1) {$S_0$}; \node[ent] at (c1.in 2) {\textit{START}};
+\node[gt,number inputs=3] (c2) at (14.4,2.3) {}; \node[ent] at (c2.in 1) {$\no{A}$}; \draw (c2.in 2) -- ++(-0.32,0) node[ent]{$C$};
+\node[gt] (c0) at (12.45,1.75) {}; \node[ent] at (c0.in 1) {$B$}; \node[ent] at (c0.in 2) {$L_2$}; \draw (c0.out) -- ++(0.15,0) |- (c2.in 3);
+\node[gt] (c3) at (14.4,1.2) {}; \node[ent] at (c3.in 1) {$S_6$}; \node[ent] at (c3.in 2) {cuenta $=0$};
+\node[gt] (c4) at (14.4,0.2) {}; \node[ent] at (c4.in 1) {$S_7$}; \node[ent] at (c4.in 2) {$E$};
+\node[gt,number inputs=4] (c5) at (16.7,1.75) {};
+\draw (c1.out) -- ++(0.45,0) |- (c5.in 1); \draw (c2.out) -- ++(0.2,0) |- (c5.in 2); \draw (c3.out) -- ++(0.2,0) |- (c5.in 3); \draw (c4.out) -- ++(0.45,0) |- (c5.in 4);
+\node[right,inner sep=1.5pt] at (c5.out) {$D_C$};
+\node[below,inner sep=2.5pt] at ($(c3.out)+(0.1,0)$) {$\no{TZ}$};
+\end{circuitikz}
+\caption{Lógica de estado siguiente. No se muestra la compuerta de la alarma, $\no{A\no{B}}$.}\label{fig:logica}
+\end{figure*}
+
+Los códigos 100 y 101 no pertenecen al ciclo. Si el registro cayera en uno, la compuerta $\no{A\no{B}}$ enciende la alarma, todas las cargas quedan apagadas y la máquina no sale de ahí hasta recibir \red{STOP}. El interruptor $T$ fuerza ese caso desde Init para poder demostrarlo.
+
+\subsection{Temporizador}
+Un SN74HC191~\cite{hc191} cuenta hacia abajo. Fuera de Mix mantiene cargado el valor $D$ de cuatro interruptores, de 0 a 15; al entrar en Mix empieza a restar uno por periodo. Cuando llega a cero, \red{TZ} permite pasar a Empty en el flanco siguiente, de modo que la mezcla dura
+\begin{equation}
+t_{mix}=(D+1)\,T_{clk}.\label{eq:tmix}
+\end{equation}
+
+El reloj es un NE555~\cite{ne555} con $R_A=\qty{1}{\kilo\ohm}$, $R_B=\qty{154}{\kilo\ohm}$ y $C=\qty{4,7}{\micro\farad}$:
+\begin{equation}
+T_{clk}=0{,}693\,(R_A+2R_B)\,C=\qty{1,006}{\second}.
+\end{equation}
+No tiene ajuste. Con las tolerancias de las piezas, el periodo queda entre \qty{0,897}{\second} y \qty{1,154}{\second}, casi todo por el $\pm\qty{10}{\percent}$ del condensador (Fig.~\ref{fig:tiempo}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=4.6cm,xmin=0,xmax=15,ymin=0,ymax=20,xtick={0,3,...,15},xlabel={Valor programado $D$},ylabel={Mezcla (s)},legend pos=north west,domain=0:15,samples=16]
+\addplot[naranja,dashed,line width=0.7pt]{(x+1)*1.154}; \addlegendentry{Límites por tolerancia}
+\addplot[naranja,dashed,line width=0.7pt,forget plot]{(x+1)*0.897};
+\addplot[azul,mark=*,mark size=1.3pt,line width=0.9pt]{(x+1)*1.006}; \addlegendentry{Nominal}
+\end{axis}
+\end{tikzpicture}
+\caption{Duración calculada de la mezcla.}\label{fig:tiempo}
+\end{figure}
+
+Un CD4511~\cite{cd4511} lleva la cuenta a un display de siete segmentos: muestra $D$ mientras la máquina espera y el tiempo restante durante la mezcla. Este decodificador solo representa cifras de 0 a 9, así que de 10 a 15 el display queda en blanco.
+
+\subsection{Entradas}
+Cada sensor pasa por un filtro RC y un inversor con histéresis SN74HC14~\cite{hc14} (Fig.~\ref{fig:es}, izquierda). Con el contacto cerrado, la entrada queda en \qty{0,48}{\volt}, por debajo del umbral mínimo de \qty{0,9}{\volt}. En ngspice, el circuito detecta el cierre en unos \qty{0,12}{\milli\second} y la apertura en \qty{0,65}{\milli\second}. Otra red RC, compartida con \red{STOP}, mantiene el registro en Init entre \qty{10}{\milli\second} y \qty{25}{\milli\second} después de encender.
+
+\begin{figure}[!t]
+\centering
+\begin{circuitikz}[scale=0.8,transform shape,line width=0.5pt,font=\footnotesize]
+\ctikzset{bipoles/length=0.9cm,logic ports=ieee,logic ports/scale=0.7}
+% entrada
+\draw (0,0) node[ground]{} to[nos,l=Sensor] (0,1.8) to[R,l=\qty{1}{\kilo\ohm}] (1.9,1.8) node[circ]{} to[C,l_=\qty{100}{\nano\farad}] (1.9,0) node[ground]{};
+\draw (1.9,1.8) to[R,l=\qty{10}{\kilo\ohm}] (1.9,3.6) node[vcc]{\qty{5}{\volt}};
+\node[invschmitt,anchor=in] (q) at (2.3,1.8) {}; \draw (1.9,1.8) -- (q.in); \node[right] at (q.out) {L};
+% salida
+\begin{scope}[xshift=5.5cm]
+\draw (0,3.6) -- (3.9,3.6); \node[above] at (1.9,3.6) {$V_{LOAD}$};
+\draw (0,3.6) to[D*,invert,l_=$D$] (0,1.7) -- (3.9,1.7);
+\draw (1.2,3.6) node[circ]{} to[C,l=\qty{100}{\nano\farad}] (1.2,1.7) node[circ]{};
+\draw (3.9,3.6) to[generic,l_=Carga] (3.9,1.7);
+\node[npn] (Q) at (0,0.75) {}; \draw (Q.C) -- (0,1.7) node[circ]{}; \draw (Q.E) -- (0,-0.02) node[ground]{};
+\draw (Q.B) node[left]{$S$}; \node[anchor=west,align=left] at (0.35,0.65) {Canal del\\ULN2003A};
+\end{scope}
+\end{circuitikz}
+\caption{Una entrada de sensor (izquierda) y una salida (derecha). El transistor, en realidad un par Darlington, y el diodo $D$ están dentro del ULN2003A. No se dibuja el LED de cada salida.}\label{fig:es}
+\end{figure}
+
+\subsection{Potencia y alimentación}
+Un ULN2003A~\cite{uln2003} maneja las cinco cargas y trae los diodos que absorben el pico de apagado de los motores (Fig.~\ref{fig:es}, derecha). Una batería recargable de \qty{8,4}{\volt} y \qty{650}{\milli\ampere\hour}~\cite{bateria} alimenta dos ramas: un LM1117~\cite{lm1117} da \qty{5,96}{\volt} a las cargas y un MCP1702~\cite{mcp1702}, \qty{5}{\volt} a la lógica. Un diodo y un condensador sostienen la lógica si el arranque de un motor hunde la batería.
+
+La Fig.~\ref{fig:bateria} muestra las tensiones calculadas a medida que la batería baja. El riel de las cargas se mantiene hasta \qty{7,6}{\volt}. El motor pide al menos \qty{4,5}{\volt}~\cite{motor}, por lo que es la primera carga que sale de su rango, cerca de \qty{7,2}{\volt}. La lógica conserva sus \qty{5}{\volt} hasta \qty{6,5}{\volt}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=5cm,xmin=6,xmax=8.4,x dir=reverse,ymin=3,ymax=7.2,xlabel={Batería (V)},ylabel={Tensión (V)},legend columns=2,legend pos=north east]
+\addplot[azul,line width=1pt] table[x=bateria,y=vload]{datos/alimentacion.dat}; \addlegendentry{Riel de cargas}
+\addplot[verde,line width=1pt] table[x=bateria,y=logica]{datos/alimentacion.dat}; \addlegendentry{Lógica}
+\addplot[naranja,line width=1pt] table[x=bateria,y=motor]{datos/alimentacion.dat}; \addlegendentry{Motor, \qty{250}{\milli\ampere}}
+\addplot[gray,dashed,domain=6:8.4]{4.5}; \addlegendentry{Mínimo del motor}
+\end{axis}
+\end{tikzpicture}
+\caption{Tensiones calculadas con piezas típicas mientras se descarga la batería.}\label{fig:bateria}
+\end{figure}
+
+Con la batería llena y una carga de \qty{400}{\milli\ampere}, el LM1117 disipa \qty{0,8}{\watt} y el ULN2003A, \qty{0,56}{\watt}. A \qty{25}{\celsius} de ambiente y sin disipador, sus uniones llegarían a unos \qty{73}{\celsius} y \qty{62}{\celsius}. La batería alcanzaría para cerca de \qty{1,7}{\hour} de bombeo continuo si entrega su capacidad nominal.
+
+\subsection{Lectura con una ESP32}
+Dos multiplexores CD74HCT4051~\cite{hct4051} permiten leer 16 señales con cinco pines de una ESP32: las salidas, los sensores, la cuenta, \red{START}, la alarma y el borrado. Un divisor en cada salida baja el nivel de \qty{5}{\volt} a unos \qty{3,2}{\volt}. La ESP32 solo lee y es opcional: la máquina funciona sin ella.
+
+\section{Validación}
+\subsection{Método}
+Un programa toma del esquemático de KiCad las conexiones de cada pin, evalúa el circuito con la función de cada integrado y compara el resultado con el diagrama de estados. Así se revisa el mismo cableado que va a la placa, no una copia. Después, el mismo cableado se simula en ngspice~\cite{ngspice} con retardos en compuertas y flip-flops. La Tabla~\ref{tab:validacion} resume las pruebas; ninguna falló.
+
+\begin{table}[!t]
+\centering
+\caption{Pruebas del cableado}\label{tab:validacion}
+\begin{tabularx}{\columnwidth}{@{}Yr@{}}
+\toprule
+Prueba & Casos\\
+\midrule
+Transiciones contra el diagrama de estados & \num{1152}\\
+Ciclos completos, con 2 y 3 ingredientes y todo $D$ & 32\\
+\red{STOP} desde cada estado & 8\\
+Alarma, cargas apagadas y retención & 128\\
+Carga y cuenta regresiva del contador & 16\\
+Cifra del display, dentro y fuera de Mix & 32\\
+Lectura de los 16 canales de la ESP32 & \num{7168}\\
+Simulación con retardos en ngspice & 3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ciclo completo}
+La Fig.~\ref{fig:ciclo} muestra un ciclo de tres ingredientes con $D=5$. Cada bomba se apaga en el primer flanco de subida del reloj después de que actúa su sensor. La mezcla dura seis periodos, como indica~\eqref{eq:tmix}, y al terminar el contador vuelve a cargar $D$.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\textwidth,height=7.4cm,xmin=0,xmax=33,ymin=-0.2,ymax=12.9,xlabel={Tiempo (s)},xtick={0,3,...,33},
+ ytick={0.31,1.31,2.31,3.31,4.31,5.31,6.31,7.31,8.31,9.31,10.31,11.31},yticklabels={Cuenta,V0,MX,V3,V2,V1,L0,L3,L2,L1,START,CLK},ymajorgrids=false,ytick style={draw=none}]
+\addplot[verde,line width=0.8pt] table[x=t,y expr=\thisrow{cuenta}*0.13]{datos/ciclo.dat};
+\traza{datos/ciclo.dat}{V0}{1}{azul} \traza{datos/ciclo.dat}{MX}{2}{azul} \traza{datos/ciclo.dat}{V3}{3}{azul} \traza{datos/ciclo.dat}{V2}{4}{azul} \traza{datos/ciclo.dat}{V1}{5}{azul}
+\traza{datos/ciclo.dat}{L0}{6}{naranja} \traza{datos/ciclo.dat}{L3}{7}{naranja} \traza{datos/ciclo.dat}{L2}{8}{naranja} \traza{datos/ciclo.dat}{L1}{9}{naranja} \traza{datos/ciclo.dat}{START}{10}{naranja}
+\traza{datos/ciclo.dat}{CLK}{11}{gray}
+\foreach \x in {2.5,5.5,9.5,13.5,19.5,30.5} {\edef\linea{\noexpand\draw[black!55,densely dotted] (axis cs:\x,-0.2) -- (axis cs:\x,12.9);}\linea}
+\foreach \x/\n in {1.25/Init,4/Fill\_1,7.5/Fill\_2,11.5/Fill\_3,16.5/Mix,25/Empty,31.75/Init} {\edef\rot{\noexpand\node[font=\noexpand\scriptsize] at (axis cs:\x,12.35) {\n};}\rot}
+\end{axis}
+\end{tikzpicture}
+\caption{Simulación de un ciclo con tres ingredientes y $D=5$. En naranja, las entradas; en azul, las salidas; en verde, la cuenta de 5 a 0.}\label{fig:ciclo}
+\end{figure*}
+
+\subsection{Parada}
+En la Fig.~\ref{fig:stop}, \red{STOP} se activa a mitad de la mezcla, entre dos flancos del reloj. El motor se apaga de inmediato, porque la señal borra el registro de forma asíncrona, y la bomba de vaciado no llega a encenderse.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\columnwidth,height=4.6cm,xmin=12,xmax=20,ymin=-0.2,ymax=4.9,xlabel={Tiempo (s)},ytick={0.31,1.31,2.31,3.31,4.31},yticklabels={Cuenta,V0,MX,STOP,CLK},ymajorgrids=false,ytick style={draw=none}]
+\addplot[verde,line width=0.8pt] table[x=t,y expr=\thisrow{cuenta}*0.13]{datos/stop.dat};
+\traza{datos/stop.dat}{V0}{1}{azul} \traza{datos/stop.dat}{MX}{2}{azul} \traza{datos/stop.dat}{STOP}{3}{naranja} \traza{datos/stop.dat}{CLK}{4}{gray}
+\draw[black!55,densely dotted] (axis cs:16.3,-0.2) -- (axis cs:16.3,4.9);
+\end{axis}
+\end{tikzpicture}
+\caption{Simulación de una parada durante la mezcla.}\label{fig:stop}
+\end{figure}
+
+\section{Placa}
+La placa (Figs.~\ref{fig:placa} y~\ref{fig:cobre}) mide \qtyproduct{99,8 x 99,9}{\milli\metre}, tiene dos capas y lleva 105 componentes de inserción. Los sensores se conectan por la izquierda y las cargas por la derecha, en borneras rotuladas pin por pin. El tiempo y los mandos se fijan en un solo grupo de ocho interruptores, bajo el display.
+
+Las pistas de las cargas son de \qty{0,6}{\milli\metre} y su corriente tiene una pista de retorno dedicada de \qty{1}{\milli\metre} hasta el conector de la batería. Cada integrado lógico tiene un condensador de \qty{100}{\nano\farad} a \qty{6}{\milli\metre} o menos de su pin de alimentación.
+
+El diseño pasa la revisión eléctrica y de reglas de KiCad sin errores, y cumple los límites publicados por el fabricante~\cite{jlc} salvo uno estético: algunos textos quedan a \qty{0,075}{\milli\metre} de un pad, cuando se recomiendan \qty{0,15}{\milli\metre}. Los componentes de la placa cuestan \num{16528} colones en Mouser, sin impuestos ni envío; la batería, el display, las bombas, el motor, los sensores y una pantalla opcional suman 64,41~USD más impuestos en una tienda local. Son precios de noviembre de 2026.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figuras/placa.jpg}
+\caption{Modelo tridimensional de la placa.}\label{fig:placa}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.49\columnwidth]{figuras/cobre_superior.png}\hfill
+\includegraphics[width=0.49\columnwidth]{figuras/cobre_inferior.png}
+\caption{Pistas de la cara superior (izquierda) e inferior (derecha), vistas desde arriba y sin el plano de tierra.}\label{fig:cobre}
+\end{figure}
+
+\section{Limitaciones}
+Todos los resultados provienen de cálculos y simulación: la placa no se ha fabricado ni medido. Los modelos son funcionales y no incluyen el ruido de los motores, que podría llegar al reloj por la tierra común.
+
+La máquina solo avanza con el reloj, así que una bomba puede seguir encendida hasta un periodo después de que actúa su sensor. Con los \qty{100}{\litre\per\hour} que anuncia el vendedor~\cite{bomba}, son hasta \qty{32}{\milli\litre} de más, que conviene descontar al colocar los sensores.
+
+Las entradas no tienen doble sincronización. En los dos pasos que cambian más de un bit, de Fill\_2 a Mix y de Empty a Init, un sensor que cambie justo en el flanco del reloj podría llevar el registro a un estado equivocado~\cite{ginosar}. Es muy improbable, pero posible.
+
+El vendedor de la batería no publica su corriente máxima: hay que comprobar que soporte el arranque de una bomba. El circuito tampoco protege contra desborde si falla un sensor.
+
+\section{Conclusiones}
+Tres flip-flops y cinco integrados de compuertas bastan para controlar el mezclador, con parada inmediata y alarma de estado inválido. Usar un contador regresivo resuelve con la misma pieza la duración de la mezcla y el tiempo que ve el operador. Comparar el cableado del esquemático con el diagrama de estados cubre todas las combinaciones de entrada, que serían demasiadas para probarlas a mano. El paso pendiente es fabricar la placa y medir el reloj, la batería y las temperaturas con las bombas en marcha.
+
+\IEEEtriggeratref{4}
+\begin{thebibliography}{99}
+\bibitem{mano} M. M. Mano y M. D. Ciletti, \textit{Digital Design: With an Introduction to the Verilog HDL}, 5.ª ed. Upper Saddle River: Pearson, 2013.
+\bibitem{enunciado} E. Rivera Alvarado, «Máquina de estados: sistema de mezcla de líquidos», EL-3307 Diseño Lógico, Tecnológico de Costa Rica.
+\bibitem{hc175} Texas Instruments, «SNx4HC175 quadruple D-type flip-flops with clear», hoja de datos SCLS299F, junio de 2022. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/sn74hc175.pdf}
+\bibitem{hc238} Texas Instruments, «CDx4HC238 high-speed CMOS logic 3- to 8-line decoder/demultiplexer», hoja de datos SCHS147J, noviembre de 2021. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/cd74hc238.pdf}
+\bibitem{hc191} Texas Instruments, «SN54HC191, SN74HC191», hoja de datos SCLS121D, octubre de 2003. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/sn74hc191.pdf}
+\bibitem{ne555} Texas Instruments, «xx555 precision timers», hoja de datos SLFS022K, marzo de 2026. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/ne555.pdf}
+\bibitem{cd4511} Texas Instruments, «CD4511B: CMOS BCD-to-7-segment latch decoder drivers», hoja de datos SCHS072B, julio de 2003. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/cd4511b.pdf}
+\bibitem{hc14} Texas Instruments, «SNx4HC14 hex inverters with Schmitt-trigger inputs», hoja de datos SCLS085L, febrero de 2025. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/sn74hc14.pdf}
+\bibitem{uln2003} Texas Instruments, «ULN200x, ULQ200x high-voltage, high-current Darlington transistor arrays», hoja de datos SLRS027T, marzo de 2025. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/uln2003a.pdf}
+\bibitem{bateria} CRCibernética, «9V rechargeable battery -- 650mAh», BAT-CB2734. [En línea]. Disponible en: \url{https://crcibernetica.com/9v-rechargeable-battery-650mah/}
+\bibitem{lm1117} Texas Instruments, «LM1117 800-mA, low-dropout linear regulator», hoja de datos SNOS412Q, enero de 2023. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/lm1117.pdf}
+\bibitem{mcp1702} Microchip Technology, «MCP1702: 250 mA low quiescent current LDO regulator», hoja de datos DS22008E, 2010. [En línea]. Disponible en: \url{https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf}
+\bibitem{motor} CRCibernética, «Small DC motor 4.5-6V», ROB-CB0244. [En línea]. Disponible en: \url{https://crcibernetica.com/small-dc-motor-4-5-6v/}
+\bibitem{hct4051} Texas Instruments, «CDx4HC405x, CD4HCT405x high-speed CMOS logic analog multiplexer and demultiplexer», hoja de datos SCHS122O, enero de 2026. [En línea]. Disponible en: \url{https://www.ti.com/lit/ds/symlink/cd74hc4051.pdf}
+\bibitem{ngspice} «ngspice: open source SPICE simulator». [En línea]. Disponible en: \url{https://ngspice.sourceforge.io}
+\bibitem{jlc} JLCPCB, «PCB manufacturing \& assembly capabilities». [En línea]. Disponible en: \url{https://jlcpcb.com/capabilities/pcb-capabilities}
+\bibitem{bomba} CRCibernética, «Mini submersible water pump 3-6VDC», COM-CB0833. [En línea]. Disponible en: \url{https://crcibernetica.com/mini-submersible-water-pump-3-6vdc/}
+\bibitem{ginosar} R. Ginosar, «Metastability and synchronizers: a tutorial», \textit{IEEE Des. Test Comput.}, vol.~28, n.º~5, pp.~23--35, 2011.
+\end{thebibliography}
+\end{document}
